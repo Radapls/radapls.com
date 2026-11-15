@@ -67,59 +67,23 @@ const documentPublications: {
 const posters = [
 	{
 		src: ArtDecoPoster,
-		title: t({ en: 'Art déco', es: 'Art déco', 'pt-br': 'Art déco' }),
-		description: t({
-			en: 'SAMCRO, my cat, posing as a 1920s icon.',
-			es: 'SAMCRO, mi gato, posando como un ícono de los años veinte.',
-			'pt-br': 'SAMCRO, meu gato, posando como um ícone dos anos vinte.',
-		}),
-		alt: t({
-			en: 'Art déco poster of SAMCRO, my cat, designed by me',
-			es: 'Póster art déco de SAMCRO, mi gato, diseñado por mí',
-			'pt-br': 'Pôster art déco de SAMCRO, meu gato, desenhado por mim',
-		}),
+		title: t('about.poster-art-deco'),
+		alt: t('about.poster-art-deco-alt'),
 	},
 	{
 		src: ConstructivismPoster,
-		title: t({ en: 'Constructivism', es: 'Constructivismo', 'pt-br': 'Construtivismo' }),
-		description: t({
-			en: 'SAMCRO enlisted for the cause, constructivist cut.',
-			es: 'SAMCRO alistado para la causa, corte constructivista.',
-			'pt-br': 'SAMCRO alistado para a causa, corte construtivista.',
-		}),
-		alt: t({
-			en: 'Constructivist poster of SAMCRO, my cat, designed by me',
-			es: 'Póster constructivista de SAMCRO, mi gato, diseñado por mí',
-			'pt-br': 'Pôster construtivista de SAMCRO, meu gato, desenhado por mim',
-		}),
+		title: t('about.poster-constructivism'),
+		alt: t('about.poster-constructivism-alt'),
 	},
 	{
 		src: JaponismPoster,
-		title: t({ en: 'Japonism', es: 'Japonismo', 'pt-br': 'Japonismo' }),
-		description: t({
-			en: 'SAMCRO floating in a Japonism print.',
-			es: 'SAMCRO flotando en una estampa japonista.',
-			'pt-br': 'SAMCRO flutuando em uma estampa japonista.',
-		}),
-		alt: t({
-			en: 'Japonism poster of SAMCRO, my cat, designed by me',
-			es: 'Póster japonista de SAMCRO, mi gato, diseñado por mí',
-			'pt-br': 'Pôster japonista de SAMCRO, meu gato, desenhado por mim',
-		}),
+		title: t('about.poster-japonism'),
+		alt: t('about.poster-japonism-alt'),
 	},
 	{
 		src: PsychedeliaPoster,
-		title: t({ en: 'Psychedelia', es: 'Psicodelia', 'pt-br': 'Psicodelia' }),
-		description: t({
-			en: 'SAMCRO, fully psychedelic.',
-			es: 'SAMCRO, completamente psicodélico.',
-			'pt-br': 'SAMCRO, completamente psicodélico.',
-		}),
-		alt: t({
-			en: 'Psychedelia poster of SAMCRO, my cat, designed by me',
-			es: 'Póster psicodélico de SAMCRO, mi gato, diseñado por mí',
-			'pt-br': 'Pôster psicodélico de SAMCRO, meu gato, desenhado por mim',
-		}),
+		title: t('about.poster-psychedelia'),
+		alt: t('about.poster-psychedelia-alt'),
 	},
 ];
 ---
@@ -168,7 +132,7 @@ const posters = [
 				/>
 			</div>
 
-			<article
+			<div
 				class="about__orbit-item about__orbit-item--moai"
 				role="button"
 				tabindex="0"
@@ -184,9 +148,9 @@ const posters = [
 						t('about.a-small-stone-moai-kept-close-among-the-')
 					}
 				</p>
-			</article>
+			</div>
 
-			<article
+			<div
 				class="about__orbit-item about__orbit-item--type"
 				role="button"
 				tabindex="0"
@@ -202,9 +166,9 @@ const posters = [
 						t('about.a-specimen-poster-for-the-typefaces-i-ke')
 					}
 				</p>
-			</article>
+			</div>
 
-			<article
+			<div
 				class="about__orbit-item about__orbit-item--bibs"
 				role="button"
 				tabindex="0"
@@ -222,9 +186,9 @@ const posters = [
 						t('about.each-bib-marks-a-race-a-route-and-a-fini')
 					}
 				</p>
-			</article>
+			</div>
 
-			<article
+			<div
 				class="about__orbit-item about__orbit-item--flag"
 				role="button"
 				tabindex="0"
@@ -240,9 +204,9 @@ const posters = [
 						t('about.a-reminder-to-stay-curious-and-make-room')
 					}
 				</p>
-			</article>
+			</div>
 
-			<article
+			<div
 				class="about__orbit-item about__orbit-item--quote about__orbit-item--lower"
 				role="button"
 				tabindex="0"
@@ -263,7 +227,7 @@ const posters = [
 						}
 					</p>
 				</blockquote>
-			</article>
+			</div>
 
 			<a
 				rel="nofollow"
@@ -403,14 +367,13 @@ const posters = [
 					<article class="poster-strip__item">
 						<div class="poster-strip__info">
 							<h3 class="poster-strip__title">{poster.title}</h3>
-							<p class="poster-strip__description">{poster.description}</p>
 						</div>
 						<Image
 							class="poster-strip__image"
 							src={poster.src}
 							alt={poster.alt}
 							widths={[200, 400, 600]}
-							sizes="(max-width: 767px) 70vw, 260px"
+							sizes="(max-width: 767px) 70vw, (max-width: 1023px) 45vw, 22vw"
 							loading="lazy"
 							decoding="async"
 						/>
@@ -434,19 +397,15 @@ const posters = [
 			<div class="spark-sub__videos">
 				{
 					[
-						{ src: filter1, n: 1 },
-						{ src: filter2, n: 2 },
-						{ src: filter3, n: 3 },
-						{ src: filter4, n: 4 },
-					].map(({ src, n }) => (
+						{ src: filter1, label: 'about.spark-filter-1' },
+						{ src: filter2, label: 'about.spark-filter-2' },
+						{ src: filter3, label: 'about.spark-filter-3' },
+						{ src: filter4, label: 'about.spark-filter-4' },
+					].map(({ src, label }) => (
 						<span
 							class="spark-sub__tile"
 							role="img"
-							aria-label={t({
-								en: `Filter ${n} preview`,
-								es: `Vista previa del filtro ${n}`,
-								'pt-br': `Prévia do filtro ${n}`,
-							})}
+							aria-label={t(label)}
 						>
 							<video src={src} autoplay loop muted playsinline aria-hidden="true" />
 						</span>
@@ -645,30 +604,28 @@ const posters = [
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
-	/* SAMCRO posters: title beside the image, description under the title */
+	/* SAMCRO posters: one row, image on top and caption under it */
 	.poster-strip {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: var(--layout-gap, 1.25rem);
 		margin-top: var(--layout-gap, 1.25rem);
 	}
 	.poster-strip__item {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) clamp(150px, 22vw, 260px);
-		column-gap: clamp(1.25rem, 3vw, 2.5rem);
-		align-items: center;
+		display: flex;
+		flex-direction: column;
 	}
 	.poster-strip__title {
 		color: var(--title-color);
 		font-family: var(--title-font);
-		font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+		font-size: clamp(1.1rem, 1.6vw, 1.4rem);
 		font-weight: var(--font-semi-bold);
 	}
 	.poster-strip__description {
-		max-width: 44ch;
 		margin-top: 0.35rem;
 		color: var(--text-color);
-		line-height: 1.6;
+		font-size: var(--small-font-size);
+		line-height: 1.5;
 	}
 	.poster-strip__image {
 		width: 100%;
@@ -678,12 +635,16 @@ const posters = [
 		border-radius: var(--radius-sm, 4px);
 		box-shadow: var(--shadow-sm);
 	}
+	@media (max-width: 1023px) {
+		.poster-strip {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
 	@media (max-width: 767px) {
-		.poster-strip__item {
+		.poster-strip {
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.poster-strip__image {
-			order: -1;
 			max-width: 320px;
 		}
 	}
@@ -704,12 +665,27 @@ const posters = [
 	}
 	.spark-sub__text a {
 		color: var(--first-color);
+		text-decoration: underline;
 	}
 	.spark-sub__videos {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
 		gap: var(--layout-gap, 1.25rem);
-		max-width: 42rem;
+	}
+	@media (min-width: 1024px) {
+		.spark-sub {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+			align-items: center;
+			column-gap: var(--layout-gap, 1.25rem);
+		}
+		.spark-sub h3,
+		.spark-sub__text {
+			grid-column: 1;
+		}
+		.spark-sub__videos {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
 	}
 	.spark-sub__tile {
 		border-radius: var(--radius-md);

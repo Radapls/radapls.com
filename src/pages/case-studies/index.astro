@@ -16,7 +16,7 @@ const experiences = (await getCollection('experience'))
 		return order.indexOf(slugA) - order.indexOf(slugB);
 	});
 
-const title = `Juan Felipe Rada | ${t('case-studies.index.my-experience')}`;
+const title = t('case-studies.index.page-title');
 ---
 
 <Layout {title}>
@@ -25,7 +25,7 @@ const title = `Juan Felipe Rada | ${t('case-studies.index.my-experience')}`;
 			<header class="case-studies__header">
 				<p class="case-studies__eyebrow">{t('case-studies.index.timeline')}</p>
 				<h1>{t('case-studies.index.my-experience')}</h1>
-				<p class="case-studies__intro">A selection of teams, organizations, and projects I’ve worked with.</p>
+				<p class="case-studies__intro">{t('case-studies.index.intro')}</p>
 			</header>
 
 			<ul class="case-studies__grid" aria-label={t('case-studies.index.my-experience')}>
@@ -36,12 +36,12 @@ const title = `Juan Felipe Rada | ${t('case-studies.index.my-experience')}`;
 						<li class="case-card">
 							<a class="case-card__link" href={`/case-studies/${slug}/`}>
 								<div class="case-card__image">
-									{experience.data.gif && <Image src={experience.data.gif} alt={`${organization} visual`} loading="lazy" />}
+									{experience.data.gif && <Image src={experience.data.gif} alt="" width={640} quality={65} loading="lazy" />}
 								</div>
 								<div class="case-card__body">
 									<h2>{organization}</h2>
-									<p>{experience.data.description}</p>
-									<span class="case-card__more">Explore experience <span aria-hidden="true">→</span></span>
+									<p>{t(`case-studies.${slug}.summary`)}</p>
+									<span class="case-card__more"><span>{t('case-studies.index.explore')}</span> <span aria-hidden="true">→</span></span>
 								</div>
 							</a>
 						</li>
@@ -50,7 +50,7 @@ const title = `Juan Felipe Rada | ${t('case-studies.index.my-experience')}`;
 			</ul>
 
 			<footer class="case-studies__socials">
-				<p>Connect with me</p>
+				<p>{t('case-studies.index.connect')}</p>
 				<a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label={t('home.linkedin-profile')}>
 					<i class="uil uil-linkedin" aria-hidden="true"></i><span>LinkedIn</span>
 				</a>

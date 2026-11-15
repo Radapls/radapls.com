@@ -37,26 +37,22 @@ const loopData = format === 'image' ? Array.from({ length: SETS }, () => data).f
 			class={`marquee ${type}`}
 			aria-label={t('slider.project-screenshots')}
 		>
-			<ul class="marquee__track" style={`--set-count:${data.length}`}>
-				{(loopData as Slide[]).map((slide, i) => (
-					<li
+			<div class="marquee__track" style={`--set-count:${data.length}`}>
+				{(loopData as Slide[]).map((slide) => (
+					<div
 						class="marquee__card"
 						tabindex="0"
 						role="button"
-						aria-label={t('slider.enlarge-slide-description-slide-i-1')}
+						aria-haspopup="dialog"
 					>
 						<img
 							draggable="false"
 							src={slide.src}
-							alt={t({
-								en: slide.description ?? `Slide ${i + 1}`,
-								es: slide.description ?? `Diapositiva ${i + 1}`,
-								'pt-br': slide.description ?? `Slide ${i + 1}`,
-							})}
+							alt={t(slide.description)}
 						/>
-					</li>
+					</div>
 				))}
-			</ul>
+			</div>
 			<dialog
 				class="marquee__dialog"
 				aria-label={t('slider.enlarged-screenshot')}

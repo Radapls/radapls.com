@@ -17,7 +17,9 @@ function applyLang(from: string, to: string) {
 	const toTable: Record<string, string> = L[to];
 	// tables are hash→string; index them text→hash for node lookup
 	const reverse: Record<string, string> = {};
-	for (const [k, v] of Object.entries(fromTable)) reverse[v] ??= k;
+	// Index by trimmed value: nodes are matched trimmed, and some values carry
+	// edge spaces (e.g. a sentence followed by an inline link).
+	for (const [k, v] of Object.entries(fromTable)) reverse[v.trim()] ??= k;
 	if (from === to) return;
 	// <title> lives in <head>, outside the body walk below.
 	const titleKey = reverse[document.title.trim()];
@@ -33,7 +35,7 @@ function applyLang(from: string, to: string) {
 		const key = raw.trim();
 		const k = reverse[key];
 		const hit = k && toTable[k];
-		if (hit) n.nodeValue = raw.replace(key, hit);
+		if (hit) n.nodeValue = raw.replace(key, hit.trim());
 	}
 	for (const el of document.body.querySelectorAll('*')) {
 		for (const a of ATTRS) {
@@ -41,7 +43,7 @@ function applyLang(from: string, to: string) {
 			if (v) {
 				const k = reverse[v.trim()];
 				const hit = k && toTable[k];
-				if (hit) el.setAttribute(a, v.replace(v.trim(), hit));
+				if (hit) el.setAttribute(a, v.replace(v.trim(), hit.trim()));
 			}
 		}
 	}

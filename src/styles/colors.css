@@ -22,7 +22,7 @@
 }
 
 .dark{
-  --first-color: hsl(var(--hue-color), 85%, 65%);
+  --first-color: hsl(var(--hue-color), 85%, 72%);
   --first-color-second: hsl(var(--hue-color), 75%, 55%);
   --first-color-alt: hsl(var(--hue-color), 70%, 45%);
   --first-color-lighter: hsl(var(--hue-color), 90%, 75%);

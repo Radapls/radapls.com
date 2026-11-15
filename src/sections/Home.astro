@@ -1,15 +1,13 @@
 ---
 import { LINKEDIN, GITHUB } from 'src/consts';
-import { DEFAULT_LOCALE, useTranslations, type Lang } from 'src/i18n';
+import { tables, useTranslations, type Lang } from 'src/i18n';
 
 const t = useTranslations(Astro.currentLocale as Lang);
 
-// Flightboard phrases per locale; the animation follows the client-side switcher
-const flightPhrases: Record<string, string[]> = {
-	en: ['Curious Coder', 'Political Scientist', 'Digital Business Strategist', 'Poet?', 'Runner?'],
-	es: ['Programador curioso', 'Politólogo', 'Estratega Digital de Negocios', '¿Poeta?', '¿Corredor?'],
-	'pt-br': ['Programador curioso', 'Cientista político', 'Estrategista de negócios digitais', 'Poeta?', 'Corredor?'],
-};
+// Flightboard phrases per locale (home.flight-1…5); the animation follows the client-side switcher
+const flightPhrases = Object.fromEntries(
+	Object.entries(tables).map(([lang, table]) => [lang, [1, 2, 3, 4, 5].map((n) => table[`home.flight-${n}`])]),
+);
 ---
 
 <section class="home section" id="Home">
@@ -36,7 +34,7 @@ const flightPhrases: Record<string, string[]> = {
 			>
 				<span data-flightboard-text>
 					{
-						t('home.curious-coder')
+						t('home.flight-1')
 					}
 				</span>
 			</button>

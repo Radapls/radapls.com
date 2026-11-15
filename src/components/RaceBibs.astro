@@ -8,6 +8,8 @@ interface Props {
 }
 
 const { class: className } = Astro.props;
+import { useTranslations, type Lang } from 'src/i18n';
+const t = useTranslations(Astro.currentLocale as Lang);
 
 const bibs = [
 	{ number: '7476', race: 'Medellín 21K' },
@@ -21,7 +23,7 @@ const bibs = [
 ];
 ---
 
-<ul class:list={['bibs', className]} aria-label="Race numbers">
+<ul class:list={['bibs', className]} aria-label={t('about.race-bib-collection')}>
 	{
 		bibs.map((bib, i) => (
 			<li class="bibs__item" style={`--bib-tilt: ${i % 2 === 0 ? 1.5 : -2}deg;`}>

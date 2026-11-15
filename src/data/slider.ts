@@ -10,19 +10,20 @@ import Birdi5 from '@assets/img/birdi/birdi_5.webp';
 
 export interface Slide {
 	src: string;
-	description?: string;
+	/** i18n key (src/i18n/locales) */
+	description: string;
 }
 
 export const wibxPhotos: Slide[] = [
-	{ src: Wibx1.src, description: 'Landing experience' },
-	{ src: Wibx2.src, description: 'Token dashboard' },
-	{ src: Wibx3.src, description: 'Wallet overview' },
-	{ src: Wibx4.src, description: 'Marketplace view' },
+	{ src: Wibx1.src, description: 'slider.wibx-landing' },
+	{ src: Wibx2.src, description: 'slider.wibx-token-dashboard' },
+	{ src: Wibx3.src, description: 'slider.wibx-wallet' },
+	{ src: Wibx4.src, description: 'slider.wibx-marketplace' },
 ];
 
 export const birdiPhotos: Slide[] = [
-	{ src: Birdi2.src, description: 'Medicine Cabinet redesign' },
-	{ src: Birdi3.src, description: 'Family Account launch' },
-	{ src: Birdi4.src, description: 'Subscription program' },
-	{ src: Birdi5.src, description: 'Payment history redesign' },
+	{ src: Birdi2.src, description: 'slider.birdi-medicine-cabinet' },
+	{ src: Birdi3.src, description: 'slider.birdi-family-account' },
+	{ src: Birdi4.src, description: 'slider.birdi-subscription' },
+	{ src: Birdi5.src, description: 'slider.birdi-payment-history' },
 ];

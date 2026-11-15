@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import WorkLayout from '@layouts/WorkLayout.astro';
 import { DEFAULT_LOCALE, useTranslations, type Lang } from 'src/i18n';
 
@@ -29,7 +30,9 @@ const variants = (
 ).filter((v) => v !== null);
 
 const { title, description, variant, video } = post.data;
-const alt = `Animated image ${variant}`;
+// Banner renders ≤300px tall — cap raster gifs/webps instead of shipping the original.
+const gif = post.data.gif;
+const gifSrc = gif && gif.format !== 'svg' ? (await getImage({ src: gif, height: 600, format: 'webp', quality: 65 })).src : gif?.src;
 const bannerSrc =
 	variant === 'iei'
 		? '/iei-entrance.svg'
@@ -39,15 +42,15 @@ const bannerSrc =
 				? '/alcaldia-entrance.svg'
 				: variant === 'ericsson'
 					? '/ericsson-hero.webp'
-				: post.data.gif?.src;
+				: gifSrc;
 ---
 
 <WorkLayout {variant} {title} {description} noLinks>
 	<div class:list={['animated-image', { 'animated-image--spaced': ['iei', 'moe', 'alcaldia', 'ericsson'].includes(variant) }]}>
 		{video ? (
-			<video src={video} poster={bannerSrc} autoplay loop muted playsinline aria-label={alt}></video>
+			<video src={video} poster={bannerSrc} autoplay loop muted playsinline aria-hidden="true"></video>
 		) : (
-			<img {alt} src={bannerSrc} draggable="false" />
+			<img alt="" src={bannerSrc} draggable="false" />
 		)}
 	</div>
 	{variants.map(({ loc, Content, data }) => (

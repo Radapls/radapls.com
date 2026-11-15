@@ -7,7 +7,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 
 <div class="contact-drawer" id="contact-drawer">
 	<div class="contact-drawer__backdrop" data-contact-close aria-hidden="true"></div>
-	<aside
+	<div
 		class="contact-drawer__panel"
 		role="dialog"
 		aria-modal="true"
@@ -54,7 +54,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 							name="email"
 							type="email"
 							class="mail__input mail__input--email"
-							placeholder="you@mail.com"
+							placeholder={t('contactmeform.email-placeholder')}
 							autocomplete="email"
 							required
 						/>
@@ -145,7 +145,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 				</svg>
 			</a>
 		</div>
-	</aside>
+	</div>
 </div>
 
 <script>
@@ -237,6 +237,8 @@ const t = useTranslations(Astro.currentLocale as Lang);
 		background: none;
 		border: 0;
 		padding: 0;
+		min-width: 44px;
+		min-height: 44px;
 		font-family: var(--title-font);
 		font-size: 1.75rem;
 		line-height: 1;

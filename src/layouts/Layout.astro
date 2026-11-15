@@ -46,7 +46,10 @@ const showHeaderBack = !['', '/', '/en', '/es', '/pt-br'].includes(currentPath);
 ---
 
 <!doctype html>
-<html lang={LOCALES[locale].lang || locale} dir={LOCALES[locale].dir || null}>
+<!-- Animate the whole page as one viewport-sized snapshot. A named <main>
+     morphs between its old (scrolled) and new rects, which reads as the page
+     sliding back to the top mid-navigation. -->
+<html lang={LOCALES[locale].lang || locale} dir={LOCALES[locale].dir || null} transition:animate={canonical ? 'none' : 'fade'}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
@@ -155,7 +158,6 @@ const showHeaderBack = !['', '/', '/en', '/es', '/pt-br'].includes(currentPath);
 			class:list={['main', { 'full-page': fullHeight }]}
 			id="main"
 			tabindex="-1"
-			transition:animate={canonical ? 'none' : 'fade'}
 		>
 			<slot />
 		</main>

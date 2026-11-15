@@ -40,7 +40,7 @@ export type Multilingual = { [key in Lang]?: string };
  * @param - The current language
  * @returns - The translation function
  */
-const tables: Record<string, Record<string, string>> = { en, es, 'pt-br': ptBr };
+export const tables: Record<string, Record<string, string>> = { en, es, 'pt-br': ptBr };
 
 export function useTranslations(lang: Lang) {
 	return function t(multilingual: Multilingual | string): string {

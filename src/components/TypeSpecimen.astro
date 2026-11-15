@@ -6,9 +6,11 @@
  * Scheme: line modifiers carry the size, face modifiers carry the
  * font-family.
  */
+import { useTranslations, type Lang } from 'src/i18n';
+const t = useTranslations(Astro.currentLocale as Lang);
 ---
 
-<div class="specimen" role="img" aria-label="Font specimen poster">
+<div class="specimen" role="img" aria-label={t('about.typography-specimen-poster')}>
 	<div class="specimen__list">
 		<span class="specimen__line specimen__line--copperlate">
 			<svg

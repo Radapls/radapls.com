@@ -45,8 +45,9 @@ const projects: GalleryEntry[] = [
 ];
 
 // Work first (most recent first, matching the old timeline order), then projects.
-// ponytail: no thumbnails/cards — real assets land later, this is the text layout.
-const entries = [...work, ...projects];
+// ponytail: every block shows /placeholder.svg until real assets land —
+// add `image` (a public path) to an entry to replace it.
+const entries: (GalleryEntry & { image?: string })[] = [...work, ...projects];
 ---
 
 <section class="gallery section" aria-label={t('gallery.title')}>
@@ -59,6 +60,7 @@ const entries = [...work, ...projects];
 					target={entry.external ? '_blank' : undefined}
 					rel={entry.external ? 'noopener noreferrer' : undefined}
 				>
+					<img class="gallery__media" src={entry.image ?? '/placeholder.svg'} alt="" loading="lazy" decoding="async" />
 					<span class="gallery__name">
 						{entry.title}
 						<span class="gallery__arrow" aria-hidden="true">→</span>
@@ -109,7 +111,15 @@ const entries = [...work, ...projects];
 		grid-column: span 3;
 		min-height: calc(50svh - 1.5rem);
 	}
+	.gallery__media {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
 	.gallery__name {
+		position: relative;
 		display: inline-flex;
 		align-items: baseline;
 		gap: 0.5rem;

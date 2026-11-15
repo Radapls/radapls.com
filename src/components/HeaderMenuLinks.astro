@@ -10,27 +10,27 @@ const t = useTranslations(Astro.currentLocale as Lang);
 const featured = [
 	{
 		name: 'Wibx',
-		role: t({ en: 'Frontend · Product platform', es: 'Frontend · Plataforma de producto', 'pt-br': 'Frontend · Plataforma de produto' }),
+		role: t('header.case-wibx-role'),
 		href: '/case-studies/wibx/',
 		preview: WibxPreview,
 		Logo: undefined,
-		alt: 'Wibx product interface',
+		alt: t('header.case-wibx-alt'),
 	},
 	{
 		name: 'Ericsson',
-		role: t({ en: 'UI/UX · Telecom', es: 'UI/UX · Telecomunicaciones', 'pt-br': 'UI/UX · Telecomunicações' }),
+		role: t('header.case-ericsson-role'),
 		href: '/case-studies/ericsson/',
 		preview: undefined,
 		Logo: Ericsson,
-		alt: 'Ericsson logo',
+		alt: t('header.case-ericsson-alt'),
 	},
 	{
 		name: 'BirdiRx',
-		role: t({ en: 'Frontend · Healthcare', es: 'Frontend · Salud', 'pt-br': 'Frontend · Saúde' }),
+		role: t('header.case-birdi-role'),
 		href: '/case-studies/birdi/',
 		preview: BirdiPreview,
 		Logo: undefined,
-		alt: 'BirdiRx product interface',
+		alt: t('header.case-birdi-alt'),
 	},
 ];
 ---
@@ -38,11 +38,7 @@ const featured = [
 <div class="nav-menu-panel">
 	<header class="nav-menu-panel__intro">
 		<h2>Juan Felipe Rada</h2>
-		<p>{t({
-			en: 'Frontend developer, political scientist, and digital business strategist.',
-			es: 'Desarrollador frontend, politólogo y estratega de negocios digitales.',
-			'pt-br': 'Desenvolvedor frontend, cientista político e estrategista de negócios digitais.',
-		})}</p>
+		<p>{t('header.menu-intro')}</p>
 	</header>
 
 	<hr />
@@ -71,7 +67,7 @@ const featured = [
 		{featured.map(({ name, role, href, preview, Logo, alt }) => (
 			<a class="nav-menu-case" href={href}>
 				<span class="nav-menu-case__image">
-					{preview ? <Image src={preview} alt={alt} loading="lazy" /> : Logo && <Logo role="img" aria-label={alt} />}
+					{preview ? <Image src={preview} alt={alt} width={192} quality={65} loading="lazy" /> : Logo && <Logo role="img" aria-label={alt} />}
 				</span>
 				<span class="nav-menu-case__text">
 					<strong>{name}</strong>

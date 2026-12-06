@@ -1,0 +1,484 @@
+---
+/**
+ * The CV as a site page (/cv). Single source: the ATS PDF in public/ is
+ * printed from this page (print styles drop the site chrome). One column,
+ * real text, standard headings, no icons or emojis, so ATS parsers read it
+ * in order. Links are absolute so they still work inside the PDF.
+ * ponytail: English only on purpose (ATS); localize if recruiters ask for es/pt-br.
+ */
+import Layout from '@layouts/Layout.astro';
+---
+
+<Layout
+	title="CV | Juan Felipe Rada"
+	stamp="cv"
+	description="Juan Felipe Rada Arias, Frontend Developer and UI/UX Developer: Angular, React, TypeScript, design systems."
+>
+<div class="cv container" lang="en" translate="no">
+	<a class="cv__download" href="/CV_Juan_Felipe_Rada_ATS.pdf" download>Download PDF</a>
+	<header>
+			<h1>Juan Felipe Rada Arias</h1>
+		<p class="headline">Frontend Developer | UI/UX Developer</p>
+		<p class="contact">
+			Email:{' '}<a href="mailto:radapls8@gmail.com">radapls8@gmail.com</a> | Portfolio:{' '}
+			<a href="https://radapls.com">radapls.com</a> | LinkedIn:{' '}
+			<a href="https://www.linkedin.com/in/radapls">linkedin.com/in/radapls</a>
+		</p>
+		<p class="contact cv__print-only">
+			Detailed online version with case studies:{' '}<a href="https://radapls.com/cv/">radapls.com/cv</a>
+		</p>
+	</header>
+
+	<section>
+		<h2>Summary</h2>
+		<p>
+			Frontend Developer with nearly 5 years of experience building web and mobile interfaces with
+			Angular, React and TypeScript, currently a UI/UX Developer at Ericsson. Created the first design
+			system at Wibx, managed its migration from Angular 15 to Angular 20, and shipped features for a
+			US healthcare platform under HIPAA. Master in Digital Business Strategy and Political Scientist,
+			bringing a social science perspective to the products people use.
+		</p>
+	</section>
+
+	<section>
+		<h2>Skills</h2>
+		<ul class="skills">
+			<li>
+				<strong>Languages:</strong> TypeScript, JavaScript, HTML, CSS, SCSS (Sass), Python, PHP, Java,
+				Go
+			</li>
+			<li>
+				<strong>Frameworks and libraries:</strong> Angular, React, NativeScript, Gatsby, Astro, RxJS,
+				NgRx, Redux, Redux-Saga, Zustand, Formik, Zod, Tailwind CSS, Handlebars, Drupal
+			</li>
+			<li><strong>Testing and documentation:</strong> Jest, Storybook, Astro Starlight</li>
+			<li>
+				<strong>DevOps and cloud:</strong> Docker, Kubernetes, Jenkins, GitLab, GitHub Actions, JFrog,
+				Nginx, Vite, Supabase, Deno, Keycloak, CI/CD
+			</li>
+			<li>
+				<strong>Design and product:</strong> Figma, Design Systems, Internationalization (i18n),
+				Mapbox, REST APIs, Agile
+			</li>
+			<li><strong>AI tools:</strong> Kiro CLI (AI-assisted development)</li>
+		</ul>
+	</section>
+
+	<section>
+		<h2>Experience</h2>
+
+		<article>
+			<h3><a href="https://radapls.com/case-studies/ericsson">UI/UX Developer, Ericsson</a></h3>
+			<p class="meta">Oct 2025 - Present</p>
+			<ul>
+				<li>
+					Build interfaces for telecom products in the Ericsson BOS portfolio, across two projects:
+					product releases and product testing.
+				</li>
+				<li>
+					Constellation Program: help automate the release lifecycle of products in BOS and BCSS,
+					building new features, planning and implementing UI enhancements, and working with
+					stakeholders to improve the user experience.
+				</li>
+				<li>
+					ESSVT: maintain the UI microservice in a cloud-native environment on Kubernetes, add new
+					features and improve test automation.
+				</li>
+				<li>
+					Automate internal processes with AI-assisted development and improve continuous
+					integration and delivery across internal and external tools.
+				</li>
+			</ul>
+			<p>
+				<strong>Technologies:</strong> React, TypeScript, Angular, Zustand, Tailwind CSS, Vite,
+				Kubernetes, Docker, Jenkins, GitLab, JFrog, Nginx, Keycloak, Supabase, Python, Figma
+			</p>
+		</article>
+
+		<article>
+			<h3><a href="https://radapls.com/case-studies/wibx">Frontend Developer, Wibx Company</a></h3>
+			<p class="meta">Jan 2022 - Oct 2025 | Brazil</p>
+			<ul>
+				<li>
+					Created the company's first design system: color and typography tokens shared between Figma
+					and SCSS, a reusable Angular component library, layout conventions and documentation.
+				</li>
+				<li>Managed the migration from Angular 15 to Angular 20.</li>
+				<li>
+					Built and maintained the Business backoffice, the platform's main configurator (campaigns,
+					challenges, home configurator, roles and permissions per whitelabel).
+				</li>
+				<li>
+					Developed the Android and iOS app with NativeScript (wallet, shopping, rewards, onboarding),
+					including custom native packages in Swift and Kotlin.
+				</li>
+				<li>
+					Shipped 13 whitelabel partner apps from one shared base of tokens and configuration.
+				</li>
+				<li>
+					Led the modular refactoring of the business platform (WBSC) and integrated RESTful APIs
+					across integration modules.
+				</li>
+				<li>
+					Built landing pages with the marketing team for campaign launches, and augmented reality
+					filters for brand campaigns.
+				</li>
+			</ul>
+			<p>
+				<strong>Technologies:</strong> Angular, TypeScript, NativeScript, RxJS, NgRx, SCSS, Jest,
+				GitHub Actions, Astro Starlight, Handlebars, Swift, Kotlin
+			</p>
+		</article>
+
+		<article>
+			<h3><a href="https://radapls.com/case-studies/birdi">Frontend Developer, NT Consult (client: BirdiRx)</a></h3>
+			<p class="meta">Feb 2023 - Jan 2025 | Brazil | BirdiRx engagement: May 2023 - Jan 2025</p>
+			<ul>
+				<li>
+					Delivered features for BirdiRx, a US prescription healthcare platform, working within HIPAA
+					requirements: Medicine Cabinet redesign, Family Account release, Membership Program,
+					Discount Card and Payment History redesign.
+				</li>
+				<li>
+					Improved and maintained interfaces across PCM (Patient Care Management), BirdiRx.com and a
+					multisite implementation for the Evio whitelabel client.
+				</li>
+				<li>Built a custom Drupal module in PHP for a Gatsby and Drupal stack.</li>
+				<li>
+					Worked across time zones in Spanish, Portuguese and English as the team grew into a
+					multidisciplinary team.
+				</li>
+			</ul>
+			<p>
+				<strong>Technologies:</strong> React, TypeScript, Gatsby, Drupal, PHP, Redux, Redux-Saga,
+				Formik, Zod, Mapbox, Storybook, Jest, i18n, Sass
+			</p>
+		</article>
+
+		<article>
+			<h3><a href="https://radapls.com/case-studies/iei">Social Researcher, Instituto de Estudios Interculturales (IEI)</a></h3>
+			<p class="meta">Jun 2020 - Dec 2021 | Cali, Colombia</p>
+			<ul>
+				<li>
+					Designed and applied qualitative research instruments: interviews, focus groups and field
+					diaries.
+				</li>
+				<li>Systematized and analyzed field data for research reports.</li>
+				<li>Co-authored technical documents for academic and institutional audiences.</li>
+				<li>Coordinated fieldwork with community partners.</li>
+			</ul>
+		</article>
+
+		<article>
+			<h3><a href="https://radapls.com/case-studies/alcaldia">Delivery Unit Member, Alcaldía de Santiago de Cali</a></h3>
+			<p class="meta">Mar 2019 - Dec 2019 | Cali, Colombia</p>
+			<ul>
+				<li>Monitored the strategic indicators of the municipal development plan.</li>
+				<li>Prepared progress reports for the mayor's office and the secretariats.</li>
+				<li>Supported coordination between government secretariats and executing units.</li>
+				<li>Verified the delivery of the city's flagship projects.</li>
+			</ul>
+		</article>
+
+		<article>
+			<h3><a href="https://radapls.com/case-studies/moe">Research Assistant, Misión de Observación Electoral (MOE)</a></h3>
+			<p class="meta">Jan 2018 - Jul 2018 | Colombia</p>
+			<ul>
+				<li>Supported electoral observation research and data collection.</li>
+				<li>Systematized information for reports on electoral processes.</li>
+			</ul>
+		</article>
+	</section>
+
+	<section>
+		<h2>Education</h2>
+		<article>
+			<h3><a href="https://radapls.com/education/icesi">Master in Digital Business Strategy, Universidad Icesi</a></h3>
+			<p class="meta">2021 - 2022</p>
+			<p>Created SIGET-RB, a transportation management system for Telepacífico.</p>
+		</article>
+		<article>
+			<h3><a href="https://radapls.com/education/javeriana">Political Science, Pontificia Universidad Javeriana Cali</a></h3>
+			<p class="meta">2014 - 2019</p>
+			<p>Created two research seedbeds. Developed design skills.</p>
+		</article>
+	</section>
+
+	<section>
+		<h2>Languages</h2>
+		<ul>
+			<li>Spanish: Native</li>
+			<li>Portuguese: Professional working proficiency</li>
+			<li>English: Professional working proficiency</li>
+		</ul>
+	</section>
+</div>
+</Layout>
+
+<style>
+	@page {
+		size: A4;
+		margin: 12mm 15mm;
+	}
+	.cv {
+		--cv-text: var(--text-color);
+		--cv-title: var(--title-color);
+		--cv-accent: var(--first-color);
+		--cv-muted: var(--text-color-light);
+		max-width: 52rem;
+		padding-block: clamp(2rem, 6vw, 4rem);
+		font-family: Arial, Helvetica, sans-serif;
+		font-size: 10.5pt;
+		line-height: 1.4;
+		color: var(--cv-text);
+	}
+	.cv__download {
+		display: inline-block;
+		margin-bottom: 1.5rem;
+		padding: 0.5rem 1.1rem;
+		border-radius: var(--radius-pill, 999px);
+		background: var(--first-color-deep, var(--first-color));
+		color: #fff;
+		font-weight: bold;
+		text-decoration: none;
+	}
+	h1 {
+		margin: 0;
+		font-family: inherit;
+		font-size: 20pt;
+		color: var(--cv-title);
+	}
+	.headline {
+		margin: 0.15rem 0 0.35rem;
+		font-size: 12pt;
+		font-weight: bold;
+		color: var(--cv-accent);
+	}
+	.contact {
+		margin: 0;
+	}
+	/* points PDF readers back here; pointless on the page itself */
+	.cv__print-only {
+		display: none;
+	}
+	a {
+		color: inherit;
+	}
+	h2 {
+		margin: 1rem 0 0.4rem;
+		padding-bottom: 0.15rem;
+		border-bottom: 1px solid var(--cv-accent);
+		font-family: inherit;
+		font-size: 12pt;
+		color: var(--cv-accent);
+		break-after: avoid-page;
+	}
+	h3 {
+		margin: 0.7rem 0 0;
+		font-family: inherit;
+		font-size: 10.5pt;
+		color: var(--cv-title);
+	}
+	h3 a {
+		text-decoration: none;
+	}
+	h3 a:hover {
+		text-decoration: underline;
+	}
+	.meta {
+		margin: 0.1rem 0 0.25rem;
+		color: var(--cv-muted);
+	}
+	p {
+		margin: 0.25rem 0;
+	}
+	ul {
+		margin: 0.2rem 0 0;
+		padding-left: 1.1rem;
+	}
+	li {
+		margin: 0.1rem 0;
+		list-style: disc;
+	}
+	.skills li {
+		list-style: none;
+		margin-left: -1.1rem;
+	}
+	/* jobs may split across pages (whole-job blocks left big gaps);
+	   a bullet never splits and a title never ends a page */
+	li {
+		break-inside: avoid-page;
+	}
+	h3,
+	.meta {
+		break-after: avoid-page;
+	}
+	/* On screen the CV is a site page: site fonts, a big title, section
+	   labels in a left rail and the jobs as a timeline. Same DOM as the
+	   PDF, so the ATS text order never changes; print keeps the plain look. */
+	@media screen {
+		.cv {
+			max-width: 64rem;
+			font-family: var(--body-font);
+			font-size: 1rem;
+			line-height: 1.6;
+		}
+		header {
+			padding-bottom: clamp(2rem, 5vw, 3.5rem);
+		}
+		h1 {
+			font-family: var(--title-font);
+			font-size: clamp(2.5rem, 7vw, 4.75rem);
+			line-height: 0.95;
+			letter-spacing: -0.05em;
+		}
+		.headline {
+			margin-block: 1rem 0.75rem;
+			font-family: 'Share Tech Mono', monospace;
+			font-size: clamp(0.95rem, 2vw, 1.15rem);
+			font-weight: 400;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+		}
+		.contact {
+			font-size: var(--small-font-size);
+			color: var(--cv-muted);
+		}
+		.contact a {
+			color: var(--cv-title);
+			text-underline-offset: 0.2em;
+		}
+		section {
+			display: grid;
+			gap: 0 clamp(1.5rem, 4vw, 3.5rem);
+			padding-block: clamp(1.75rem, 4vw, 2.75rem);
+			border-top: 1px solid color-mix(in srgb, var(--title-color) 15%, transparent);
+		}
+		h2 {
+			margin: 0 0 1rem;
+			padding: 0;
+			border: 0;
+			font-family: 'Share Tech Mono', monospace;
+			font-size: var(--small-font-size);
+			font-weight: 400;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+		}
+		/* skills as small cards */
+		.skills {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+			gap: 0.75rem;
+			margin: 0;
+			padding: 0;
+		}
+		.skills li {
+			margin: 0;
+			padding: 0.9rem 1.1rem;
+			border-radius: var(--radius-md);
+			background: var(--container-color);
+			font-size: var(--small-font-size);
+		}
+		.skills strong {
+			display: block;
+			margin-bottom: 0.25rem;
+			font-family: 'Share Tech Mono', monospace;
+			font-weight: 400;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--cv-accent);
+		}
+		/* jobs as a timeline: rule on the left, a dot per job */
+		article {
+			position: relative;
+			padding: 0 0 1.75rem 1.5rem;
+			border-left: 2px solid color-mix(in srgb, var(--first-color) 25%, transparent);
+		}
+		article:last-child {
+			padding-bottom: 0.25rem;
+		}
+		article::before {
+			content: '';
+			position: absolute;
+			top: 0.45rem;
+			left: -0.4rem;
+			width: 0.7rem;
+			height: 0.7rem;
+			border-radius: 50%;
+			background: var(--first-color);
+			box-shadow: 0 0 0 4px var(--body-color);
+		}
+		h3 {
+			margin: 0;
+			font-family: var(--body-font);
+			font-size: 1.15rem;
+			font-weight: var(--font-semi-bold);
+			line-height: 1.35;
+		}
+		h3 a {
+			transition: color 160ms ease;
+		}
+		h3 a:hover {
+			color: var(--first-color);
+			text-decoration: none;
+		}
+		.meta {
+			margin: 0.15rem 0 0.6rem;
+			font-family: 'Share Tech Mono', monospace;
+			font-size: var(--small-font-size);
+		}
+		li::marker {
+			color: var(--first-color);
+		}
+		article > p:last-child {
+			margin-top: 0.6rem;
+			font-size: var(--small-font-size);
+			color: var(--cv-muted);
+		}
+		@media (min-width: 768px) {
+			section {
+				grid-template-columns: 9rem minmax(0, 1fr);
+			}
+			section > :not(h2) {
+				grid-column: 2;
+			}
+			h2 {
+				padding-top: 0.3rem;
+			}
+		}
+	}
+	@media screen and (prefers-reduced-motion: reduce) {
+		h3 a {
+			transition: none;
+		}
+	}
+	/* the PDF: only the CV, dark on white, whatever the theme */
+	@media print {
+		:global(body > :not(main)),
+		.cv__download {
+			display: none !important;
+		}
+		.cv__print-only {
+			display: block;
+		}
+		:global(html),
+		:global(body),
+		:global(main) {
+			margin: 0 !important;
+			padding: 0 !important;
+			background: #fff !important;
+		}
+		.cv {
+			--cv-text: #1a1a1a;
+			--cv-title: #1a1a1a;
+			--cv-accent: #452873;
+			--cv-muted: #444;
+			width: auto;
+			max-width: none;
+			margin: 0;
+			padding: 0;
+			font-size: 10pt;
+			line-height: 1.35;
+		}
+	}
+</style>

@@ -3,6 +3,7 @@ import en from './locales/en.json';
 import es from './locales/es.json';
 import ptBr from './locales/pt-br.json';
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import { flatten } from './flatten';
 
 /**
  * User-defined locales list
@@ -40,7 +41,11 @@ export type Multilingual = { [key in Lang]?: string };
  * @param - The current language
  * @returns - The translation function
  */
-export const tables: Record<string, Record<string, string>> = { en, es, 'pt-br': ptBr };
+export const tables: Record<string, Record<string, string>> = {
+	en: flatten(en),
+	es: flatten(es),
+	'pt-br': flatten(ptBr),
+};
 
 export function useTranslations(lang: Lang) {
 	return function t(multilingual: Multilingual | string): string {

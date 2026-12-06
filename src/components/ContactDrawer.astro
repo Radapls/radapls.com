@@ -11,17 +11,17 @@ const t = useTranslations(Astro.currentLocale as Lang);
 		class="contact-drawer__panel"
 		role="dialog"
 		aria-modal="true"
-		aria-label={t('contactmeform.contact-details')}
+		aria-label={t('contact.title')}
 	>
 		<header class="contact-drawer__head">
 			<h2 class="contact-drawer__title">
-				{t('contactmeform.contact-details')}
+				{t('contact.title')}
 			</h2>
 			<button
 				type="button"
 				class="contact-drawer__close"
 				data-contact-close
-				aria-label={t('contactmeform.close')}
+				aria-label={t('contact.close')}
 			>
 				<span aria-hidden="true">×</span>
 			</button>
@@ -31,13 +31,13 @@ const t = useTranslations(Astro.currentLocale as Lang);
 			<div class="mail__head">
 				<div class="mail__row">
 					<span class="mail__label">
-						{t('contactmeform.to')}
+						{t('contact.to')}
 					</span>
 					<span class="mail__value">{GLOBAL_EMAIL}</span>
 				</div>
 				<div class="mail__row">
 					<label class="mail__label" for="name">
-						{t('contactmeform.from')}
+						{t('contact.from')}
 					</label>
 					<span class="mail__from">
 						<input
@@ -45,7 +45,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 							name="name"
 							type="text"
 							class="mail__input"
-							placeholder={t('contactmeform.your-name')}
+							placeholder={t('contact.name-placeholder')}
 							autocomplete="name"
 							required
 						/>
@@ -54,7 +54,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 							name="email"
 							type="email"
 							class="mail__input mail__input--email"
-							placeholder={t('contactmeform.email-placeholder')}
+							placeholder={t('contact.email-placeholder')}
 							autocomplete="email"
 							required
 						/>
@@ -62,14 +62,14 @@ const t = useTranslations(Astro.currentLocale as Lang);
 				</div>
 				<div class="mail__row">
 					<label class="mail__label" for="project">
-						{t('contactmeform.subject')}
+						{t('contact.subject')}
 					</label>
 					<input
 						id="project"
 						name="project"
 						type="text"
 						class="mail__input"
-						placeholder={t('contactmeform.let-rsquo-s-work-together')}
+						placeholder={t('contact.default-subject')}
 					/>
 				</div>
 			</div>
@@ -81,7 +81,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 				rows="8"
 				required
 				wrap="soft"
-				placeholder={t('contactmeform.write-your-message-here')}></textarea>
+				placeholder={t('contact.message-placeholder')}></textarea>
 
 			<div class="mail__toolbar">
 				<button type="submit" class="mail__send" id="submit-button">
@@ -100,7 +100,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 						<path d="m22 7-10 6L2 7"></path>
 					</svg>
 					{
-						t('contactmeform.send')
+						t('contact.send')
 					}
 				</button>
 			</div>
@@ -173,6 +173,11 @@ const t = useTranslations(Astro.currentLocale as Lang);
 	});
 	document.addEventListener('keydown', (e) => {
 		if (e.key === 'Escape') setOpen(false);
+	});
+	// One-time pass for /thanks: only reachable right after a real submit.
+	// sessionStorage survives the FormSubmit round trip in the same tab.
+	document.addEventListener('submit', (e) => {
+		if ((e.target as HTMLElement).closest('#contact-drawer')) sessionStorage.setItem('contact-sent', '1');
 	});
 	// Router swaps recreate the drawer closed; drop the scroll-lock class too.
 	document.addEventListener('astro:page-load', () => setOpen(false));
@@ -290,14 +295,10 @@ const t = useTranslations(Astro.currentLocale as Lang);
 
 	.mail {
 		width: 100%;
-		padding: clamp(1.25rem, 4vw, 2rem);
+		/* no card: the form sits directly on the drawer */
 		display: grid;
 		gap: 1.25rem;
-		background: var(--container-color);
 		color: var(--text-color);
-		border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
-		border-radius: var(--radius-lg);
-		box-shadow: var(--shadow-md);
 	}
 
 	.mail__head {

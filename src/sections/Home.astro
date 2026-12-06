@@ -6,7 +6,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 
 // Flightboard phrases per locale (home.flight-1…5); the animation follows the client-side switcher
 const flightPhrases = Object.fromEntries(
-	Object.entries(tables).map(([lang, table]) => [lang, [1, 2, 3, 4, 5].map((n) => table[`home.flight-${n}`])]),
+	Object.entries(tables).map(([lang, table]) => [lang, [1, 2, 3, 4, 5].map((n) => table[`home.titles.${n}`])]),
 );
 ---
 
@@ -30,11 +30,11 @@ const flightPhrases = Object.fromEntries(
 				class="home__flightboard"
 				data-flightboard
 				data-phrases={JSON.stringify(flightPhrases)}
-				aria-label={t('home.start-the-rotating-title-board')}
+				aria-label={t('home.titles.play')}
 			>
 				<span data-flightboard-text>
 					{
-						t('home.flight-1')
+						t('home.titles.1')
 					}
 				</span>
 			</button>
@@ -42,19 +42,19 @@ const flightPhrases = Object.fromEntries(
 		<div class="home__actions layout-center">
 			<a
 				href="/about"
-				class="button button--flex home__about-button"
+				class="button button--flex button--pill"
 			>
 				{
-					t('home.about-me')
+					t('home.about-link')
 				}
-				<span class="home__about-arrow">→&#xFE0E;</span>
+				<span class="button__arrow" aria-hidden="true">→&#xFE0E;</span>
 			</a>
 			<div class="home__social">
 				<a
 					href={LINKEDIN}
 					target="_blank"
 					class="home__social-icon"
-					aria-label={t('home.linkedin-profile')}
+					aria-label={t('home.social.linkedin')}
 				>
 					<i class="uil uil-linkedin" aria-hidden="true"></i>
 				</a>
@@ -62,7 +62,7 @@ const flightPhrases = Object.fromEntries(
 					href={GITHUB}
 					target="_blank"
 					class="home__social-icon"
-					aria-label={t('home.github-profile')}
+					aria-label={t('home.social.github')}
 				>
 					<i class="uil uil-github" aria-hidden="true"></i>
 				</a>
@@ -169,32 +169,6 @@ const flightPhrases = Object.fromEntries(
 		align-items: center;
 		justify-content: center;
 		flex-wrap: wrap;
-	}
-	.home__about-button {
-	font-family: var(--title-font);
-	font-weight: 200;
-	border-radius: var(--radius-pill);
-		gap: var(--mb-1);
-	}
-	.home__about-arrow {
-	font-family: var(--title-font);
-	font-weight: 200;
-	font-size: 1.25rem;
-	line-height: 1;
-		flex: 0 0 auto;
-		transition: transform 180ms ease;
-	}
-	.home__about-button:hover .home__about-arrow {
-		transform: translateX(4px);
-	}
-	@media screen and (max-width: 767px) {
-		.home__about-button {
-			padding: 0.625rem 1.125rem;
-			font-size: var(--small-font-size);
-		}
-		.home__about-arrow {
-			font-size: 1rem;
-		}
 	}
 	.home__social {
 		display: flex;

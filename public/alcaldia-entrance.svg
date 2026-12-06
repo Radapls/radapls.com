@@ -5,29 +5,25 @@
     transform-box: view-box;
     transform-origin: center;
     clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0);
-    animation: crest-cycle 20s ease-in-out infinite, diagonal-reveal 20s linear infinite;
+    animation: crest-cycle 1.3s cubic-bezier(.22,.61,.36,1) both, diagonal-reveal 1.3s cubic-bezier(.65,0,.35,1) both;
   }
   .inner-detail-layer, #g4816, #g4522, #g995, #g995-3-1-3, #g995-3-5, #g995-3-1, #g995-3, #g995-3-0, #_38686856, #g1362, #_39217264, #_39212632, #g2749, #g2749_22, #g1330, #Oar_27, #Oar_28, #Oar_29, #Oar_30 {
     opacity: 0;
-    animation: inner-scene-appear 20s ease-out infinite;
+    animation: inner-scene-appear 0.8s ease-out 0.6s both;
   }
   @keyframes crest-cycle {
     0% { opacity: 0; transform: scale(1.04); }
-    5% { opacity: 1; transform: scale(1.04); }
-    28% { opacity: 1; transform: scale(1); }
-    95% { opacity: 1; transform: scale(1); }
-    100% { opacity: 0; transform: scale(.96); }
+    100% { opacity: 1; transform: scale(1); }
   }
   @keyframes inner-scene-appear {
-    0%, 38% { opacity: 0; }
-    46%, 95% { opacity: 1; }
-    100% { opacity: 0; }
+    0% { opacity: 0; }
+    100% { opacity: 1; }
   }
   @keyframes diagonal-reveal {
-    0%, 5% { clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0); }
-    16.5% { clip-path: polygon(0 0, 100% 0, 100% 0, 0 100%, 0 100%); }
-    28%, 95% { clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 0 100%); }
-    100% { clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0); }
+    /* one growing triangle from the top-left: a single segment, so no
+       mid-way keyframe to ease into and stall on */
+    0% { clip-path: polygon(0 0, 0 0, 0 0); }
+    100% { clip-path: polygon(0 0, 200% 0, 0 200%); }
   }
   @media (prefers-reduced-motion: reduce) {
     .crest { animation: none; clip-path: none; opacity: 1; transform: none; }

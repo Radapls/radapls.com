@@ -8,38 +8,39 @@ const t = useTranslations(locale);
 ---
 
 <Layout
-	title={t('credits.credits-acknowledgments-juan-felipe-rada')}
+	title={t('credits.page-title')}
 	variant="radapls"
+	stamp="credits"
 >
 	<main class="credits section">
 		<div class="container">
 			<h1 class="section__title">
-				{t('credits.credits-acknowledgments')}
+				{t('credits.title')}
 			</h1>
 			<p class="credits__intro">
-				{t('credits.a-note-on-the-third-party-tools-and-serv')}
+				{t('credits.intro')}
 			</p>
 
 			<section class="credits__group" aria-labelledby="credits-tools">
-				<h2 id="credits-tools">{t('credits.tools-and-libraries')}</h2>
+				<h2 id="credits-tools">{t('credits.tools-title')}</h2>
 				<ul>
-					<li><a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a> — <span>{t('credits.website-framework')}</span></li>
-					<li><a href="https://docs.astro.build/en/guides/integrations-guide/mdx/" target="_blank" rel="noopener noreferrer">Astro MDX</a>, <a href="https://docs.astro.build/en/guides/integrations-guide/rss/" target="_blank" rel="noopener noreferrer">RSS</a>, <a href="https://docs.astro.build/en/guides/integrations-guide/sitemap/" target="_blank" rel="noopener noreferrer">Sitemap</a> — <span>{t('credits.site-integrations')}</span></li>
-					<li><a href="https://www.npmjs.com/package/astro-critters" target="_blank" rel="noopener noreferrer">astro-critters</a> — <span>{t('credits.critical-css-inlining')}</span></li>
-					<li><a href="https://www.typescriptlang.org/" target="_blank" rel="noopener noreferrer">TypeScript</a> — <span>{t('credits.programming-language-and-type-checking')}</span></li>
-					<li><a href="https://sharp.pixelplumbing.com/" target="_blank" rel="noopener noreferrer">Sharp</a> — <span>{t('credits.image-processing-during-builds')}</span></li>
-					<li><a href="https://www.cypress.io/" target="_blank" rel="noopener noreferrer">Cypress</a>, <a href="https://prettier.io/" target="_blank" rel="noopener noreferrer">Prettier</a>, <a href="https://github.com/svg/svgo" target="_blank" rel="noopener noreferrer">SVGO</a>, <a href="https://github.com/isaacs/rimraf" target="_blank" rel="noopener noreferrer">Rimraf</a> — <span>{t('credits.development-utilities')}</span></li>
+					<li><a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a> — <span>{t('credits.uses.framework')}</span></li>
+					<li><a href="https://docs.astro.build/en/guides/integrations-guide/mdx/" target="_blank" rel="noopener noreferrer">Astro MDX</a>, <a href="https://docs.astro.build/en/guides/integrations-guide/rss/" target="_blank" rel="noopener noreferrer">RSS</a>, <a href="https://docs.astro.build/en/guides/integrations-guide/sitemap/" target="_blank" rel="noopener noreferrer">Sitemap</a> — <span>{t('credits.uses.integrations')}</span></li>
+					<li><a href="https://www.npmjs.com/package/astro-critters" target="_blank" rel="noopener noreferrer">astro-critters</a> — <span>{t('credits.uses.critical-css')}</span></li>
+					<li><a href="https://www.typescriptlang.org/" target="_blank" rel="noopener noreferrer">TypeScript</a> — <span>{t('credits.uses.typescript')}</span></li>
+					<li><a href="https://sharp.pixelplumbing.com/" target="_blank" rel="noopener noreferrer">Sharp</a> — <span>{t('credits.uses.image-processing')}</span></li>
+					<li><a href="https://www.cypress.io/" target="_blank" rel="noopener noreferrer">Cypress</a>, <a href="https://prettier.io/" target="_blank" rel="noopener noreferrer">Prettier</a>, <a href="https://github.com/svg/svgo" target="_blank" rel="noopener noreferrer">SVGO</a>, <a href="https://github.com/isaacs/rimraf" target="_blank" rel="noopener noreferrer">Rimraf</a> — <span>{t('credits.uses.dev-utilities')}</span></li>
 				</ul>
 			</section>
 
 			<section class="credits__group" aria-labelledby="credits-services">
-				<h2 id="credits-services">{t('credits.external-services-and-assets')}</h2>
+				<h2 id="credits-services">{t('credits.services-title')}</h2>
 				<ul>
-					<li><a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts</a> — <span>{t('credits.poppins-and-display-fonts')}</span></li>
-					<li><a href="https://pangrampangram.com/products/gatwick-glider" target="_blank" rel="noopener noreferrer">PP Gatwick Glider</a> — <span>{t('credits.title-typeface-used-under-a-personal-use')}</span></li>
-					<li><a href="https://devicon.dev/" target="_blank" rel="noopener noreferrer">Devicon</a> (<span>{t('credits.served-by')}</span> <a href="https://www.jsdelivr.com/" target="_blank" rel="noopener noreferrer">jsDelivr</a>) — <span>{t('credits.technology-icons')}</span></li>
-					<li><a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> — <span>{t('credits.contact-form-delivery')}</span></li>
-					<li><a href="https://www.w3.org/WAI/WCAG2AA-Conformance" target="_blank" rel="noopener noreferrer">W3C</a> — <span>{t('credits.source-of-the-wcag-badge-shown-in-the-fo')}</span></li>
+					<li><a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts</a> — <span>{t('credits.uses.fonts')}</span></li>
+					<li><a href="https://pangrampangram.com/products/gatwick-glider" target="_blank" rel="noopener noreferrer">PP Gatwick Glider</a> — <span>{t('credits.uses.title-typeface')}</span></li>
+					<li><a href="https://devicon.dev/" target="_blank" rel="noopener noreferrer">Devicon</a> (<span>{t('credits.served-by')}</span> <a href="https://www.jsdelivr.com/" target="_blank" rel="noopener noreferrer">jsDelivr</a>) — <span>{t('credits.uses.icons')}</span></li>
+					<li><a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> — <span>{t('credits.uses.contact-form')}</span></li>
+					<li><a href="https://www.w3.org/WAI/WCAG2AA-Conformance" target="_blank" rel="noopener noreferrer">W3C</a> — <span>{t('credits.uses.wcag-badge')}</span></li>
 				</ul>
 			</section>
 		</div>

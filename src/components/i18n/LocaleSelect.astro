@@ -3,7 +3,7 @@ import { LOCALES, DEFAULT_LOCALE, useTranslations, type Lang } from '../../i18n'
 const t = useTranslations(Astro.currentLocale as Lang);
 // Select drives the client-side switcher (src/scripts/i18n-client.ts) — no navigation
 ---
-<select id="localeSelect" aria-label={t('i18n.localeselect.language')}>
+<select id="localeSelect" aria-label={t('i18n.language')}>
 	{
 		Object.entries(LOCALES).map(([lang, cfg]) => (
 			<option value={lang} selected={lang === DEFAULT_LOCALE}>

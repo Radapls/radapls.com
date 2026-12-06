@@ -2,10 +2,11 @@
 // Usage: pnpm check:i18n — exits 1 on missing/empty keys or keys used but not defined.
 import fs from 'node:fs';
 import path from 'node:path';
+import { flatten } from '../src/i18n/flatten.ts';
 
 const dir = 'src/i18n/locales';
 const L = Object.fromEntries(
-	fs.readdirSync(dir).map((f) => [f.replace('.json', ''), JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))]),
+	fs.readdirSync(dir).map((f) => [f.replace('.json', ''), flatten(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))]),
 );
 const keys = new Set(Object.values(L).flatMap(Object.keys));
 

@@ -5,16 +5,17 @@ import Moai from '@components/Moai.astro';
 import RaceBibs from '@components/RaceBibs.astro';
 import Logo from '@assets/img/JFRA.svg';
 import Illustration from '@assets/img/illustration.webp';
+import Pottery from '@assets/img/pottery.webp';
 import CuerposDeAguaPdf from '@assets/documents/Trujillo_cuerpos_y_agua.pdf?url';
 import EnClavesDePazPdf from '@assets/documents/en-claves-de-paz-no-5.pdf?url';
 import BugaPoliticsPdf from '@assets/documents/la-descomposicion-organizaciones-politicas-buga.pdf?url';
 import PasaLaVozArchiveCopy from '@assets/documents/revista-pasa-la-voz-edicion-23-archive-copy.pdf?url';
+import PasaLaVozPreview from '@assets/img/publications/pasa-la-voz-page-46.jpg';
 import ArtDecoPoster from '@assets/img/posters/SAMCRO Art Deco-01.png';
 import ConstructivismPoster from '@assets/img/posters/SAMCRO Constructivismo-01.png';
 import JaponismPoster from '@assets/img/posters/SAMCRO Japonismo-01.png';
 import PsychedeliaPoster from '@assets/img/posters/SAMCRO Psicodelia-01.png';
 import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
 import { BLOG_URL } from 'src/consts';
 
 import filter1 from '@assets/videos/filter_1.mp4';
@@ -25,65 +26,61 @@ import filter4 from '@assets/videos/filter_4.mp4';
 import { useTranslations, type Lang } from 'src/i18n';
 
 const t = useTranslations(Astro.currentLocale as Lang);
-const publications = (await getCollection('blog'))
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-	.slice(0, 3);
-const documentPublications: {
-	title: string;
-	type: string;
-	pdf: string;
-	contributor: string;
-	archive?: string;
-}[] = [
+// Featured: the whole page with my poem; the button opens the PDF on that page.
+const featuredPublication = {
+	title: 'Te sueño en Sans Serifa',
+	type: t('about.publications.types.magazine-poem'),
+	pdf: `${PasaLaVozArchiveCopy}#page=46`,
+	preview: PasaLaVozPreview,
+	contributor: t('about.publications.poem-credit'),
+	archive:
+		'https://web.archive.org/web/20230227202541/https://issuu.com/comitepasalavoz/docs/revista_pas__la_voz_edici_n_23___2_',
+};
+// The rest: compact text cards, each deep-linked to the page with my piece.
+const documentPublications = [
 	{
 		title: 'Cuerpos de agua',
-		type: t('about.pdf-publication'),
-		pdf: CuerposDeAguaPdf,
+		type: t('about.publications.types.pdf'),
+		pdf: `${CuerposDeAguaPdf}#page=1`,
 		contributor: '',
 	},
 	{
 		title: 'En - claves de paz · Boletín No. 5',
-		type: t('about.peace-bulletin'),
-		pdf: EnClavesDePazPdf,
-		contributor: t('about.by-juan-felipe-rada'),
+		type: t('about.publications.types.bulletin'),
+		pdf: `${EnClavesDePazPdf}#page=5`,
+		contributor: t('about.publications.by-author'),
 	},
 	{
 		title:
 			'La descomposición de las organizaciones políticas en Buga en las contiendas electorales (1997–2003) y la relación entre paramilitares y políticos',
-		type: t('about.undergraduate-thesis'),
-		pdf: BugaPoliticsPdf,
-		contributor: t('about.co-authored-by-juan-felipe-rada-arias'),
-	},
-	{
-		title: 'Te sueño en Sans Serifa',
-		type: t('about.poem-pasa-la-voz-magazine'),
-		pdf: PasaLaVozArchiveCopy,
-		contributor: t('about.poem-by-juan-felipe-rada-arias-23rd-edit'),
-		archive:
-			'https://web.archive.org/web/20230227202541/https://issuu.com/comitepasalavoz/docs/revista_pas__la_voz_edici_n_23___2_',
+		type: t('about.publications.types.thesis'),
+		pdf: `${BugaPoliticsPdf}#page=1`,
+		contributor: t('about.publications.co-author'),
 	},
 ];
-// Fun facts: SAMCRO (my cat) posters I designed on my own, one per style.
+const ARROW =
+	'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>';
+// Fun facts: SAMCRO (my cat) posters, early assignments from my design course, one per style.
 const posters = [
 	{
 		src: ArtDecoPoster,
-		title: t('about.poster-art-deco'),
-		alt: t('about.poster-art-deco-alt'),
+		title: t('about.fun-facts.posters.art-deco.title'),
+		alt: t('about.fun-facts.posters.art-deco.alt'),
 	},
 	{
 		src: ConstructivismPoster,
-		title: t('about.poster-constructivism'),
-		alt: t('about.poster-constructivism-alt'),
+		title: t('about.fun-facts.posters.constructivism.title'),
+		alt: t('about.fun-facts.posters.constructivism.alt'),
 	},
 	{
 		src: JaponismPoster,
-		title: t('about.poster-japonism'),
-		alt: t('about.poster-japonism-alt'),
+		title: t('about.fun-facts.posters.japonism.title'),
+		alt: t('about.fun-facts.posters.japonism.alt'),
 	},
 	{
 		src: PsychedeliaPoster,
-		title: t('about.poster-psychedelia'),
-		alt: t('about.poster-psychedelia-alt'),
+		title: t('about.fun-facts.posters.psychedelia.title'),
+		alt: t('about.fun-facts.posters.psychedelia.alt'),
 	},
 ];
 ---
@@ -93,12 +90,12 @@ const posters = [
 		<header class="about__hero layout-center">
 			<h1 class="section__title" id="about-title">
 				{
-					t('about.about')
+					t('about.hero.title')
 				}
 			</h1>
 			<p class="about__summary">
 				{
-					t('about.brazil-based-multidisciplinary-humanist-')
+					t('about.hero.summary')
 				}
 			</p>
 		</header>
@@ -108,22 +105,22 @@ const posters = [
 <section
 	class="about section"
 	id="About"
-	aria-label={t('about.my-room')}
+	aria-label={t('about.moodboard.section-label')}
 >
 	<div class="about__container container layout-grid layout-items-start">
 		<header class="about-section-heading layout-full">
 			<p class="about-section-kicker">01</p>
-			<h2>{t('about.moodboard')}</h2>
+			<h2>{t('about.moodboard.title')}</h2>
 		</header>
 		<div
 			class="about__gallery layout-full"
 			role="group"
-			aria-label={t('about.a-few-things-from-my-room')}
+			aria-label={t('about.moodboard.label')}
 		>
 			<div class="about__portrait-core">
 				<Image
 					class="about__portrait"
-					alt={t('about.digital-illustration-of-juan-felipe-rada')}
+					alt={t('about.moodboard.portrait-alt')}
 					src={Illustration}
 					widths={[240, 352, 480]}
 					sizes="(max-width: 767px) 180px, 240px"
@@ -132,119 +129,42 @@ const posters = [
 				/>
 			</div>
 
-			<div
-				class="about__orbit-item about__orbit-item--moai"
-				role="button"
-				tabindex="0"
-				aria-expanded="false"
-				aria-controls="about-preview-moai"
-				aria-label={t('about.a-moai-from-my-room')}
-				aria-describedby="about-note-moai"
-			>
-				<span class="about__orbit-orb" aria-hidden="true"></span>
-				<div class="about__orbit-preview about__moai" id="about-preview-moai"><Moai /></div>
-				<p class="about__orbit-note" id="about-note-moai">
-					{
-						t('about.a-small-stone-moai-kept-close-among-the-')
-					}
-				</p>
-			</div>
+			{/* no visible captions: the pieces speak for themselves; the old caption text stays as the accessible name */}
+			<figure class="about__wall-item about__wall-item--moai" aria-label={t('about.moodboard.moai.caption')}>
+				<div class="about__moai" role="img" aria-label={t('about.moodboard.moai.label')}><Moai /></div>
+			</figure>
 
-			<div
-				class="about__orbit-item about__orbit-item--type"
-				role="button"
-				tabindex="0"
-				aria-expanded="false"
-				aria-controls="about-preview-type"
-				aria-label={t('about.typography-specimen-poster')}
-				aria-describedby="about-note-type"
-			>
-				<span class="about__orbit-orb" aria-hidden="true"></span>
-				<div class="about__orbit-preview" id="about-preview-type"><TypeSpecimen /></div>
-				<p class="about__orbit-note" id="about-note-type">
-					{
-						t('about.a-specimen-poster-for-the-typefaces-i-ke')
-					}
-				</p>
-			</div>
+			<figure class="about__wall-item about__wall-item--type" aria-label={t('about.moodboard.type.caption')}>
+				<TypeSpecimen />
+			</figure>
 
-			<div
-				class="about__orbit-item about__orbit-item--bibs"
-				role="button"
-				tabindex="0"
-				aria-expanded="false"
-				aria-controls="about-preview-bibs"
-				aria-label={t('about.race-bib-collection')}
-				aria-describedby="about-note-bibs"
-			>
-				<span class="about__orbit-orb" aria-hidden="true"></span>
-				<div class="about__orbit-preview" id="about-preview-bibs">
-					<RaceBibs class="about__orbit-bibs" />
-				</div>
-				<p class="about__orbit-note" id="about-note-bibs">
-					{
-						t('about.each-bib-marks-a-race-a-route-and-a-fini')
-					}
-				</p>
-			</div>
+			<figure class="about__wall-item about__wall-item--bibs" aria-label={t('about.moodboard.bibs.caption')}>
+				<RaceBibs class="about__wall-bibs" />
+			</figure>
 
-			<div
-				class="about__orbit-item about__orbit-item--flag"
-				role="button"
-				tabindex="0"
-				aria-expanded="false"
-				aria-controls="about-preview-flag"
-				aria-label={t('about.a-phrase-i-keep-on-my-wall')}
-				aria-describedby="about-note-flag"
-			>
-				<span class="about__orbit-orb" aria-hidden="true"></span>
-				<div class="about__orbit-preview" id="about-preview-flag"><Flag /></div>
-				<p class="about__orbit-note" id="about-note-flag">
-					{
-						t('about.a-reminder-to-stay-curious-and-make-room')
-					}
-				</p>
-			</div>
+			<figure class="about__wall-item about__wall-item--flag">
+				<Flag />
+			</figure>
 
-			<div
-				class="about__orbit-item about__orbit-item--quote about__orbit-item--lower"
-				role="button"
-				tabindex="0"
-				aria-expanded="false"
-				aria-controls="about-preview-quote"
-				aria-label={t('about.a-note-about-my-work-and-writing')}
-			>
-				<span class="about__orbit-orb" aria-hidden="true"></span>
-				<blockquote class="about__intro about__quote-preview" id="about-preview-quote">
-					<p class="about__lead">
-						{
-							t('about.i-work-as-a-ui-ux-developer-in-telecommu')
-						}
-					</p>
-					<p class="about__lead">
-						{
-							t('about.i-also-write-my-opinions-are-personal-sh')
-						}
-					</p>
+			<figure class="about__wall-item about__wall-item--quote" aria-label={t('about.moodboard.quote.label')}>
+				<blockquote class="about__intro">
+					<p class="about__lead">{t('about.moodboard.quote.work')}</p>
+					<p class="about__lead">{t('about.moodboard.quote.writing')}</p>
 				</blockquote>
-			</div>
+			</figure>
 
 			<a
-				rel="nofollow"
-				href="/CV_Juan_Felipe_Rada.pdf"
-				target="_blank"
-				class="about__poster about__orbit-item about__orbit-item--cv"
-				aria-label={t('about.download-cv')}
+				href="/cv"
+				class="about__poster about__wall-item about__wall-item--cv"
+				aria-label={t('about.moodboard.cv')}
 			>
-				<span class="about__orbit-orb" aria-hidden="true"></span>
 				<span class="about__poster-frame">
 					<Logo class="about__poster-logo" role="img" aria-hidden="true" width={44} height={44} />
 					<span class="about__poster-text" aria-hidden="true"></span>
 					<span class="about__poster-text about__poster-text--short" aria-hidden="true"></span>
 					<span class="about__poster-text" aria-hidden="true"></span>
 					<span class="about__poster-hint">
-						{t('about.download-cv')}
-						<i class="uil uil-external-link-alt" aria-hidden="true"></i>
+						{t('about.moodboard.cv')}
 					</span>
 				</span>
 			</a>
@@ -257,84 +177,79 @@ const posters = [
 		<header class="about-section-heading layout-full">
 			<p class="about-section-kicker">02</p>
 			<h2 id="publications-title">
-				{t('about.publications')}
+				{t('about.publications.title')}
 			</h2>
 		</header>
+		<article class="publication-feature layout-full">
+			{/* the page is a mouse shortcut to the same PDF; keyboard and screen readers use the button */}
+			<a
+				class="publication-feature__page"
+				href={featuredPublication.pdf}
+				target="_blank"
+				rel="noopener noreferrer"
+				tabindex="-1"
+				aria-hidden="true"
+			>
+				<Image
+					src={featuredPublication.preview}
+					alt=""
+					widths={[480, 800, 1140]}
+					sizes="(max-width: 767px) 100vw, 38rem"
+					loading="lazy"
+					decoding="async"
+				/>
+			</a>
+			<div class="publication-feature__details">
+				<p>{featuredPublication.type}</p>
+				<h3>{featuredPublication.title}</h3>
+				<p>{featuredPublication.contributor}</p>
+				<a
+					class="publication-feature__btn"
+					href={featuredPublication.pdf}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					{t('about.publications.full-pdf')}
+					<Fragment set:html={ARROW} />
+				</a>
+				<a
+					class="publication-feature__btn publication-feature__btn--ghost"
+					href={featuredPublication.archive}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					{t('about.publications.archive-link')}
+					<Fragment set:html={ARROW} />
+				</a>
+			</div>
+		</article>
 		<div class="publication-grid layout-full">
 			{
 				documentPublications.map((publication) => (
 					<article class="publication-document">
 						<a href={publication.pdf} target="_blank" rel="noopener noreferrer">
 							<div class="publication-document__details">
-								<p>
-									{publication.type}
-								</p>
+								<p>{publication.type}</p>
 								<h3>{publication.title}</h3>
 								{publication.contributor && <p>{publication.contributor}</p>}
 								<span>
-									{t('about.view-publication')}
-									<svg
-										viewBox="0 0 24 24"
-										width="14"
-										height="14"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="2"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-										aria-hidden="true"
-									>
-										<path d="M7 17 17 7M8 7h9v9"></path>
-									</svg>
+									{t('about.publications.full-pdf')}
+									<Fragment set:html={ARROW} />
 								</span>
 							</div>
 						</a>
-						{publication.archive && (
-							<a
-								class="publication-document__source"
-								href={publication.archive}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								{t('about.archived-issuu-source')}
-							</a>
-						)}
-					</article>
-				))
-			}
-			{
-				publications.map((publication) => (
-					<article class="publication-card">
-						<p class="publication-meta">
-							<span>
-								{publication.data.type === 'poem'
-									? t('about.poem')
-									: t('about.essay')}
-							</span>
-							<time datetime={publication.data.pubDate.toISOString()}>
-								{publication.data.pubDate.toLocaleDateString(publication.data.lang ?? 'en', {
-									year: 'numeric',
-									month: 'short',
-								})}
-							</time>
-						</p>
-						<h3>
-							<a href={`${BLOG_URL}/${publication.id}/`} target="_blank" rel="noopener noreferrer">
-								{publication.data.title}
-							</a>
-						</h3>
 					</article>
 				))
 			}
 		</div>
 		<a
 			class="about-more-writing layout-full"
-			href={`${BLOG_URL}/`}
-			target="_blank"
-			rel="noopener noreferrer"
+			href="/blog/"
+			data-blog-link
+			data-blog-url={`${BLOG_URL}/`}
 		>
 			{
-				t('about.read-all-my-writing')
+				t('about.publications.read-all')
 			}
 			<svg
 				viewBox="0 0 24 24"
@@ -358,9 +273,13 @@ const posters = [
 		<header class="about-section-heading layout-full">
 			<p class="about-section-kicker">03</p>
 			<h2 id="facts-title">
-				{t('about.fun-facts')}
+				{t('about.fun-facts.title')}
 			</h2>
 		</header>
+		<div class="poster-intro layout-full">
+			<h3>{t('about.fun-facts.posters.title')}</h3>
+			<p>{t('about.fun-facts.posters.description')}</p>
+		</div>
 		<div class="poster-strip layout-full">
 			{
 				posters.map((poster) => (
@@ -382,25 +301,25 @@ const posters = [
 			}
 		</div>
 		<div class="spark-sub layout-full">
-			<h3>{t('about.spark-ar-filters')}</h3>
+			<h3>{t('about.fun-facts.spark.title')}</h3>
 			<p class="spark-sub__text">
-				{t('about.spark-ar-description')}
+				{t('about.fun-facts.spark.description')}
 				<a
 					href="https://spark.meta.com/learn/FAQ/Meta-spark-update"
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					{t('about.spark-ar-removed-link')}
+					{t('about.fun-facts.spark.removed-link')}
 				</a>
-				{t('about.spark-ar-description-end')}
+				{t('about.fun-facts.spark.description-end')}
 			</p>
 			<div class="spark-sub__videos">
 				{
 					[
-						{ src: filter1, label: 'about.spark-filter-1' },
-						{ src: filter2, label: 'about.spark-filter-2' },
-						{ src: filter3, label: 'about.spark-filter-3' },
-						{ src: filter4, label: 'about.spark-filter-4' },
+						{ src: filter1, label: 'about.fun-facts.spark.filters.1' },
+						{ src: filter2, label: 'about.fun-facts.spark.filters.2' },
+						{ src: filter3, label: 'about.fun-facts.spark.filters.3' },
+						{ src: filter4, label: 'about.fun-facts.spark.filters.4' },
 					].map(({ src, label }) => (
 						<span
 							class="spark-sub__tile"
@@ -412,6 +331,21 @@ const posters = [
 					))
 				}
 			</div>
+		</div>
+		<div class="pottery layout-full">
+			<div>
+				<h3>{t('about.fun-facts.pottery.title')}</h3>
+				<p class="pottery__text">{t('about.fun-facts.pottery.description')}</p>
+			</div>
+			<Image
+				class="pottery__image"
+				src={Pottery}
+				alt={t('about.fun-facts.pottery.alt')}
+				widths={[320, 640]}
+				sizes="(max-width: 1023px) 100vw, 24rem"
+				loading="lazy"
+				decoding="async"
+			/>
 		</div>
 	</div>
 </section>
@@ -485,31 +419,77 @@ const posters = [
 	}
 	.publication-grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--layout-gap);
 	}
-	.publication-card {
-		min-height: 12rem;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		gap: 2rem;
-		padding: clamp(1.25rem, 2.5vw, 2rem);
-		border: 1px solid color-mix(in srgb, var(--title-color) 18%, transparent);
+
+	/* Featured: the whole page with the poem, uncropped, beside its details */
+	.publication-feature {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		overflow: hidden;
+		border: 1px solid color-mix(in srgb, var(--first-color) 35%, transparent);
 		border-radius: var(--radius-md);
 		background: var(--body-color);
+	}
+	.publication-feature__page {
+		display: block;
+		border-right: 1px solid color-mix(in srgb, var(--title-color) 15%, transparent);
+		background: #fff;
+	}
+	.publication-feature__page :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.publication-feature__details {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.75rem;
+		padding: clamp(1.5rem, 4vw, 3rem);
+	}
+	.publication-feature__details > p {
+		color: var(--text-color-light);
+	}
+	.publication-feature__details h3 {
+		font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+		line-height: 1.1;
+	}
+	/* two full-width buttons: the PDF (primary) and the archived source */
+	.publication-feature__btn {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.85rem 1.25rem;
+		border: 1px solid transparent;
+		border-radius: 999px;
+		background: var(--first-color-deep, var(--first-color));
+		color: #fff;
+		font-weight: var(--font-medium);
+		text-decoration: none;
 		transition:
-			transform 180ms ease,
-			border-color 180ms ease;
+			background-color 160ms ease,
+			color 160ms ease;
 	}
-	.publication-card:hover {
-		transform: translateY(-3px);
+	.publication-feature__btn:first-of-type {
+		margin-top: 1rem;
+	}
+	.publication-feature__btn--ghost {
 		border-color: var(--first-color);
+		background: transparent;
+		color: var(--first-color);
 	}
+	.publication-feature__btn:hover,
+	.publication-feature__btn:focus-visible {
+		background: var(--first-color);
+		color: #fff;
+	}
+
 	.publication-document {
 		display: flex;
 		flex-direction: column;
-		min-height: 12rem;
 		overflow: hidden;
 		border: 1px solid color-mix(in srgb, var(--title-color) 18%, transparent);
 		border-radius: var(--radius-md);
@@ -522,6 +502,7 @@ const posters = [
 		transform: translateY(-3px);
 		border-color: var(--first-color);
 	}
+	/* compact text card; the whole card opens the PDF */
 	.publication-document > a {
 		display: flex;
 		flex: 1;
@@ -529,16 +510,12 @@ const posters = [
 		color: inherit;
 		text-decoration: none;
 	}
-	.publication-document__source {
-		padding: 0 clamp(1.1rem, 2vw, 1.5rem) 1.25rem;
-		font-size: var(--smaller-font-size);
-		color: var(--first-color);
-	}
 	.publication-document__details {
 		display: flex;
 		flex-direction: column;
-		gap: 0.75rem;
-		padding: clamp(1.1rem, 2vw, 1.5rem);
+		gap: 0.5rem;
+		flex: 1;
+		padding: 1.1rem 1.25rem;
 	}
 	.publication-document__details > p {
 		font-size: var(--smaller-font-size);
@@ -549,8 +526,8 @@ const posters = [
 		overflow: hidden;
 	}
 	.publication-document__details h3 {
-		font-size: clamp(1.35rem, 2.3vw, 1.75rem);
-		line-height: 1.15;
+		font-size: 1.1rem;
+		line-height: 1.25;
 		display: -webkit-box;
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 3;
@@ -568,21 +545,6 @@ const posters = [
 	}
 	.publication-document__details > span :global(svg) {
 		color: var(--first-color);
-	}
-	.publication-meta {
-		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		font-size: var(--smaller-font-size);
-		color: var(--text-color-light);
-	}
-	.publication-card h3 {
-		font-size: clamp(1.2rem, 2.3vw, 1.75rem);
-		line-height: 1.2;
-	}
-	.publication-card h3 a {
-		color: inherit;
-		text-decoration: none;
 	}
 	.about-more-writing span,
 	.about-more-writing :global(svg) {
@@ -603,6 +565,27 @@ const posters = [
 		.publication-grid {
 			grid-template-columns: minmax(0, 1fr);
 		}
+		.publication-feature {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.publication-feature__page {
+			border-right: 0;
+			border-bottom: 1px solid color-mix(in srgb, var(--title-color) 15%, transparent);
+		}
+	}
+	/* same type scale as the Spark AR intro below */
+	.poster-intro {
+		display: grid;
+		gap: 1rem;
+	}
+	.poster-intro h3 {
+		font-size: clamp(1.2rem, 2.3vw, 1.75rem);
+		line-height: 1.2;
+	}
+	.poster-intro p {
+		max-width: 60ch;
+		line-height: 1.7;
+		color: var(--text-color);
 	}
 	/* SAMCRO posters: one row, image on top and caption under it */
 	.poster-strip {
@@ -641,11 +624,8 @@ const posters = [
 		}
 	}
 	@media (max-width: 767px) {
-		.poster-strip {
-			grid-template-columns: minmax(0, 1fr);
-		}
-		.poster-strip__image {
-			max-width: 320px;
+		.poster-strip__title {
+			font-size: var(--normal-font-size);
 		}
 	}
 	/* Spark AR filters: folded in from the retired project page */
@@ -682,9 +662,16 @@ const posters = [
 		.spark-sub__text {
 			grid-column: 1;
 		}
+		.spark-sub h3 {
+			align-self: end;
+		}
+		.spark-sub__text {
+			align-self: start;
+		}
 		.spark-sub__videos {
 			grid-column: 2;
 			grid-row: 1 / span 2;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
 	.spark-sub__tile {
@@ -698,6 +685,41 @@ const posters = [
 		height: auto;
 		aspect-ratio: 9 / 16;
 		object-fit: cover;
+	}
+	/* Pottery: text beside the photo, same rhythm as the Spark AR block */
+	.pottery {
+		display: grid;
+		gap: var(--layout-gap, 1.25rem);
+		align-items: center;
+		margin-top: calc(var(--layout-gap, 1.25rem) * 2);
+	}
+	.pottery h3 {
+		margin-bottom: 1rem;
+		font-size: clamp(1.2rem, 2.3vw, 1.75rem);
+		line-height: 1.2;
+	}
+	.pottery__text {
+		max-width: 60ch;
+		line-height: 1.7;
+		color: var(--text-color);
+	}
+	.pottery__image {
+		width: 100%;
+		max-width: 24rem;
+		height: auto;
+		display: block;
+		border-radius: var(--radius-md);
+		box-shadow: var(--shadow-sm);
+	}
+	@media (min-width: 1024px) {
+		/* photo left, text right */
+		.pottery {
+			grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+			column-gap: calc(var(--layout-gap, 1.25rem) * 2);
+		}
+		.pottery__image {
+			order: -1;
+		}
 	}
 	blockquote.about__intro {
 		position: relative;
@@ -725,9 +747,6 @@ const posters = [
 		font-style: normal;
 		line-height: 1;
 	}
-	blockquote.about__quote-preview::before {
-		content: none;
-	}
 	.about__lead {
 		text-align: left;
 		line-height: 1.55;
@@ -749,18 +768,24 @@ const posters = [
 	.about__moai :global(.moai) {
 		width: 5.5rem;
 	}
+	/* Moodboard as a gallery wall: every piece and its caption is always
+	   visible (no hover-to-reveal). One column on mobile, two on tablet,
+	   three around the portrait on desktop. */
 	.about__gallery {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: minmax(0, 1fr);
 		align-items: center;
-		gap: clamp(0.75rem, 2vw, 1.5rem);
+		gap: clamp(2rem, 4vw, 3.5rem);
+		/* the wall: a lit plaster panel the pieces hang on */
+		padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 4rem);
+		border-radius: var(--radius-md);
+		background: color-mix(in srgb, var(--container-color) 55%, transparent);
+		box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--title-color) 8%, transparent);
 	}
 	.about__portrait-core {
-		position: relative;
 		display: grid;
-		justify-items: center;
-		grid-column: 1 / -1;
-		padding: 0;
+		place-items: center;
+		align-self: center;
 	}
 	.about__portrait {
 		width: clamp(12rem, 24vw, 18rem);
@@ -770,85 +795,69 @@ const posters = [
 		object-position: center;
 		border-radius: 50%;
 	}
-	.about__orbit-item {
-		position: relative;
+	.about__wall-item {
 		display: flex;
 		min-width: 0;
-		min-height: 11rem;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
-		gap: 0.75rem;
-		padding: 1rem;
-		border: 1px solid color-mix(in srgb, var(--title-color) 16%, transparent);
-		border-radius: var(--radius-md);
-		background: color-mix(in srgb, var(--container-color) 48%, transparent);
+		gap: 1rem;
+		margin: 0;
 		text-align: center;
-		cursor: pointer;
+		/* hung slightly off-square, like pieces pinned to a wall */
+		rotate: var(--wall-tilt, 0deg);
 	}
-	.about__orbit-item:focus-visible {
-		outline: 3px solid var(--first-color);
-		outline-offset: 4px;
+	/* each object casts a soft shadow on the wall */
+	.about__wall-item > :first-child {
+		filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.35));
 	}
-	.about__orbit-note {
-		position: absolute !important;
-		width: 1px !important;
-		height: 1px !important;
-		padding: 0 !important;
-		margin: -1px !important;
-		overflow: hidden !important;
-		clip: rect(0, 0, 0, 0) !important;
-		clip-path: inset(50%) !important;
-		white-space: nowrap !important;
-		border: 0 !important;
+	.about__wall-item--moai {
+		--wall-tilt: -1deg;
 	}
-	.about__orbit-preview {
-		display: grid;
-		place-items: center;
+	.about__wall-item--type {
+		--wall-tilt: 1.2deg;
 	}
-	.about__quote-mark {
-		display: grid;
-		width: 4rem;
-		aspect-ratio: 1;
-		place-items: center;
-		border: 1px solid color-mix(in srgb, var(--first-color) 45%, transparent);
-		border-radius: 50%;
-		color: var(--first-color);
-		font-family: Georgia, serif;
-		font-size: 4rem;
-		line-height: 1;
+	.about__wall-item--bibs {
+		--wall-tilt: -0.8deg;
 	}
-	.about__orbit-bibs {
+	.about__wall-item--flag {
+		--wall-tilt: 0.6deg;
+	}
+	.about__wall-item--quote {
+		align-items: stretch;
+	}
+	.about__wall-bibs {
 		width: 100%;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.35rem;
 	}
-	.about__orbit-bibs :global(.bibs__item) {
+	.about__wall-bibs :global(.bibs__item) {
 		min-width: 0;
 		padding-top: 0.25rem;
 	}
-	.about__orbit-bibs :global(.bibs__card) {
+	.about__wall-bibs :global(.bibs__card) {
 		width: 100%;
 		padding: 0.3rem 0.35rem;
 	}
-	.about__orbit-bibs :global(.bibs__race) {
+	.about__wall-bibs :global(.bibs__race) {
 		max-width: 100%;
 		overflow: hidden;
 		font-size: 0.42rem;
 		letter-spacing: 0.06em;
 		text-overflow: ellipsis;
 	}
-	.about__orbit-bibs :global(.bibs__number) {
+	.about__wall-bibs :global(.bibs__number) {
 		font-size: 0.9rem;
 	}
-	.about__orbit-item--flag :global(.quote-container) {
-		width: max-content;
-		max-width: calc(100vw - 2rem);
+	/* the sign reads as one line, never wrapped */
+	.about__wall-item--flag :global(.quote-container) {
+		width: auto;
+		max-width: 100%;
 		margin: 0;
-		padding: 0.3rem 0.4rem;
-		border-width: 0.2rem;
-		font-size: clamp(0.45rem, 2vw, 0.7rem);
+		padding: 0.5rem 1rem;
+		border-width: 0.25rem;
+		font-size: clamp(0.6rem, 2.4vw, 1.5rem);
 		white-space: nowrap;
 	}
 
@@ -884,13 +893,12 @@ const posters = [
 		gap: 0.65rem;
 		width: 10rem;
 		padding: 1.5rem 1.1rem 1.1rem;
-		background: var(--container-color);
-		border: 2px solid var(--title-color);
-		/* inner mat, like a picture frame */
-		box-shadow:
-			inset 0 0 0 5px var(--body-color),
-			inset 0 0 0 6px color-mix(in srgb, var(--title-color) 35%, transparent),
-			var(--shadow-md);
+		/* a printed sheet, same paper family as the type specimen, so the
+		   dark-purple half of the logo stays visible on dark mode */
+		background: #f4ecd8;
+		border-top: 4px solid var(--first-color);
+		border-radius: 2px;
+		box-shadow: var(--shadow-md);
 		/* the frame hangs from the nail: it pivots on the nail point
 		   (top of the strings, above the frame), not its own center —
 		   hover straightens the swing while the nail stays put */
@@ -931,7 +939,7 @@ const posters = [
 		width: 100%;
 		height: 0.4rem;
 		border-radius: var(--radius-pill);
-		background: color-mix(in srgb, var(--text-color) 22%, transparent);
+		background: rgb(43 38 32 / 0.18);
 	}
 	.about__poster-text--short {
 		width: 65%;
@@ -942,234 +950,105 @@ const posters = [
 		align-items: center;
 		gap: 0.35rem;
 		padding-top: 0.75rem;
-		border-top: 1px solid color-mix(in srgb, var(--title-color) 25%, transparent);
+		border-top: 1px solid rgb(43 38 32 / 0.2);
 		font-size: var(--smaller-font-size);
 		font-weight: var(--font-semi-bold);
 		letter-spacing: 0.05em;
-		color: var(--first-color);
+		color: #452873; /* logo purple: readable on the paper */
 	}
 	.about__poster-hint i {
 		font-size: 0.8rem;
 	}
 
 	@media screen and (max-width: 767px) {
+		/* phones: pair the two small framed pieces, trim the bib stack */
 		.about__gallery {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 1rem;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-areas:
+				'portrait portrait'
+				'type     type'
+				'bibs     bibs'
+				'moai     cv'
+				'flag     flag'
+				'quote    quote';
+			column-gap: 1rem;
+		}
+		.about__portrait-core { grid-area: portrait; }
+		.about__wall-item--type { grid-area: type; }
+		.about__wall-item--bibs { grid-area: bibs; }
+		.about__wall-item--moai { grid-area: moai; }
+		.about__wall-item--cv { grid-area: cv; }
+		.about__wall-item--flag { grid-area: flag; }
+		.about__wall-item--quote { grid-area: quote; }
+		.about__wall-item--moai .about__moai {
+			width: 6.5rem;
+			height: 6.5rem;
+		}
+		.about__wall-item--moai .about__moai :global(.moai) {
+			width: 4.25rem;
+		}
+		.about__wall-item--bibs :global(.bibs__item:nth-child(n + 5)) {
+			display: none;
 		}
 		.about__portrait {
 			width: min(64vw, 16rem);
 		}
-		.about__orbit-item {
-			min-height: 0;
-			padding: 1.25rem;
-		}
-		.about__orbit-note {
-			position: absolute !important;
-		}
 		.about__poster-frame {
-			width: 8.5rem;
-		}
-		.about__orbit-item--flag :global(.quote-container) {
-			max-width: calc(100vw - 2rem);
+			width: 7rem;
+			padding: 1.1rem 0.8rem 0.8rem;
 		}
 	}
 
-	@media screen and (max-width: 380px) {
-		.about__orbit-item {
-			padding: 0.85rem;
-		}
-	}
-
-	@media screen and (min-width: 1024px) and (hover: hover) {
+	@media screen and (min-width: 768px) and (max-width: 1023px) {
 		.about__gallery {
-			position: relative;
-			display: block;
-			min-height: 0;
-			height: clamp(40rem, 72svh, 52rem);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-areas:
+				'portrait portrait'
+				'type     bibs'
+				'moai     cv'
+				'flag     flag'
+				'quote    quote';
+		}
+		.about__portrait-core { grid-area: portrait; }
+		.about__wall-item--type { grid-area: type; }
+		.about__wall-item--bibs { grid-area: bibs; }
+		.about__wall-item--moai { grid-area: moai; }
+		.about__wall-item--cv { grid-area: cv; }
+		.about__wall-item--flag { grid-area: flag; }
+		.about__wall-item--quote { grid-area: quote; }
+	}
+
+	@media screen and (min-width: 1024px) {
+		.about__gallery {
+			grid-template-columns: 1.1fr 0.8fr 1.2fr 0.8fr 1.1fr;
+			/* one row across the whole wall, the sign hung below it */
+			grid-template-areas:
+				'type moai portrait cv   bibs'
+				'flag flag flag     flag flag'
+				'quote quote quote  quote quote';
 		}
 		.about__portrait-core {
-			position: absolute;
-			top: 50%;
-			left: 50%;
-			width: clamp(12rem, 24vw, 18rem);
-			transform: translate(-50%, -50%);
+			grid-area: portrait;
 		}
-		.about__orbit-item {
-			position: absolute;
-			top: var(--orbit-y);
-			left: var(--orbit-x);
-			width: 3.5rem;
-			height: 3.5rem;
-			min-height: 0;
-			padding: 0;
-			border: 0;
-			border-radius: 50%;
-			background: transparent;
-			transform: translate(-50%, -50%);
-			animation: moodboard-float 5s ease-in-out infinite;
-			animation-delay: var(--float-delay, 0s);
-			transition: scale 180ms ease, z-index 180ms ease;
+		.about__wall-item--moai {
+			grid-area: moai;
 		}
-		.about__orbit-orb {
-			position: absolute;
-			inset: 0;
-			border: 1px solid color-mix(in srgb, var(--first-color) 48%, var(--title-color));
-			border-radius: 50%;
-			background:
-				radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--body-color) 82%, white), transparent 55%),
-				color-mix(in srgb, var(--first-color) 25%, var(--container-color));
-			box-shadow: 0 0.4rem 1.2rem color-mix(in srgb, var(--title-color) 15%, transparent);
-			transition: opacity 180ms ease, scale 220ms ease;
+		.about__wall-item--type {
+			grid-area: type;
 		}
-		.about__orbit-item > :not(.about__orbit-orb):not(.about__orbit-note):not(.about__idea-bulb) {
-			position: absolute;
-			top: 50%;
-			left: 50%;
-			width: min(var(--orbit-width), calc(100vw - 2rem));
-			max-width: none;
-			opacity: 0;
-			visibility: hidden;
-			transform: translate(-50%, -50%) scale(0.92);
-			transition:
-				opacity 180ms ease,
-				transform 220ms ease,
-				visibility 180ms ease;
-			pointer-events: auto;
+		.about__wall-item--cv {
+			grid-area: cv;
 		}
-		.about__orbit-item--quote > :not(.about__orbit-orb):not(.about__orbit-note):not(.about__idea-bulb) {
-			z-index: 1;
+		.about__wall-item--bibs {
+			grid-area: bibs;
 		}
-		.about__orbit-item--moai {
-			--orbit-x: 50%;
-			--orbit-y: 15%;
-			--orbit-width: 9rem;
-			--float-delay: -0.7s;
+		.about__wall-item--quote {
+			grid-area: quote;
+			justify-self: center;
+			max-width: 56rem;
 		}
-		.about__orbit-item--type {
-			--orbit-x: 70%;
-			--orbit-y: 27%;
-			--orbit-width: 13rem;
-			--float-delay: -2.1s;
-		}
-		.about__orbit-item--bibs {
-			--orbit-x: 70%;
-			--orbit-y: 73%;
-			--orbit-width: 13rem;
-			--float-delay: -1.4s;
-		}
-		.about__orbit-item--cv {
-			--orbit-x: 30%;
-			--orbit-y: 27%;
-			--orbit-width: 10rem;
-			--float-delay: -3s;
-		}
-		.about__orbit-item--quote {
-			--orbit-x: 30%;
-			--orbit-y: 73%;
-			--orbit-width: 22rem;
-			--float-delay: -2.6s;
-		}
-		.about__orbit-item--flag {
-			--orbit-x: 50%;
-			--orbit-y: 85%;
-			--orbit-width: 18rem;
-			--float-delay: -0.2s;
-		}
-		.about__orbit-item--flag :global(.quote-container) {
-			font-size: clamp(0.55rem, 0.8vw, 0.7rem);
-		}
-		.about__orbit-item:hover,
-		.about__orbit-item:focus-visible,
-		.about__orbit-item.is-open {
-			z-index: 6;
-			scale: 1.05;
-			animation-play-state: paused;
-		}
-		.about__orbit-item:hover .about__orbit-orb,
-		.about__orbit-item:focus-visible .about__orbit-orb,
-		.about__orbit-item.is-open .about__orbit-orb {
-			opacity: 0;
-			scale: 0.6;
-		}
-		.about__orbit-item:hover > :not(.about__orbit-orb):not(.about__orbit-note):not(.about__idea-bulb),
-		.about__orbit-item:focus-visible > :not(.about__orbit-orb):not(.about__orbit-note):not(.about__idea-bulb),
-		.about__orbit-item.is-open > :not(.about__orbit-orb):not(.about__orbit-note):not(.about__idea-bulb) {
-			opacity: 1;
-			visibility: visible;
-			transform: translate(-50%, -50%) scale(1);
-		}
-		.about__orbit-item--cv {
-			text-decoration: none;
-		}
-		.about__orbit-item--cv:focus-visible {
-			outline: 3px solid var(--first-color);
-			outline-offset: 4px;
-		}
-	}
-
-	@keyframes moodboard-float {
-		0%,
-		100% {
-			translate: 0 0;
-		}
-		50% {
-			translate: 0 -0.65rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.about__orbit-item {
-			animation: none !important;
-			transition: none;
+		.about__wall-item--flag {
+			grid-area: flag;
 		}
 	}
 </style>
-
-<script>
-	const closeMoodboardItems = () => {
-		document
-			.querySelectorAll<HTMLElement>('.about__orbit-item[role="button"].is-open')
-			.forEach((item) => {
-				item.classList.remove('is-open');
-				item.setAttribute('aria-expanded', 'false');
-			});
-	};
-
-	document.addEventListener('click', (event) => {
-		const target = event.target;
-		const item = target instanceof Element
-			? target.closest<HTMLElement>('.about__orbit-item[role="button"]')
-			: null;
-
-		if (!item) {
-			closeMoodboardItems();
-			return;
-		}
-
-		const shouldOpen = item.getAttribute('aria-expanded') !== 'true';
-		closeMoodboardItems();
-		if (shouldOpen) {
-			item.classList.add('is-open');
-			item.setAttribute('aria-expanded', 'true');
-		}
-	});
-
-	document.addEventListener('keydown', (event) => {
-		if (event.key !== 'Enter' && event.key !== ' ') return;
-		const target = event.target;
-		if (!(target instanceof Element)) return;
-		const item = target.closest<HTMLElement>('.about__orbit-item[role="button"]');
-		if (!item) return;
-		event.preventDefault();
-		item.click();
-	});
-
-	document.addEventListener('pointerout', (event) => {
-		if (!(event.target instanceof Element) || event.pointerType === 'touch') return;
-		const item = event.target.closest<HTMLElement>('.about__orbit-item[role="button"]');
-		if (!item || (event.relatedTarget instanceof Node && item.contains(event.relatedTarget))) return;
-		item.classList.remove('is-open');
-		item.setAttribute('aria-expanded', 'false');
-	});
-</script>

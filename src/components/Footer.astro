@@ -26,36 +26,37 @@ const creditsUrl = '/credits';
 				width={30}
 			/>
 			<p class="footer__title">
-				<span>{t('footer.since-1997')}</span>
+				<span>{t('footer.since')}</span>
 			</p>
 		</div>
 	</div>
 	<div class="footer__badges">
 		<a
 			href="https://creativecommons.org/licenses/by-sa/4.0/"
-			aria-label={t('footer.posts-licensed-under-cc-by-sa-4-0')}
+			aria-label={t('footer.licenses.posts')}
 		>
 			<Image src={CcBadge} alt="CC BY-SA 4.0" width={88} height={31} loading="lazy" />
 		</a>
 		<a
 			href="https://github.com/Radapls/radapls.github.io/blob/main/LICENSE"
-			aria-label={t('footer.source-code-licensed-under-agpl-3-0')}
+			aria-label={t('footer.licenses.code')}
 		>
-			<Image src={AgplBadge} alt="AGPL-3.0" width={94} height={31} loading="lazy" />
+			<Image src={AgplBadge} alt="AGPL-3.0" width={75} height={31} class="footer__agpl" loading="lazy" />
 		</a>
 		<a
 			href="https://www.w3.org/WAI/WCAG2AA-Conformance"
 			rel="noopener noreferrer"
-			aria-label={t('footer.wcag-2-1-level-aa-conformance-claim')}
+			aria-label={t('footer.licenses.wcag')}
 		>
 			<Image src={WcagBadge} alt="WCAG 2.1 Level AA" width={88} height={31} loading="lazy" />
 		</a>
 	</div>
 	<div class="footer__credits-row">
-		<a class="footer__credits" href={creditsUrl}>
+		<a class="button button--flex button--pill button--link footer__credits" href={creditsUrl}>
 			{
-				t('footer.third-party-credits')
+				t('footer.credits')
 			}
+			<span class="button__arrow" aria-hidden="true">→&#xFE0E;</span>
 		</a>
 	</div>
 </footer>
@@ -74,12 +75,11 @@ const creditsUrl = '/credits';
 	}
 
 	.footer__title {
+		font-family: var(--title-font);
+		font-weight: var(--font-semi-bold);
 		font-size: var(--normal-font-size);
 		display: inline;
 		color: var(--text-color);
-	}
-	span {
-		font-weight: var(--font-medium);
 	}
 
 	.footer__brand-container {
@@ -102,24 +102,11 @@ const creditsUrl = '/credits';
 		margin-top: 1.25rem;
 	}
 	.footer__credits {
-		display: inline-flex;
-		align-items: center;
-		min-height: 31px;
-		padding: 0.35rem 0.7rem;
-		border: 1px solid color-mix(in srgb, var(--text-color) 20%, transparent);
-		border-radius: var(--radius-sm);
-		color: var(--text-color-light);
-		font-size: var(--smaller-font-size);
-		text-decoration: none;
-		transition: color 180ms ease, border-color 180ms ease;
+		gap: 0.5rem;
+		font-size: var(--small-font-size);
 	}
-	.footer__credits:hover,
-	.footer__credits:focus-visible {
-		color: var(--first-color);
-		border-color: var(--first-color);
-	}
-
-	:global(.dark) .brand-image {
-		filter: grayscale(1) contrast(0.5) brightness(3.5);
+	/* AGPL badge is red/purple art: white silhouette on the dark page. */
+	:global(.dark) .footer__agpl {
+		filter: brightness(0) invert(1);
 	}
 </style>

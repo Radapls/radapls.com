@@ -4,18 +4,28 @@ variant: "ericsson"
 description: "Desarrollo UI/UX en dos proyectos clave de telecomunicaciones."
 gif: "../../../../assets/img/brands/ericsson.svg"
 ---
-import TechList from '../../../../components/TechList.astro';
+import FrontendArchitecture from '../../../../components/FrontendArchitecture.astro';
+import Slider from '../../../../components/Slider.astro';
+import { ericssonPhotos } from '../../../../data/slider';
 
-{/* TODO: valida este borrador. */}
+{/* TODO: validate this draft. */}
 
 # Mi experiencia en Ericsson
 
-Actualmente trabajo en dos proyectos clave:
+Construyo interfaces para productos de telecomunicaciones del portafolio BOS de Ericsson, repartiendo mi tiempo entre dos proyectos: uno sobre cómo se liberan los productos y otro sobre cómo se prueban.
 
-Como parte del **Constellation Program**, ayudo a automatizar el ciclo de vida de releases de los productos dentro de BOS y BCSS — construyendo nuevas funcionalidades, planificando e implementando mejoras de UI, y apoyando a los stakeholders para ofrecer una mejor experiencia de usuario.
+## Constellation Program
 
-También trabajo como desarrollador en **ESSVT**, un producto del portafolio BOS, donde mantengo el microservicio de UI en un entorno cloud-native, agrego nuevas funcionalidades e impulso mejoras en la automatización de pruebas.
+Ayudo a automatizar el ciclo de vida de releases de los productos dentro de BOS y BCSS: construyendo nuevas funcionalidades, planificando e implementando mejoras de UI y trabajando con los stakeholders para que la experiencia mejore para quienes la usan.
 
-### Principales herramientas:
+## ESSVT
 
-<TechList company="ericsson"/>
+En ESSVT, un producto del portafolio BOS, mantengo el microservicio de UI en un entorno cloud-native, agrego nuevas funcionalidades e impulso mejoras en la automatización de pruebas.
+
+## El stack
+
+<FrontendArchitecture company="ericsson" locale="es" />
+
+## En imágenes
+
+<Slider format="image" data={ericssonPhotos} type="ericsson"/>

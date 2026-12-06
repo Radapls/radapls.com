@@ -4,7 +4,7 @@ import { useTranslations, type Lang } from 'src/i18n';
 
 const t = useTranslations(Astro.currentLocale as Lang);
 
-type PageProperties = 'wibx' | 'birdi';
+type PageProperties = 'wibx' | 'birdi' | 'ericsson' | 'iei';
 interface ImageProps {
 	format: 'image';
 	data: Slide[];
@@ -35,7 +35,7 @@ const loopData = format === 'image' ? Array.from({ length: SETS }, () => data).f
 	format === 'image' ? (
 		<section
 			class={`marquee ${type}`}
-			aria-label={t('slider.project-screenshots')}
+			aria-label={t('slider.label')}
 		>
 			<div class="marquee__track" style={`--set-count:${data.length}`}>
 				{(loopData as Slide[]).map((slide) => (
@@ -55,18 +55,18 @@ const loopData = format === 'image' ? Array.from({ length: SETS }, () => data).f
 			</div>
 			<dialog
 				class="marquee__dialog"
-				aria-label={t('slider.enlarged-screenshot')}
+				aria-label={t('slider.enlarged')}
 			>
 				<img alt="" />
 				<button
 					class="marquee__nav marquee__nav--prev"
-					aria-label={t('slider.previous-image')}
+					aria-label={t('slider.previous')}
 				>
 					‹
 				</button>
 				<button
 					class="marquee__nav marquee__nav--next"
-					aria-label={t('slider.next-image')}
+					aria-label={t('slider.next')}
 				>
 					›
 				</button>
@@ -215,18 +215,22 @@ const loopData = format === 'image' ? Array.from({ length: SETS }, () => data).f
 	.marquee.birdi {
 		--glow: var(--marker-color-birdi);
 	}
+	.marquee.ericsson {
+		--glow: var(--marker-color-ericsson);
+	}
+	.marquee.iei {
+		--glow: var(--marker-color-iei);
+	}
 
-	.marquee.wibx .marquee__card,
-	.marquee.birdi .marquee__card {
+	/* every marquee has a brand type, so every card glows in its --glow */
+	.marquee .marquee__card {
 		box-shadow:
 			var(--shadow-md),
 			0 0 20px color-mix(in srgb, var(--glow) 35%, transparent);
 	}
 
-	.marquee.wibx .marquee__card:hover,
-	.marquee.wibx .marquee__card:focus-within,
-	.marquee.birdi .marquee__card:hover,
-	.marquee.birdi .marquee__card:focus-within {
+	.marquee .marquee__card:hover,
+	.marquee .marquee__card:focus-within {
 		box-shadow:
 			var(--shadow-lg),
 			0 0 36px color-mix(in srgb, var(--glow) 60%, transparent);

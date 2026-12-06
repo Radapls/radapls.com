@@ -10,6 +10,8 @@ const experience = defineCollection({
 			variant: z.string(),
 			description: z.string(),
 			kind: z.enum(['work', 'education']).optional(),
+			/** hidden: no page built, not listed */
+			draft: z.boolean().optional(),
 			gif: image().optional(),
 			video: z.string().optional(),
 		}),

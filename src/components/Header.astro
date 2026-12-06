@@ -257,27 +257,32 @@ const headerKey = `header-${variant}-${hideLocaleSelect ? 'nolocale' : 'locale'}
 		   stay on-origin. Promote to the absolute subdomain URL only when
 		   actually on the production apex — never on preview/dev, which have
 		   no blog.* host and would bounce the user off the preview. */
-		const blogLink = document.querySelector<HTMLAnchorElement>('[data-blog-link]');
-		if (blogLink && location.hostname.replace(/^www\./, '') === 'radapls.com') {
-			blogLink.href = blogLink.dataset.blogUrl ?? blogLink.href;
+		if (location.hostname.replace(/^www\./, '') === 'radapls.com') {
+			for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-blog-link]')) {
+				a.href = a.dataset.blogUrl ?? a.href;
+			}
 		}
 
 		/*==================== CHANGE BACKGROUND HEADER ====================*/
 		const navMenu = document.getElementById('nav-menu');
 		let directionStartY = window.scrollY;
+		// Page top or page end: header (and logo) always visible.
+		const atEdge = () =>
+			window.scrollY <= 80 ||
+			window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 4;
 		const onScroll = () => {
 			if (!header) return;
 			const currentY = window.scrollY;
 			header.classList.toggle('scroll-header', currentY >= 80);
 
-			if (currentY <= 16) {
+			if (atEdge()) {
 				header.classList.remove('header-hidden');
 				directionStartY = currentY;
 			} else if (currentY < directionStartY - 4) {
 				header.classList.remove('header-hidden');
 				directionStartY = currentY;
 			} else if (currentY > directionStartY + 4) {
-				if (currentY > 80 && !navMenu?.classList.contains('show-menu')) {
+				if (!atEdge() && !navMenu?.classList.contains('show-menu')) {
 					header.classList.add('header-hidden');
 				}
 				directionStartY = currentY;
@@ -299,7 +304,7 @@ const headerKey = `header-${variant}-${hideLocaleSelect ? 'nolocale' : 'locale'}
 				if (
 					header &&
 					!header.matches(':hover') &&
-					window.scrollY > 80 &&
+					!atEdge() &&
 					!navMenu?.classList.contains('show-menu')
 				) {
 					header.classList.add('header-hidden');

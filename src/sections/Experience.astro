@@ -5,6 +5,9 @@ const t = useTranslations(Astro.currentLocale as Lang);
 import ExperienceTabs from '@components/Experience/ExperienceTabs.astro';
 import { experienceTabs, educationData, workData } from '@data/experienceData';
 import ExperienceContent from '@components/Experience/ExperienceContent.astro';
+
+// i18n keys are the entry's slug: '/case-studies/wibx' -> 'wibx'
+const slugOf = (link: string) => link.split('/').pop();
 ---
 
 <section class="qualification section">
@@ -25,11 +28,7 @@ import ExperienceContent from '@components/Experience/ExperienceContent.astro';
 						tabTarget={tab.tabTarget}
 						icon={tab.icon}
 						isActive={i === 0}
-						description={t({
-							en: tab.description.en,
-							es: tab.description.es,
-							'pt-br': tab.description['pt-br'],
-						})}
+						description={t(`experience.tabs.${tab.tabTarget.slice(1)}`)}
 					/>
 				))
 			}
@@ -39,7 +38,7 @@ import ExperienceContent from '@components/Experience/ExperienceContent.astro';
 			<button
 				class="qualification__arrow qualification__arrow--prev"
 				type="button"
-				aria-label={t('experience.previous-experience')}
+				aria-label={t('experience.previous')}
 			>
 				<svg
 					viewBox="0 0 24 24"
@@ -58,7 +57,7 @@ import ExperienceContent from '@components/Experience/ExperienceContent.astro';
 			<button
 				class="qualification__arrow qualification__arrow--next"
 				type="button"
-				aria-label={t('experience.next-experience')}
+				aria-label={t('experience.next')}
 			>
 				<svg
 					viewBox="0 0 24 24"
@@ -87,17 +86,9 @@ import ExperienceContent from '@components/Experience/ExperienceContent.astro';
 						educationData.map((item) => (
 							<ExperienceContent
 								image={item.image}
-								title={t({
-									en: item.lang.en,
-									es: item.lang.es,
-									'pt-br': item.lang['pt-br'],
-								})}
+								title={t(`experience.items.${slugOf(item.link)}.role`)}
 								organization={item.organization}
-								relativeTime={t({
-									en: item.relativeTime.en,
-									es: item.relativeTime.es,
-									'pt-br': item.relativeTime['pt-br'],
-								})}
+								relativeTime={t(`experience.items.${slugOf(item.link)}.period`)}
 								link={item.link}
 							/>
 						))
@@ -119,7 +110,7 @@ import ExperienceContent from '@components/Experience/ExperienceContent.astro';
 					<button type="button" class="qualification__cta" data-contact-open>
 						<span class="qualification__cta-title">
 							{
-								t('experience.want-to-be-the-next')
+								t('experience.cta')
 							}
 						</span>
 					</button>
@@ -127,17 +118,9 @@ import ExperienceContent from '@components/Experience/ExperienceContent.astro';
 						workData.map((item) => (
 							<ExperienceContent
 								image={item.image}
-								title={t({
-									en: item.lang.en,
-									es: item.lang.es,
-									'pt-br': item.lang['pt-br'],
-								})}
+								title={t(`experience.items.${slugOf(item.link)}.role`)}
 								organization={item.organization}
-								relativeTime={t({
-									en: item.relativeTime.en,
-									es: item.relativeTime.es,
-									'pt-br': item.relativeTime['pt-br'],
-								})}
+								relativeTime={t(`experience.items.${slugOf(item.link)}.period`)}
 								link={item.link}
 							/>
 						))

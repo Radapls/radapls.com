@@ -10,6 +10,7 @@ import '@styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import ScrollUp from '@components/ScrollUp.astro';
 import ContactDrawer from '@components/ContactDrawer.astro';
+import Stamps from '@components/Stamps.astro';
 
 interface Props {
 	title: string;
@@ -19,13 +20,19 @@ interface Props {
 	permalink?: string;
 	/** Absolute canonical URL (used by /blog pages, which live on the subdomain) */
 	canonical?: string;
+	/** Absolute URL of the share-card image (og:image), e.g. a post cover */
+	image?: string;
 	withHeader?: boolean;
 	withFooter?: boolean;
+	/** Floating contact button + drawer (off on /thanks: the form was just sent) */
+	withContact?: boolean;
 	noLinks?: boolean;
 	/** Full-viewport sections on the homepage (no scroll snapping) */
 	fullHeight?: boolean;
 	/** Overrides the page language for routes outside the [lang] tree (blog posts) */
 	lang?: Lang;
+	/** Easter-egg stamp this page awards (see Stamps.astro) */
+	stamp?: string;
 }
 
 const {
@@ -35,9 +42,12 @@ const {
 	keywords = SITE_CONFIG.keywords,
 	withFooter = true,
 	withHeader = true,
+	withContact = true,
 	fullHeight = false,
 	canonical,
+	image,
 	lang,
+	stamp,
 } = Astro.props;
 
 const locale = lang ?? (Astro.currentLocale as Lang | undefined) ?? DEFAULT_LOCALE;
@@ -66,6 +76,8 @@ const showHeaderBack = !['', '/', '/en', '/es', '/pt-br'].includes(currentPath);
 					<meta property="og:title" content={title} />
 					<meta property="og:description" content={description} />
 					<meta property="og:url" content={canonical} />
+					{image && <meta property="og:image" content={image} />}
+					<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
 				</>
 			)
 		}
@@ -113,12 +125,12 @@ const showHeaderBack = !['', '/', '/en', '/es', '/pt-br'].includes(currentPath);
 			rel="stylesheet"
 			media="print"
 			onload={`this.media='all'`}
-			href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Limelight&family=Share+Tech+Mono&family=Poppins:wght@400;500;600&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Limelight&family=Share+Tech+Mono&family=Poppins:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
 		/>
 		<noscript>
 			<link
 				rel="stylesheet"
-				href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Limelight&family=Share+Tech+Mono&family=Poppins:wght@400;500;600&display=swap"
+				href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Limelight&family=Share+Tech+Mono&family=Poppins:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
 			/>
 		</noscript>
 
@@ -162,8 +174,9 @@ const showHeaderBack = !['', '/', '/en', '/es', '/pt-br'].includes(currentPath);
 			<slot />
 		</main>
 		{withFooter && <Footer {variant} />}
-		<ScrollUp />
-		<ContactDrawer />
+		{withContact && <ScrollUp />}
+		{withContact && <ContactDrawer />}
+		<Stamps lang={locale} {stamp} />
 	<script>
 	import '../scripts/i18n-client';
 </script>

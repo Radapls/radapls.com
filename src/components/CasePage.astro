@@ -16,6 +16,11 @@ const LOCALES = [DEFAULT_LOCALE, 'es', 'pt-br'];
 const labelForLocale = (locale: string) => useTranslations(locale as Lang)(backLabelKey);
 
 const id = post.id.replace(/^en\//, '');
+// Role · dates under the chip, from the same keys as the home timeline.
+const factsFor = (locale: string) => {
+	const t = useTranslations(locale as Lang);
+	return [t(`experience.items.${id}.role`), t(`experience.items.${id}.period`)];
+};
 const all = await getCollection('experience');
 
 const variants = (
@@ -41,7 +46,7 @@ const bannerSrc =
 			: variant === 'alcaldia'
 				? '/alcaldia-entrance.svg'
 				: variant === 'ericsson'
-					? '/ericsson-hero.webp'
+					? '/ericsson-entrance.svg'
 				: gifSrc;
 ---
 
@@ -63,6 +68,9 @@ const bannerSrc =
 			<a class="case-studies-back" href={backHref}>
 				<span class="case-studies-back__wrapper">{labelForLocale(loc)}</span>
 			</a>
+			<p class="case-facts">
+				{factsFor(loc).map((fact) => <span>{fact}</span>)}
+			</p>
 			<Content />
 		</div>
 	))}
@@ -131,10 +139,41 @@ const bannerSrc =
 		color: var(--title-color);
 	}
 
+	.case-facts {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.25rem 0.75rem;
+		margin: 0.75rem 0 0;
+		font-family: 'Share Tech Mono', monospace;
+		font-size: var(--small-font-size);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--text-color-light);
+	}
+	.case-facts span + span::before {
+		content: '·';
+		margin-inline-end: 0.75rem;
+		color: var(--first-color);
+	}
+	/* the facts sit between chip and title: pull the title up to them */
+	.case-facts + :global(h1) {
+		margin-block-start: 0.4em;
+	}
+
 	.case-locale {
 		display: none;
 	}
 	.case-locale.is-active {
 		display: block;
+	}
+	/* Ericsson bars are official black; white on the dark page. */
+	:global(.dark) .animated-image > img[src='/ericsson-entrance.svg'] {
+		filter: invert(1);
+	}
+	/* IEI is multicolor with a dark navy piece: solid white silhouette in
+	   dark mode, same treatment as its header co-brand logo. */
+	:global(.dark) .animated-image > img[src='/iei-entrance.svg'] {
+		filter: brightness(0) invert(1);
 	}
 </style>

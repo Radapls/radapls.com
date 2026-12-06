@@ -8,13 +8,14 @@ interface Props {
 	frontmatter?: undefined;
 	noLinks?: boolean;
 	canonical?: string;
+	image?: string;
 	lang?: Lang;
 }
 
-const { title, description, noLinks, canonical, lang } = Astro.props.frontmatter || Astro.props;
+const { title, description, noLinks, canonical, lang, image } = Astro.props.frontmatter || Astro.props;
 ---
 
-<Base {title} {description} noLinks={noLinks} {canonical} {lang}>
+<Base {title} {description} noLinks={noLinks} {canonical} {lang} {image}>
 	<article class="section container article-body">
 		<slot />
 	</article>

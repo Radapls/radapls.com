@@ -13,26 +13,26 @@ const t = useTranslations(Astro.currentLocale as Lang);
 	<h2 class="section__title">
 		👨🏼‍🎨
 		{
-			t('hobbies.hobbies')
+			t('hobbies.title')
 		}
 	</h2>
 	<div class="container layout-auto-grid">
 		<HobbyCard
-			title={t('hobbies.pottery')}
+			title={t('hobbies.pottery.title')}
 			image={Pottery}
-			alt={t('hobbies.pottery-project')}
+			alt={t('hobbies.pottery.label')}
 		/>
 
 		<HobbyCard
-			title={t('hobbies.sewing')}
+			title={t('hobbies.sewing.title')}
 			image={Sewing}
-			alt={t('hobbies.sewing-project')}
+			alt={t('hobbies.sewing.label')}
 		/>
 
 		<HobbyCard
-			title={t('hobbies.poetry')}
+			title={t('hobbies.poetry.title')}
 			image={Poetry}
-			alt={t('hobbies.poetry-project')}
+			alt={t('hobbies.poetry.label')}
 		/>
 	</div>
 </section>

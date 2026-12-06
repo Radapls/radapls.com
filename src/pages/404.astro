@@ -1,40 +1,38 @@
 ---
 import { DEFAULT_LOCALE, useTranslations } from 'src/i18n';
 import Layout from '@layouts/Layout.astro';
-import Logo from '@assets/img/JFRA.svg';
 
 const t = useTranslations(DEFAULT_LOCALE);
 
-const title = t('404.page-not-found');
-
+const title = t('404.title');
 ---
 
-<Layout {title} withFooter={false} withHeader={false}>
+<Layout {title} stamp="lost" withFooter={false} withHeader={false}>
+	{/* Same postal family as /thanks: there the letter arrived; here it
+	    bounced. The stamp carries the code, the postmark says why, and the
+	    address that failed is shown struck through. */}
 	<section class="lost">
-		<div class="lost__card">
-			<Logo
-				class="lost__logo"
-				role="img"
-				aria-label="Logo Juan Felipe Rada"
-				width={44}
-				height={44}
-			/>
+		<div class="lost__stamp" aria-hidden="true">
+			<div class="lost__stamp-face">
+				<span class="lost__code">404</span>
+				<span class="lost__stamp-site">radapls.com</span>
+			</div>
+			<span class="lost__postmark">{t('404.stamp')}</span>
+		</div>
 
-			<h1 class="lost__code" aria-label="404">404</h1>
-			<p class="lost__title">{title}</p>
+		<h1>{title}</h1>
+		<p class="lost__path" hidden><s data-lost-path></s></p>
+		<p class="lost__text">{t('404.description')}</p>
 
-			<p class="lost__text">
-				{
-					t('404.the-page-you-are-looking-for-could-not-b')
-				}
-			</p>
-
-			<a href="/" class="lost__cta">
-				{
-					t('404.top-page')
-				}
-				<i class="uil uil-estate" aria-hidden="true"></i>
+		<div class="lost__actions">
+			<a href="/" class="button button--flex button--pill">
+				{t('404.home-link')}
+				<span class="button__arrow" aria-hidden="true">→&#xFE0E;</span>
 			</a>
+			<button type="button" class="button button--flex button--pill button--link lost__back" data-lost-back hidden>
+				<span class="button__arrow" aria-hidden="true">←&#xFE0E;</span>
+				{t('404.back')}
+			</button>
 		</div>
 	</section>
 </Layout>
@@ -47,75 +45,183 @@ const title = t('404.page-not-found');
 	}
 </script>
 
+<script>
+	function setupLost() {
+		// show the address that bounced (skip when /404 is opened directly)
+		const path = decodeURIComponent(location.pathname + location.search);
+		const slot = document.querySelector<HTMLElement>('[data-lost-path]');
+		if (slot && !/^\/404(\.html)?\/?$/.test(location.pathname)) {
+			slot.textContent = location.host + path;
+			slot.parentElement!.hidden = false;
+		}
+		// "Go back" only when there is somewhere to go back to
+		const back = document.querySelector<HTMLButtonElement>('[data-lost-back]');
+		if (back && history.length > 1) {
+			back.hidden = false;
+			back.onclick = () => history.back();
+		}
+	}
+	document.addEventListener('astro:page-load', setupLost);
+</script>
+
 <style>
 	.lost {
-		display: grid;
-		place-items: center;
-		min-height: 100vh;
-		padding: 1.5rem;
-	}
-
-	.lost__card {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+		justify-content: center;
+		min-height: 100svh;
+		padding: 2rem;
 		text-align: center;
-		gap: 0.5rem;
-		max-width: 34rem;
-		padding: 3rem 2.5rem;
-		background: var(--container-color);
-		border: 1px solid color-mix(in srgb, var(--first-color) 30%, transparent);
-		border-radius: var(--radius-lg);
-		box-shadow: var(--shadow-md);
 	}
 
-	.lost__logo {
-		width: 44px;
-		height: auto;
-		margin-bottom: 0.75rem;
+	/* a real postage stamp: white paper with a scalloped (perforated) edge
+	   made by a grid of punched holes, the printed purple face inside */
+	.lost__stamp {
+		--paper: #fff;
+		position: relative;
+		margin-bottom: 3rem;
+		padding: 0.6rem;
+		background: radial-gradient(circle, transparent 0.28rem, var(--paper) 0.3rem) -0.4rem -0.4rem / 0.8rem
+			0.8rem;
+		filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.18));
+		rotate: -4deg;
+		animation: lost-stamp 600ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
 	}
-
+	.lost__stamp-face {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		width: 8.5rem;
+		height: 10rem;
+		background: var(--first-color-deep, var(--first-color));
+		color: #fff;
+		/* thin printed frame inside the face */
+		box-shadow: inset 0 0 0 0.45rem var(--first-color-deep, var(--first-color)), inset 0 0 0 0.55rem rgb(255 255 255 / 0.45);
+	}
 	.lost__code {
 		font-family: var(--title-font);
-		font-size: clamp(5rem, 18vw, 8.5rem);
+		font-size: 2.6rem;
 		font-weight: var(--font-bold);
-		line-height: 0.9;
+		letter-spacing: -0.04em;
+		line-height: 1;
+	}
+	.lost__stamp-site {
+		font-family: 'Share Tech Mono', monospace;
+		font-size: 0.7rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		opacity: 0.8;
+	}
+	/* the postmark: a rubber stamp in ink, one line, slapped across the corner */
+	.lost__postmark {
+		position: absolute;
+		right: -4.5rem;
+		bottom: 1.25rem;
+		padding: 0.35rem 0.8rem;
+		border: 3px double var(--first-color);
+		border-radius: 6px;
 		color: var(--first-color);
+		font-family: 'Share Tech Mono', monospace;
+		font-size: 0.95rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		white-space: nowrap;
+		background: color-mix(in srgb, var(--body-color) 70%, transparent);
+		rotate: -16deg;
+		animation: lost-postmark 350ms 450ms ease-out both;
+	}
+	:global(.dark) .lost__stamp {
+		--paper: var(--container-color);
 	}
 
-	.lost__title {
-		font-size: var(--h2-font-size);
-		font-weight: var(--font-semi-bold);
+	h1 {
+		font-family: var(--title-font);
+		font-size: clamp(2.5rem, 8vw, 4.75rem);
+		line-height: 0.95;
+		letter-spacing: -0.05em;
 		color: var(--title-color);
+		margin-bottom: 1.25rem;
 	}
-
+	.lost__path {
+		max-width: 100%;
+		margin-bottom: 1rem;
+		font-family: 'Share Tech Mono', monospace;
+		font-size: var(--small-font-size);
+		color: var(--text-color-light);
+		overflow-wrap: anywhere;
+	}
+	.lost__path s {
+		text-decoration-color: var(--first-color);
+		text-decoration-thickness: 2px;
+	}
 	.lost__text {
-		color: var(--text-color);
+		max-width: 38ch;
+		font-size: clamp(1rem, 2vw, 1.2rem);
 		line-height: 1.6;
-		margin-block: 0.5rem 1.5rem;
+		color: var(--text-color-light);
+		margin-bottom: 2rem;
 	}
 
-	.lost__cta {
-		display: inline-flex;
+	.lost__actions {
+		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.5rem;
-		padding: 0.75rem 1.75rem;
-		border-radius: var(--radius-pill);
-		background: var(--first-color);
-		color: #fff;
-		font-weight: var(--font-semi-bold);
-		letter-spacing: 0.03em;
-		text-decoration: none;
-		box-shadow: var(--shadow-sm);
-		transition:
-			background-color 200ms ease-in-out,
-			transform 200ms ease-in-out;
+		justify-content: center;
+		gap: 1rem 2.5rem;
 	}
-	.lost__cta:hover {
-		background: var(--first-color-alt);
-		transform: translateY(-2px);
+	.lost__back {
+		border: 0;
+		font-size: inherit;
+		cursor: pointer;
 	}
-	.lost__cta i {
-		font-size: 1.05rem;
+	.lost__back[hidden] {
+		display: none;
+	}
+
+	h1,
+	.lost__path,
+	.lost__text,
+	.lost__actions {
+		animation: lost-rise 500ms ease both;
+	}
+	.lost__path,
+	.lost__text {
+		animation-delay: 120ms;
+	}
+	.lost__actions {
+		animation-delay: 240ms;
+	}
+	@keyframes lost-stamp {
+		from {
+			opacity: 0;
+			transform: translateY(-1.5rem) scale(1.15);
+			rotate: 16deg;
+		}
+	}
+	@keyframes lost-postmark {
+		from {
+			opacity: 0;
+			scale: 1.6;
+		}
+	}
+	@keyframes lost-rise {
+		from {
+			opacity: 0;
+			transform: translateY(0.75rem);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.lost__stamp,
+		.lost__postmark,
+		h1,
+		.lost__path,
+		.lost__text,
+		.lost__actions {
+			animation: none;
+		}
 	}
 </style>

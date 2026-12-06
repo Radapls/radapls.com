@@ -1,99 +1,91 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Article from '@layouts/Article.astro';
 import EmptyState from '@components/Blog/EmptyState.astro';
 import { BLOG_URL } from 'src/consts';
-import { LOCALES } from 'src/i18n';
+import { excerpt } from 'src/utils/excerpt';
 
-const TYPE_LABELS: Record<string, string> = {
-	post: 'Post',
-	poem: 'Poem',
-};
+const TYPE_LABELS: Record<string, string> = { post: 'Essay', poem: 'Poem' };
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-const years = [...new Set(posts.map((p) => String(p.data.pubDate.getFullYear())))].sort().reverse();
+
+const byYear = Map.groupBy(posts, (p) => p.data.pubDate.getUTCFullYear());
 const langs = [...new Set(posts.map((p) => p.data.lang ?? 'en'))];
 const types = [...new Set(posts.map((p) => p.data.type ?? 'post'))];
 ---
 
 <Article title="Blog" description="Writing by Juan Felipe Rada" canonical={`${BLOG_URL}/`}>
-	<h1 class="section__title">Blog</h1>
+	<header class="blog-hero">
+		<h1>Blog</h1>
+		<p>Essays and poems. My opinions are personal, shaped by an intimate point of view.</p>
+	</header>
 	{
 		posts.length === 0 ? (
 			<EmptyState />
 		) : (
 			<>
-				<form id="blog-filters" class="filters" role="search">
-					<div class="filter-field filter-field--search">
-						<label for="filter-q">Search</label>
-						<input id="filter-q" name="q" type="search" placeholder="Search by title" autocomplete="off" />
-					</div>
-					<div class="filter-field">
-						<label for="filter-lang">Language</label>
-						<select id="filter-lang" name="lang">
-							<option value="all">All</option>
-							{langs.map((lang) => (
-								<option value={lang}>{LOCALES[lang].label}</option>
-							))}
-						</select>
-					</div>
-					<div class="filter-field">
-						<label for="filter-type">Type</label>
-						<select id="filter-type" name="type">
-							<option value="all">All</option>
-							{types.map((type) => (
-								<option value={type}>{TYPE_LABELS[type] ?? type}</option>
-							))}
-						</select>
-					</div>
-					<div class="filter-field">
-						<label for="filter-year">Year</label>
-						<select id="filter-year" name="year">
-							<option value="all">All</option>
-							{years.map((year) => (
-								<option value={year}>{year}</option>
-							))}
-						</select>
-					</div>
-					<div class="filter-field">
-						<label for="sort-toggle">Sort</label>
-						<button id="sort-toggle" type="button">Newest first</button>
-					</div>
-					<div class="filter-field filter-field--clear">
-						<label for="clear-filters" class="sr-only-label">Clear filters</label>
-						<button id="clear-filters" type="button" hidden>Clear filters</button>
-					</div>
+				<form id="blog-filters" class="chips" aria-label="Filter posts">
+					<fieldset>
+						<legend>Type</legend>
+						<label><input type="radio" name="type" value="all" checked />All</label>
+						{types.map((type) => (
+							<label><input type="radio" name="type" value={type} />{TYPE_LABELS[type] ?? type}s</label>
+						))}
+					</fieldset>
+					<fieldset>
+						<legend>Language</legend>
+						<label><input type="radio" name="lang" value="all" checked />All</label>
+						{langs.map((lang) => (
+							<label><input type="radio" name="lang" value={lang} />{lang.toUpperCase()}</label>
+						))}
+					</fieldset>
+					<p class="chips__count" aria-live="polite"><span id="filter-count">{posts.length}</span> posts</p>
 				</form>
-				<p class="filter-status" aria-live="polite">
-					<span id="filter-count">{posts.length}</span> posts
-				</p>
-				<ul class="post-list" id="post-list">
-					{posts.map((post) => (
-						<li
-							data-lang={post.data.lang ?? 'en'}
-							data-type={post.data.type ?? 'post'}
-							data-year={post.data.pubDate.getFullYear()}
-							data-date={post.data.pubDate.toISOString()}
-							data-title={post.data.title.toLowerCase()}
-						>
-							<a href={`/blog/${post.id}/`}>
-								<h2>{post.data.title}</h2>
-								<p>{post.data.description}</p>
-								<time datetime={post.data.pubDate.toISOString()}>
-									{post.data.pubDate.toLocaleDateString(post.data.lang ?? 'en', {
-										year: 'numeric',
-										month: 'long',
-										day: 'numeric',
-									})}
-								</time>
-							</a>
-						</li>
-					))}
-				</ul>
-				<p id="no-results" class="no-results" hidden>No posts match your filters.</p>
+
+				{[...byYear].map(([year, list]) => (
+					<section class="year" aria-label={String(year)}>
+						<h2 class="year__label">{year}</h2>
+						<ul class="posts">
+							{list.map((post) => (
+								<li data-lang={post.data.lang ?? 'en'} data-type={post.data.type ?? 'post'}>
+									<a href={`/blog/${post.id}/`} class="post">
+										<div class="post__text">
+											<p class="post__meta">
+												<time datetime={post.data.pubDate.toISOString()}>
+													{post.data.pubDate.toLocaleDateString(post.data.lang ?? 'en', {
+														timeZone: 'UTC',
+														month: 'short',
+														day: 'numeric',
+													})}
+												</time>
+												<span>{TYPE_LABELS[post.data.type ?? 'post']}</span>
+												<span>{(post.data.lang ?? 'en').toUpperCase()}</span>
+											</p>
+											<h3>{post.data.title}</h3>
+											<p class="post__excerpt">{excerpt(post.body)}</p>
+										</div>
+										{post.data.cover && (
+											<Image
+												class="post__cover"
+												src={post.data.cover}
+												alt=""
+												widths={[160, 320]}
+												sizes="10rem"
+												loading="lazy"
+												decoding="async"
+											/>
+										)}
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				))}
+				<p id="no-results" class="no-results" hidden>No posts match these filters.</p>
 			</>
 		)
 	}
@@ -102,71 +94,30 @@ const types = [...new Set(posts.map((p) => p.data.type ?? 'post'))];
 <script>
 	function setupBlogFilters() {
 		const form = document.getElementById('blog-filters') as HTMLFormElement | null;
-		const list = document.getElementById('post-list');
-		const sortBtn = document.getElementById('sort-toggle') as HTMLButtonElement | null;
-		if (!form || !list) return;
-
-		const items = Array.from(list.children) as HTMLElement[];
+		if (!form) return;
 		const count = document.getElementById('filter-count');
 		const noResults = document.getElementById('no-results');
-		const clearBtn = document.getElementById('clear-filters') as HTMLButtonElement | null;
-
-		const SORTS = {
-			newest: 'Newest first',
-			oldest: 'Oldest first',
-			title: 'Title A–Z',
-		} as const;
-		const order = Object.keys(SORTS) as (keyof typeof SORTS)[];
-		let sort: keyof typeof SORTS = 'newest';
 
 		const apply = () => {
 			const data = new FormData(form);
-			const get = (key: string) => String(data.get(key) ?? '');
-			const lang = get('lang');
-			const type = get('type');
-			const year = get('year');
-			const q = get('q').toLowerCase().trim();
-
-			const visible = items.filter(
-				(el) =>
-					(lang === 'all' || el.dataset.lang === lang) &&
-					(type === 'all' || el.dataset.type === type) &&
-					(year === 'all' || el.dataset.year === year) &&
-					(!q || (el.dataset.title ?? '').includes(q)),
-			);
-
-			visible.sort((a, b) => {
-				if (sort === 'title') return (a.dataset.title ?? '').localeCompare(b.dataset.title ?? '');
-				const da = Date.parse(a.dataset.date ?? '');
-				const db = Date.parse(b.dataset.date ?? '');
-				return sort === 'oldest' ? da - db : db - da;
-			});
-
-			for (const el of items) el.style.display = visible.includes(el) ? '' : 'none';
-			for (const el of visible) list.appendChild(el); // reorder in place
-
-			if (count) count.textContent = String(visible.length);
-			if (noResults) noResults.hidden = visible.length > 0;
-
-			const dirty =
-				!!q || lang !== 'all' || type !== 'all' || year !== 'all' || sort !== 'newest';
-			if (clearBtn) clearBtn.hidden = !dirty;
+			const type = String(data.get('type'));
+			const lang = String(data.get('lang'));
+			let shown = 0;
+			for (const year of document.querySelectorAll<HTMLElement>('.year')) {
+				let inYear = 0;
+				for (const li of year.querySelectorAll<HTMLElement>('li')) {
+					const ok = (type === 'all' || li.dataset.type === type) && (lang === 'all' || li.dataset.lang === lang);
+					li.hidden = !ok;
+					if (ok) inYear++;
+				}
+				year.hidden = inYear === 0; // no empty year headings
+				shown += inYear;
+			}
+			if (count) count.textContent = String(shown);
+			if (noResults) noResults.hidden = shown > 0;
 		};
 
-		clearBtn?.addEventListener('click', () => {
-			form.reset();
-			sort = 'newest';
-			if (sortBtn) sortBtn.textContent = SORTS[sort];
-			apply();
-		});
-
-		sortBtn?.addEventListener('click', () => {
-			sort = order[(order.indexOf(sort) + 1) % order.length];
-			sortBtn.textContent = SORTS[sort];
-			apply();
-		});
-
-		form.addEventListener('input', apply);
+		form.addEventListener('change', apply);
 		apply();
 	}
 
@@ -174,112 +125,222 @@ const types = [...new Set(posts.map((p) => p.data.type ?? 'post'))];
 </script>
 
 <style>
-	.filters {
+	.blog-hero {
+		padding-block: clamp(2rem, 8vw, 5rem) clamp(1.5rem, 4vw, 2.5rem);
+	}
+	.blog-hero h1 {
+		font-family: var(--title-font);
+		font-size: clamp(3rem, 10vw, 6rem);
+		line-height: 0.95;
+		letter-spacing: -0.06em;
+		color: var(--title-color);
+	}
+	.blog-hero p {
+		max-width: 40ch;
+		margin-top: 1rem;
+		font-size: clamp(1rem, 2vw, 1.2rem);
+		line-height: 1.5;
+		color: var(--text-color-light);
+	}
+
+	/* Filters as chips: native radios, styled labels */
+	.chips {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--sp-s, 1em);
-		align-items: flex-end;
+		align-items: center;
+		gap: 0.75rem 1.5rem;
+		padding-block: 1rem;
+		border-block: 1px solid color-mix(in srgb, var(--title-color) 15%, transparent);
 	}
-
-	/* Clear button stays in the row; toggling visibility (not display)
-	   keeps it from reflowing the row when it shows/hides. */
-	#clear-filters[hidden] {
-		display: inline-block;
-		visibility: hidden;
+	.chips fieldset {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0;
+		padding: 0;
+		border: 0;
 	}
-	.filter-field--clear {
-		margin-inline-start: auto;
-	}
-
-	.filter-field {
-		display: grid;
-		gap: 0.3em;
-
-		label {
-			font-size: 0.8rem;
-			text-transform: uppercase;
-			letter-spacing: 0.05em;
-			opacity: 0.7;
-		}
-
-		select,
-		input,
-		button {
-			font: inherit;
-			padding: 0.4em 0.6em;
-			border-radius: 4px;
-			border: 1px solid color-mix(in srgb, var(--first-color) 30%, transparent);
-			background: var(--color-base, transparent);
-			color: inherit;
-			cursor: pointer;
-		}
-
-		&--search {
-			flex: 1 1 12em;
-			min-width: 10em;
-		}
-	}
-
-	/* Visually hidden but available to assistive tech (WCAG 1.3.1 / 4.1.2) */
-	.sr-only-label {
+	.chips legend {
+		/* visually hidden, still announced */
 		position: absolute;
 		width: 1px;
 		height: 1px;
-		margin: -1px;
-		padding: 0;
 		overflow: hidden;
 		clip: rect(0 0 0 0);
-		white-space: nowrap;
+	}
+	.chips label {
+		position: relative;
+		padding: 0.35rem 0.85rem;
+		border: 1px solid color-mix(in srgb, var(--title-color) 22%, transparent);
+		border-radius: var(--radius-pill, 999px);
+		font-size: var(--small-font-size);
+		cursor: pointer;
+		transition:
+			background-color 160ms ease,
+			color 160ms ease,
+			border-color 160ms ease;
+	}
+	.chips input {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+	.chips label:hover {
+		border-color: var(--first-color);
+	}
+	.chips label:has(:checked) {
+		background: var(--first-color-deep, var(--first-color));
+		border-color: transparent;
+		color: #fff;
+	}
+	.chips label:has(:focus-visible) {
+		outline: 2px solid var(--first-color);
+		outline-offset: 2px;
+	}
+	.chips__count {
+		margin-inline-start: auto;
+		font-family: 'Share Tech Mono', monospace;
+		font-size: var(--small-font-size);
+		color: var(--text-color-light);
+	}
+
+	/* Archive grouped by year: big year marker beside its posts */
+	.year {
+		display: grid;
+		grid-template-columns: 6rem minmax(0, 1fr);
+		gap: 1.5rem;
+		border-bottom: 1px solid color-mix(in srgb, var(--title-color) 10%, transparent);
+	}
+	.year[hidden] {
+		display: none;
+	}
+	/* the layout's post-prose heading styles (accent bar, underline,
+	   big margins) are global; reset them for the archive list */
+	.year,
+	.year__label,
+	.post h3 {
+		margin: 0;
+		padding: 0;
 		border: 0;
 	}
-
-	.filter-status {
-		margin-block: 1.5em 0;
-		font-size: 0.85rem;
-		opacity: 0.6;
+	.year__label {
+		line-height: 1;
+		position: sticky;
+		top: 5rem;
+		align-self: start;
+		font-family: 'Share Tech Mono', monospace;
+		font-size: 1.6rem;
+		font-weight: 400;
+		color: var(--first-color);
 	}
-
-	.no-results {
-		margin-block-start: 2em;
-		opacity: 0.7;
-	}
-
-	.post-list {
-		list-style: none;
+	.posts {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0;
 		padding: 0;
-		margin-block-start: 1em;
+		list-style: none;
+	}
+	.posts li[hidden] {
+		display: none;
+	}
+	.post {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 8rem;
+		gap: 1.25rem;
+		align-items: center;
+		padding: 1rem;
+		margin-inline: -1rem;
+		border-radius: var(--radius-md);
+		color: inherit;
+		text-decoration: none;
+		transition: background-color 180ms ease;
+	}
+	.post:hover,
+	.post:focus-visible {
+		background: color-mix(in srgb, var(--first-color) 6%, transparent);
+	}
+	.post__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		font-family: 'Share Tech Mono', monospace;
+		font-size: var(--smaller-font-size);
+		text-transform: uppercase;
+		color: var(--text-color-light);
+	}
+	.post__meta span::before {
+		content: '·';
+		margin-inline-end: 0.6rem;
+	}
+	.year {
+		padding-block: 1.75rem;
+	}
+	.year__label {
+		padding-top: 1.1rem; /* line up with the first post's meta row */
+	}
+	.post h3 {
+		margin-block: 0.35rem;
+		font-family: var(--title-font);
+		font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+		line-height: 1.2;
+		color: var(--title-color);
+		transition: color 180ms ease;
+	}
+	.post:hover h3,
+	.post:focus-visible h3 {
+		color: var(--first-color);
+	}
+	.post__excerpt {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+		font-size: var(--small-font-size);
+		line-height: 1.55;
+		color: var(--text-color);
+	}
+	.post__cover {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		height: auto;
+		object-fit: cover;
+		border-radius: var(--radius-sm, 4px);
+		filter: grayscale(0.6);
+		transition:
+			filter 250ms ease,
+			transform 250ms ease;
+	}
+	.post:hover .post__cover,
+	.post:focus-visible .post__cover {
+		filter: none;
+		transform: scale(1.03);
+	}
+	.no-results {
+		padding-block: 2rem;
+		color: var(--text-color-light);
+	}
 
-		li + li {
-			margin-block-start: var(--sp-m, 2em);
-			border-block-start: 1px solid color-mix(in srgb, var(--first-color) 10%, transparent);
-			padding-block-start: var(--sp-m, 2em);
+	@media (max-width: 600px) {
+		.year {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.5rem;
 		}
-
-		a {
-			display: grid;
-			gap: 0.4em;
-			text-decoration: none;
-			color: inherit;
-
-			&:hover h2,
-			&:focus-visible h2 {
-				color: var(--color-theme);
-			}
+		.year__label {
+			position: static;
+			font-size: 1.3rem;
 		}
-
-		h2 {
-			font-size: 1.4rem;
-			line-height: 1.3;
+		.post {
+			grid-template-columns: minmax(0, 1fr) 5.5rem;
+			gap: 0.9rem;
 		}
-
-		p {
-			margin: 0;
-			opacity: 0.8;
-		}
-
-		time {
-			font-size: 0.9rem;
-			opacity: 0.6;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.post,
+		.post h3,
+		.post__cover,
+		.chips label {
+			transition: none;
 		}
 	}
 </style>

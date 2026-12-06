@@ -14,7 +14,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 <section class="portfolio section" id="Portfolio" aria-labelledby="portfolio-title">
 	<h2 class="section__title" id="portfolio-title">
 		{
-			t('portfolio.projects')
+			t('portfolio.title')
 		}
 	</h2>
 	<div class="portfolio__container container">
@@ -22,22 +22,22 @@ const t = useTranslations(Astro.currentLocale as Lang);
 			<PortfolioCard
 				variant="feature"
 				bgImage={Roulette}
-				title={t('portfolio.roulette-runner')}
-				description={t('portfolio.win-your-next-run-distance-project-in-mo')}
+				title={t('portfolio.roulette-runner.title')}
+				description={t('portfolio.roulette-runner.description')}
 				link="https://github.com/Radapls/roulette"
 			/>
 			<PortfolioCard
 				variant="side"
 				bgImage={Cunctae}
-				title={t('portfolio.cunctum-ui')}
-				description={t('portfolio.an-open-source-design-system-for-cunctae')}
+				title={t('portfolio.cunctum-ui.title')}
+				description={t('portfolio.cunctum-ui.description')}
 				link="https://cunctae.github.io/cunctum-ui/"
 			/>
 			<PortfolioCard
 				variant="side"
 				bgImage={SpaceInvaders}
-				title={t('portfolio.space-invaders')}
-				description={t('portfolio.space-invaders-project-created-with-java')}
+				title={t('portfolio.space-invaders.title')}
+				description={t('portfolio.space-invaders.description')}
 				link="https://radapls.github.io/space-invaders/"
 			/>
 		</div>

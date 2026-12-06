@@ -10,27 +10,27 @@ const t = useTranslations(Astro.currentLocale as Lang);
 const featured = [
 	{
 		name: 'Wibx',
-		role: t('header.case-wibx-role'),
+		role: t('header.cases.wibx.role'),
 		href: '/case-studies/wibx/',
 		preview: WibxPreview,
 		Logo: undefined,
-		alt: t('header.case-wibx-alt'),
+		alt: t('header.cases.wibx.alt'),
 	},
 	{
 		name: 'Ericsson',
-		role: t('header.case-ericsson-role'),
+		role: t('header.cases.ericsson.role'),
 		href: '/case-studies/ericsson/',
 		preview: undefined,
 		Logo: Ericsson,
-		alt: t('header.case-ericsson-alt'),
+		alt: t('header.cases.ericsson.alt'),
 	},
 	{
 		name: 'BirdiRx',
-		role: t('header.case-birdi-role'),
+		role: t('header.cases.birdi.role'),
 		href: '/case-studies/birdi/',
 		preview: BirdiPreview,
 		Logo: undefined,
-		alt: t('header.case-birdi-alt'),
+		alt: t('header.cases.birdi.alt'),
 	},
 ];
 ---
@@ -51,10 +51,10 @@ const featured = [
 	</nav>
 
 	<nav class="nav-menu-panel__socials" aria-label={t('header.social-links')}>
-		<a href={LINKEDIN} target="_blank" rel="noopener noreferrer" class="nav-menu-pill" aria-label={t('home.linkedin-profile')}>
+		<a href={LINKEDIN} target="_blank" rel="noopener noreferrer" class="nav-menu-pill" aria-label={t('home.social.linkedin')}>
 			<i class="uil uil-linkedin" aria-hidden="true"></i><span>LinkedIn</span>
 		</a>
-		<a href={GITHUB} target="_blank" rel="noopener noreferrer" class="nav-menu-pill" aria-label={t('home.github-profile')}>
+		<a href={GITHUB} target="_blank" rel="noopener noreferrer" class="nav-menu-pill" aria-label={t('home.social.github')}>
 			<i class="uil uil-github" aria-hidden="true"></i><span>GitHub</span>
 		</a>
 	</nav>

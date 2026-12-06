@@ -1,173 +1,364 @@
 {
-	"404.page-not-found": "Página no encontrada",
-	"404.the-page-you-are-looking-for-could-not-b": "La página que buscas no se pudo encontrar. Por favor, regresa al inicio.",
-	"404.top-page": "Página principal",
-	"about.a-few-things-from-my-room": "Algunas cosas de mi habitación",
-	"about.a-moai-from-my-room": "Un moái de mi habitación",
-	"about.a-note-about-my-work-and-writing": "Una nota sobre mi trabajo y escritura",
-	"about.a-phrase-i-keep-on-my-wall": "Una frase que tengo en mi pared",
-	"about.a-reminder-to-stay-curious-and-make-room": "Un recordatorio para mantener la curiosidad y abrir espacio a buenos encuentros.",
-	"about.a-small-stone-moai-kept-close-among-the-": "Un pequeño moái de piedra, entre las cosas que hacen que mi habitación se sienta propia.",
-	"about.a-specimen-poster-for-the-typefaces-i-ke": "Un muestrario de las tipografías a las que siempre vuelvo.",
-	"about.about": "Acerca de mí",
-	"about.archived-issuu-source": "Fuente archivada en Issuu",
-	"about.brazil-based-multidisciplinary-humanist-": "Humanista multidisciplinario radicado en Brasil, explorando las conexiones entre las humanidades, el diseño y el código.",
-	"about.by-juan-felipe-rada": "Por Juan Felipe Rada",
-	"about.co-authored-by-juan-felipe-rada-arias": "En coautoría con Juan Felipe Rada Arias",
-	"about.digital-illustration-of-juan-felipe-rada": "Ilustración digital de Juan Felipe Rada",
-	"about.download-cv": "Descargar CV",
-	"about.each-bib-marks-a-race-a-route-and-a-fini": "Cada dorsal marca una carrera, una ruta y una meta.",
-	"about.essay": "Ensayo",
-	"about.fun-facts": "Datos curiosos",
-	"about.i-also-write-my-opinions-are-personal-sh": "También escribo. Mis opiniones son personales y parten de una mirada íntima.",
-	"about.i-work-as-a-ui-ux-developer-in-telecommu": "Trabajo como desarrollador UI/UX en telecomunicaciones y me fijo en los pequeños detalles de interfaz que transforman la experiencia. En distintos sectores tecnológicos, intento aportar un enfoque humano al desarrollo.",
-	"about.moodboard": "Moodboard",
-	"about.my-room": "Mi habitación",
-	"about.pdf-publication": "Publicación en PDF",
-	"about.peace-bulletin": "Boletín de paz",
-	"about.page-title": "Acerca de mí | Juan Felipe Rada",
-	"about.poem": "Poema",
-	"about.poem-by-juan-felipe-rada-arias-23rd-edit": "Poema de Juan Felipe Rada Arias · 23.ª edición, p. 46 · Copia de archivo de 48 páginas",
-	"about.poem-pasa-la-voz-magazine": "Poema · Revista Pasá la Voz",
-	"about.publications": "Publicaciones",
-	"about.race-bib-collection": "Colección de dorsales",
-	"about.read-all-my-writing": "Lee todos mis textos",
-	"about.spark-ar-description": "Creé filtros de realidad aumentada para Instagram con Spark AR de Meta mientras trabajaba con Wibx. ",
-	"about.spark-ar-description-end": ", y los filtros publicados desaparecieron con él. Este trabajo solía tener su propia página de proyecto — ahora vive aquí.",
-	"about.spark-ar-removed-link": "Meta eliminó el programa en enero de 2025",
-	"about.spark-ar-filters": "Filtros de Spark AR",
-	"about.typography-specimen-poster": "Póster de muestras tipográficas",
-	"about.undergraduate-thesis": "Trabajo de grado",
-	"about.view-publication": "Ver publicación",
-	"about.poster-art-deco": "Art déco",
-	"about.poster-art-deco-alt": "Póster art déco de SAMCRO, mi gato, diseñado por mí",
-	"about.poster-constructivism": "Constructivismo",
-	"about.poster-constructivism-alt": "Póster constructivista de SAMCRO, mi gato, diseñado por mí",
-	"about.poster-japonism": "Japonismo",
-	"about.poster-japonism-alt": "Póster japonista de SAMCRO, mi gato, diseñado por mí",
-	"about.poster-psychedelia": "Psicodelia",
-	"about.poster-psychedelia-alt": "Póster psicodélico de SAMCRO, mi gato, diseñado por mí",
-	"about.spark-filter-1": "Vista previa del filtro 1",
-	"about.spark-filter-2": "Vista previa del filtro 2",
-	"about.spark-filter-3": "Vista previa del filtro 3",
-	"about.spark-filter-4": "Vista previa del filtro 4",
-	"blog.emptystate.no-post-exists": "No existen publicaciones",
-	"case-studies.index.my-experience": "My experiencia",
-	"case-studies.index.timeline": "Trayectoria",
-	"education.back-to-all": "Educación",
-	"case-studies.back-to-all": "Caso de estudio",
-	"case-studies.index.intro": "Una selección de equipos, organizaciones y proyectos con los que he trabajado.",
-	"case-studies.index.explore": "Explorar experiencia",
-	"case-studies.index.connect": "Conecta conmigo",
-	"case-studies.index.page-title": "Juan Felipe Rada | Mi experiencia",
-	"case-studies.ericsson.summary": "Desarrollo UI/UX en dos proyectos clave de telecomunicaciones.",
-	"case-studies.wibx.summary": "Primer rol tras el cambio de carrera: el primer design system de la empresa, módulos como SmartForms, filtros AR, back-office y landing pages.",
-	"case-studies.birdi.summary": "Frontend de salud en EE. UU.: mi primer proyecto en inglés, de cero a dominar HIPAA.",
-	"case-studies.nt.summary": "Desarrollo frontend integrado en equipos cliente en Latinoamérica, notablemente BirdiRx.",
-	"case-studies.iei.summary": "Investigación social en educación intercultural y desarrollo comunitario en la región Pacífica.",
-	"case-studies.alcaldia.summary": "Miembro de la Delivery Unit, haciendo seguimiento al plan de desarrollo y proyectos insignia de la ciudad.",
-	"case-studies.moe.summary": "Investigación en observación electoral para la transparencia y el control ciudadano de la democracia.",
-	"contactmeform.close": "Cerrar",
-	"contactmeform.contact-details": "Datos de contacto",
-	"contactmeform.from": "De:",
-	"contactmeform.let-rsquo-s-work-together": "Trabajemos juntos",
-	"contactmeform.send": "Enviar",
-	"contactmeform.subject": "Asunto:",
-	"contactmeform.to": "Para:",
-	"contactmeform.write-your-message-here": "Escribe tu mensaje aquí…",
-	"contactmeform.your-name": "Tu nombre",
-	"contactmeform.email-placeholder": "tu@correo.com",
-	"credits.a-note-on-the-third-party-tools-and-serv": "Una nota sobre las herramientas y servicios de terceros usados para crear y mantener este portafolio. Los distintivos del pie de página indican las licencias del código y las publicaciones.",
-	"credits.contact-form-delivery": "envío del formulario de contacto",
-	"credits.credits-acknowledgments": "Créditos y agradecimientos",
-	"credits.credits-acknowledgments-juan-felipe-rada": "Créditos y agradecimientos | Juan Felipe Rada",
-	"credits.critical-css-inlining": "inserción de CSS crítico",
-	"credits.development-utilities": "herramientas de desarrollo",
-	"credits.external-services-and-assets": "Servicios y recursos externos",
-	"credits.image-processing-during-builds": "procesamiento de imágenes durante la compilación",
-	"credits.poppins-and-display-fonts": "Poppins y tipografías de exhibición",
-	"credits.programming-language-and-type-checking": "lenguaje de programación y verificación de tipos",
-	"credits.source-of-the-wcag-badge-shown-in-the-fo": "origen del distintivo WCAG del pie de página",
-	"credits.technology-icons": "íconos de tecnologías",
-	"credits.title-typeface-used-under-a-personal-use": "tipografía de títulos, usada bajo una licencia de uso personal en este portafolio personal y sin fines comerciales",
-	"credits.tools-and-libraries": "Herramientas y bibliotecas",
-	"credits.website-framework": "framework del sitio",
-	"credits.site-integrations": "integraciones",
-	"credits.served-by": "servido por",
-	"cta.contact-me": "Escribeme",
-	"cta.contact-me-now": "¡Contactame!",
-	"cta.have-a-new-project-in-mind": "¿Tienes un proyecto en mente?",
-	"experience.next-experience": "Experiencia siguiente",
-	"experience.previous-experience": "Experiencia anterior",
-	"experience.timeline": "Trayectoria",
-	"experience.want-to-be-the-next": "¿Quieres ser el próximo?",
-	"footer.posts-licensed-under-cc-by-sa-4-0": "Publicaciones bajo licencia CC BY-SA 4.0",
-	"footer.since-1997": "Desde 1997",
-	"footer.source-code-licensed-under-agpl-3-0": "Código fuente bajo licencia AGPL-3.0",
-	"footer.third-party-credits": "Créditos de terceros",
-	"footer.wcag-2-1-level-aa-conformance-claim": "Declaración de conformidad WCAG 2.1 nivel AA",
-	"gallery.title": "Trabajo y proyectos",
-	"header.about": "Acerca",
-	"header.back-to-portfolio": "Volver al portafolio",
-	"header.blog": "Blog",
-	"header.close-menu": "Cerrar menú",
-	"header.contact": "Contacto",
-	"header.client-work": "Casos de clientes",
-	"header.featured-cases": "Casos destacados",
-	"header.all-experiences": "Toda mi experiencia",
-	"header.navigation": "Explorar",
-	"header.open-menu": "Abrir menú",
-	"header.social-links": "Encuéntrame en línea",
-	"header.menu-intro": "Desarrollador frontend, politólogo y estratega de negocios digitales.",
-	"header.case-wibx-role": "Frontend · Plataforma de producto",
-	"header.case-wibx-alt": "Interfaz del producto Wibx",
-	"header.case-ericsson-role": "UI/UX · Telecomunicaciones",
-	"header.case-ericsson-alt": "Logo de Ericsson",
-	"header.case-birdi-role": "Frontend · Salud",
-	"header.case-birdi-alt": "Interfaz del producto BirdiRx",
-	"hobbies.hobbies": "Pasatiempos",
-	"hobbies.poetry": "Poesía",
-	"hobbies.poetry-project": "Proyecto de poesía",
-	"hobbies.pottery": "Cerámica",
-	"hobbies.pottery-project": "Proyecto de cerámica",
-	"hobbies.sewing": "Costura",
-	"hobbies.sewing-project": "Proyecto de costura",
-	"home.about-me": "Acerca de mí",
-	"home.aka": "alias",
-	"home.github-profile": "Perfil de GitHub",
-	"home.linkedin-profile": "Perfil de LinkedIn",
-	"home.start-the-rotating-title-board": "Iniciar la rotación del título",
-	"home.flight-1": "Programador curioso",
-	"home.flight-2": "Politólogo",
-	"home.flight-3": "Estratega Digital de Negocios",
-	"home.flight-4": "¿Poeta?",
-	"home.flight-5": "¿Corredor?",
-	"portfolio.an-open-source-design-system-for-cunctae": "Un sistema de diseño de código abierto para Cunctae.com",
-	"portfolio.cunctum-ui": "Cunctum UI",
-	"portfolio.projects": "Proyectos",
-	"portfolio.roulette-runner": "Ruleta de corredores",
-	"portfolio.space-invaders": "Space Invaders",
-	"portfolio.space-invaders-project-created-with-java": "Proyecto Space Invaders creado con JavaScript y HTML Canvas",
-	"portfolio.win-your-next-run-distance-project-in-mo": "Gana tu proxima distancia de carrera!. Projecto es Monkey C para dispositivos Garmin",
-	"scrollup.scroll-to-top": "Volver arriba",
-	"skills.skills": "Habilidades",
-	"slider.enlarged-screenshot": "Captura ampliada",
-	"slider.next-image": "Imagen siguiente",
-	"slider.previous-image": "Imagen anterior",
-	"slider.project-screenshots": "Capturas del proyecto",
-	"slider.wibx-landing": "Experiencia de landing",
-	"slider.wibx-token-dashboard": "Panel del token",
-	"slider.wibx-wallet": "Resumen de la billetera",
-	"slider.wibx-marketplace": "Vista del marketplace",
-	"slider.birdi-medicine-cabinet": "Rediseño del Medicine Cabinet",
-	"slider.birdi-family-account": "Lanzamiento de Family Account",
-	"slider.birdi-subscription": "Programa de suscripción",
-	"slider.birdi-payment-history": "Rediseño del historial de pagos",
-	"thanks.go-back-to-home": "Volver al Inicio",
-	"thanks.message-sent": "Mensaje enviado",
-	"thanks.thank-you": "¡Gracias!",
-	"thanks.your-message-is-on-its-way-i-usually-rep": "Tu mensaje va en camino. Normalmente respondo en un par de días.",
-	"thanks.page-title": "Juan Felipe Rada | ¡Gracias!",
-	"themeicon.theme-switch-color": "Botón de cambio de color",
-	"i18n.localeselect.language": "Idioma"
+	"404": {
+		"title": "Página no encontrada",
+		"description": "Esta dirección no lleva a ningún lado. La página pudo cambiar de lugar o el enlace tiene un error.",
+		"home-link": "Volver al inicio",
+		"back": "Atrás",
+		"stamp": "Dirección desconocida"
+	},
+	"about": {
+		"page-title": "Acerca de mí | Juan Felipe Rada",
+		"hero": {
+			"title": "Acerca de mí",
+			"summary": "Humanista multidisciplinario radicado en Brasil, explorando las conexiones entre las humanidades, el diseño y el código."
+		},
+		"moodboard": {
+			"title": "Moodboard",
+			"section-label": "Mi habitación",
+			"label": "Algunas cosas de mi habitación",
+			"portrait-alt": "Ilustración digital de Juan Felipe Rada",
+			"moai": {
+				"label": "Un moái de mi habitación",
+				"caption": "Un pequeño moái de piedra, entre las cosas que hacen que mi habitación se sienta propia."
+			},
+			"type": {
+				"label": "Póster de muestras tipográficas",
+				"caption": "Un muestrario de las tipografías a las que siempre vuelvo."
+			},
+			"bibs": {
+				"label": "Colección de dorsales",
+				"caption": "Cada dorsal marca una carrera, una ruta y una meta."
+			},
+			"quote": {
+				"label": "Una nota sobre mi trabajo y escritura",
+				"work": "Trabajo como desarrollador UI/UX en telecomunicaciones y me fijo en los pequeños detalles de interfaz que transforman la experiencia. En distintos sectores tecnológicos, intento aportar un enfoque humano al desarrollo.",
+				"writing": "También escribo. Mis opiniones son personales y parten de una mirada íntima."
+			},
+			"cv": "Ver CV"
+		},
+		"publications": {
+			"title": "Publicaciones",
+			"read-all": "Lee todos mis textos",
+			"archive-link": "Fuente archivada en Issuu",
+			"by-author": "Por Juan Felipe Rada",
+			"co-author": "En coautoría con Juan Felipe Rada Arias",
+			"poem-credit": "Poema de Juan Felipe Rada Arias · 23.ª edición, p. 46 · Copia de archivo de 48 páginas",
+			"types": {
+				"pdf": "Publicación en PDF",
+				"bulletin": "Boletín de paz",
+				"thesis": "Trabajo de grado",
+				"magazine-poem": "Poema · Revista Pasá la Voz"
+			},
+			"full-pdf": "Leer el PDF completo"
+		},
+		"fun-facts": {
+			"title": "Datos curiosos",
+			"posters": {
+				"title": "Mis primeros trabajos de diseño",
+				"description": "Cuando empecé un curso de diseño, estos pósters fueron de mis primeros trabajos: SAMCRO, mi gato, reinterpretado en un movimiento artístico distinto cada vez.",
+				"art-deco": {
+					"title": "Art déco",
+					"alt": "Póster art déco de SAMCRO, mi gato, diseñado por mí"
+				},
+				"constructivism": {
+					"title": "Constructivismo",
+					"alt": "Póster constructivista de SAMCRO, mi gato, diseñado por mí"
+				},
+				"japonism": {
+					"title": "Japonismo",
+					"alt": "Póster japonista de SAMCRO, mi gato, diseñado por mí"
+				},
+				"psychedelia": {
+					"title": "Psicodelia",
+					"alt": "Póster psicodélico de SAMCRO, mi gato, diseñado por mí"
+				}
+			},
+			"spark": {
+				"title": "Filtros de Spark AR",
+				"description": "Creé filtros de realidad aumentada para Instagram con Spark AR de Meta mientras trabajaba con Wibx. ",
+				"removed-link": "Meta eliminó el programa en enero de 2025",
+				"description-end": ", y los filtros publicados desaparecieron con él. Este trabajo solía tener su propia página de proyecto — ahora vive aquí.",
+				"filters": {
+					"1": "Vista previa del filtro 1",
+					"2": "Vista previa del filtro 2",
+					"3": "Vista previa del filtro 3",
+					"4": "Vista previa del filtro 4"
+				}
+			},
+			"pottery": {
+				"title": "Cerámica",
+				"description": "Algunas piezas que hice a mano: cuencos, jarrones y una vasija escalonada, con la textura cruda del barro.",
+				"alt": "Cuencos y jarrones de barro oscuro hechos a mano sobre una mesa de madera al sol"
+			}
+		}
+	},
+	"blog": {
+		"empty": "No existen publicaciones"
+	},
+	"contact": {
+		"title": "Datos de contacto",
+		"close": "Cerrar",
+		"to": "Para:",
+		"from": "De:",
+		"subject": "Asunto:",
+		"name-placeholder": "Tu nombre",
+		"email-placeholder": "tu@correo.com",
+		"default-subject": "Trabajemos juntos",
+		"message-placeholder": "Escribe tu mensaje aquí…",
+		"send": "Enviar"
+	},
+	"credits": {
+		"page-title": "Créditos y agradecimientos | Juan Felipe Rada",
+		"title": "Créditos y agradecimientos",
+		"intro": "Una nota sobre las herramientas y servicios de terceros usados para crear y mantener este portafolio. Los distintivos del pie de página indican las licencias del código y las publicaciones.",
+		"tools-title": "Herramientas y bibliotecas",
+		"services-title": "Servicios y recursos externos",
+		"served-by": "servido por",
+		"uses": {
+			"framework": "framework del sitio",
+			"integrations": "integraciones",
+			"critical-css": "inserción de CSS crítico",
+			"typescript": "lenguaje de programación y verificación de tipos",
+			"image-processing": "procesamiento de imágenes durante la compilación",
+			"dev-utilities": "herramientas de desarrollo",
+			"fonts": "Poppins, Newsreader y tipografías de exhibición",
+			"title-typeface": "tipografía de títulos, usada bajo una licencia de uso personal en este portafolio personal y sin fines comerciales",
+			"icons": "íconos de tecnologías",
+			"contact-form": "envío del formulario de contacto",
+			"wcag-badge": "origen del distintivo WCAG del pie de página"
+		}
+	},
+	"cta": {
+		"title": "¿Tienes un proyecto en mente?",
+		"subtitle": "¡Contactame!",
+		"button": "Escribeme"
+	},
+	"experience": {
+		"next": "Experiencia siguiente",
+		"previous": "Experiencia anterior",
+		"cta": "¿Quieres ser el próximo?",
+		"timeline": "Trayectoria",
+		"tabs": {
+			"work": "Trabajo",
+			"education": "Educación"
+		},
+		"items": {
+			"icesi": {
+				"role": "Maestria en Estrategia Digital de Negocios",
+				"period": "2021 - 2022"
+			},
+			"javeriana": {
+				"role": "Ciencia Política",
+				"period": "2014 - 2019"
+			},
+			"ericsson": {
+				"role": "Desarrollador UI/UX",
+				"period": "Oct 2025 - Presente"
+			},
+			"wibx": {
+				"role": "Desarrollador FrontEnd",
+				"period": "Ene 2022 - Oct 2025"
+			},
+			"birdi": {
+				"role": "Desarrollador FrontEnd",
+				"period": "May 2023 - Ene 2025"
+			},
+			"iei": {
+				"role": "Investigador Social",
+				"period": "Jun 2020 - Dic 2021"
+			},
+			"alcaldia": {
+				"role": "Enlace de seguimiento estratégico",
+				"period": "Mar 2019 - Dic 2019"
+			},
+			"moe": {
+				"role": "Asistente de investigación",
+				"period": "Ene 2018 - Jul 2018"
+			}
+		}
+	},
+	"footer": {
+		"since": "Desde 1997",
+		"credits": "Créditos de terceros",
+		"licenses": {
+			"posts": "Publicaciones bajo licencia CC BY-SA 4.0",
+			"code": "Código fuente bajo licencia AGPL-3.0",
+			"wcag": "Declaración de conformidad WCAG 2.1 nivel AA"
+		}
+	},
+	"header": {
+		"cases": {
+			"wibx": {
+				"role": "Frontend · Plataforma de producto",
+				"alt": "Interfaz del producto Wibx"
+			},
+			"ericsson": {
+				"role": "UI/UX · Telecomunicaciones",
+				"alt": "Logo de Ericsson"
+			},
+			"birdi": {
+				"role": "Frontend · Salud",
+				"alt": "Interfaz del producto BirdiRx"
+			}
+		},
+		"about": "Acerca",
+		"back-to-portfolio": "Volver al portafolio",
+		"blog": "Blog",
+		"close-menu": "Cerrar menú",
+		"contact": "Contacto",
+		"client-work": "Casos de clientes",
+		"featured-cases": "Casos destacados",
+		"all-experiences": "Toda mi experiencia",
+		"navigation": "Explorar",
+		"open-menu": "Abrir menú",
+		"social-links": "Encuéntrame en línea",
+		"menu-intro": "Desarrollador frontend, politólogo y estratega de negocios digitales."
+	},
+	"hobbies": {
+		"title": "Pasatiempos",
+		"poetry": {
+			"title": "Poesía",
+			"label": "Proyecto de poesía"
+		},
+		"pottery": {
+			"title": "Cerámica",
+			"label": "Proyecto de cerámica"
+		},
+		"sewing": {
+			"title": "Costura",
+			"label": "Proyecto de costura"
+		}
+	},
+	"home": {
+		"about-link": "Acerca de mí",
+		"social": {
+			"github": "Perfil de GitHub",
+			"linkedin": "Perfil de LinkedIn"
+		},
+		"titles": {
+			"play": "Iniciar la rotación del título",
+			"1": "Programador curioso",
+			"2": "Politólogo",
+			"3": "Estratega Digital de Negocios",
+			"4": "¿Poeta?",
+			"5": "¿Corredor?"
+		},
+		"aka": "alias"
+	},
+	"portfolio": {
+		"title": "Proyectos",
+		"cunctum-ui": {
+			"title": "Cunctum UI",
+			"description": "Un sistema de diseño de código abierto para Cunctae.com"
+		},
+		"roulette-runner": {
+			"title": "Ruleta de corredores",
+			"description": "Gana tu proxima distancia de carrera!. Projecto es Monkey C para dispositivos Garmin"
+		},
+		"space-invaders": {
+			"title": "Space Invaders",
+			"description": "Proyecto Space Invaders creado con JavaScript y HTML Canvas"
+		}
+	},
+	"scrollup": {
+		"label": "Volver arriba"
+	},
+	"skills": {
+		"title": "Habilidades"
+	},
+	"slider": {
+		"label": "Capturas del proyecto",
+		"enlarged": "Captura ampliada",
+		"previous": "Imagen anterior",
+		"next": "Imagen siguiente",
+		"wibx": {
+			"landing": "Experiencia de landing",
+			"token-dashboard": "Panel del token",
+			"wallet": "Resumen de la billetera",
+			"marketplace": "Vista del marketplace",
+			"office": "Un rincón de la oficina de Wibx",
+			"coin": "La moneda de Wibx en la pared de la oficina"
+		},
+		"birdi": {
+			"medicine-cabinet": "Rediseño del Medicine Cabinet",
+			"family-account": "Lanzamiento de Family Account",
+			"subscription": "Programa de suscripción",
+			"payment-history": "Rediseño del historial de pagos"
+		},
+		"ericsson": {
+			"campus": "El campus de Ericsson en Brasil, 70 años de producción",
+			"breakfast": "Desayuno con el equipo",
+			"team": "El equipo en la oficina",
+			"dinner": "Cena del equipo"
+		},
+		"iei": {
+			"mapping": "Taller de cartografía social con líderes comunitarios en Santander de Quilichao",
+			"presentation": "Presentando en una sesión del programa Nuestra Tierra Próspera de USAID",
+			"fieldwork": "Sesión de trabajo de campo con aliados comunitarios"
+		}
+	},
+	"thanks": {
+		"title": "¡Gracias!",
+		"description": "Tu mensaje va en camino. Normalmente respondo en un par de días.",
+		"home-link": "Volver al Inicio",
+		"page-title": "Juan Felipe Rada | ¡Gracias!"
+	},
+	"theme": {
+		"toggle-label": "Botón de cambio de color"
+	},
+	"i18n": {
+		"language": "Idioma"
+	},
+	"case-studies": {
+		"index": {
+			"my-experience": "My experiencia",
+			"timeline": "Trayectoria",
+			"intro": "Una selección de equipos, organizaciones y proyectos con los que he trabajado.",
+			"explore": "Explorar experiencia",
+			"connect": "Conecta conmigo",
+			"page-title": "Juan Felipe Rada | Mi experiencia"
+		},
+		"back-to-all": "Caso de estudio",
+		"ericsson": {
+			"summary": "Desarrollo UI/UX en dos proyectos clave de telecomunicaciones."
+		},
+		"wibx": {
+			"summary": "Primer rol tras el cambio de carrera: el primer design system de la empresa, módulos como SmartForms, filtros AR, back-office y landing pages."
+		},
+		"birdi": {
+			"summary": "Frontend de salud en EE. UU.: mi primer proyecto en inglés, de cero a dominar HIPAA."
+		},
+		"nt": {
+			"summary": "Desarrollo frontend integrado en equipos cliente en Latinoamérica, notablemente BirdiRx."
+		},
+		"iei": {
+			"summary": "Investigación social en educación intercultural y desarrollo comunitario en la región Pacífica."
+		},
+		"alcaldia": {
+			"summary": "Miembro de la Delivery Unit, haciendo seguimiento al plan de desarrollo y proyectos insignia de la ciudad."
+		},
+		"moe": {
+			"summary": "Investigación en observación electoral para la transparencia y el control ciudadano de la democracia."
+		}
+	},
+	"education": {
+		"back-to-all": "Educación"
+	},
+	"gallery": {
+		"title": "Proyectos"
+	},
+	"stamps": {
+		"title": "¡Encontraste una estampilla!",
+		"progress": "{count} de {total} estampillas",
+		"done-title": "Colección completa",
+		"done-text": "Visitaste cada rincón del sitio, incluso los que casi nadie ve. Gracias por explorar.",
+		"close": "Cerrar",
+		"items": {
+			"lost": "Perdido",
+			"delivered": "Entregado",
+			"credits": "Créditos",
+			"cv": "CV",
+			"about": "Sobre mí"
+		}
+	}
 }

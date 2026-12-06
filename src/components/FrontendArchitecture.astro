@@ -1,293 +1,784 @@
 ---
+/**
+ * A company's stack as a 3D constellation (Wibx, Birdi): tools are stars placed in 3D, slowly
+ * rotating (drag to spin). Nearer stars are bigger and brighter. On desktop,
+ * hover or click a star to light up its lines and read its connections; on
+ * phones the sky is look-and-spin only (no tapping, no hint). The full list of
+ * links is always there for screen readers.
+ * ponytail: hand-rolled projection (no three.js), fine for a handful of stars.
+ */
 import Icon from './Icon.astro';
+import type { iconPaths } from '@data/iconPaths.ts';
 
+type Locale = 'en' | 'es' | 'pt-br';
+type Company = 'wibx' | 'birdi' | 'ericsson';
 interface Props {
-	locale?: 'en' | 'es' | 'pt-br';
+	locale?: Locale;
+	company?: Company;
 }
+const { locale = 'en', company = 'wibx' } = Astro.props;
 
-const { locale = 'en' } = Astro.props;
+type Tool = { id: string; name: string; icon: keyof typeof iconPaths };
+
+// No tool is the center: the tools are spread evenly over a sphere
+// (Fibonacci lattice). The order only decides who sits next to whom; it's interleaved so links cross the sky.
+const TOOLS: Record<Company, Tool[]> = {
+	wibx: [
+		{ id: 'angular', name: 'Angular', icon: 'angular' },
+		{ id: 'ns', name: 'NativeScript', icon: 'nativescript' },
+		{ id: 'ts', name: 'TypeScript', icon: 'typescript' },
+		{ id: 'swift', name: 'Swift', icon: 'swift' },
+		{ id: 'html', name: 'HTML', icon: 'html' },
+		{ id: 'kotlin', name: 'Kotlin', icon: 'kotlin' },
+		{ id: 'scss', name: 'SCSS', icon: 'scss' },
+		{ id: 'css', name: 'CSS', icon: 'css' },
+		{ id: 'gha', name: 'GitHub Actions', icon: 'githubactions' },
+		{ id: 'rxjs', name: 'RxJS', icon: 'rxjs' },
+		{ id: 'jest', name: 'Jest', icon: 'jest' },
+		{ id: 'ngrx', name: 'NgRx', icon: 'ngrx' },
+		{ id: 'astro', name: 'Astro + Starlight', icon: 'astro' },
+		{ id: 'hbs', name: 'Handlebars', icon: 'handlebars' },
+	],
+	birdi: [
+		{ id: 'react', name: 'React', icon: 'react' },
+		{ id: 'drupal', name: 'Drupal', icon: 'drupal' },
+		{ id: 'ts', name: 'TypeScript', icon: 'typescript' },
+		{ id: 'php', name: 'PHP', icon: 'php' },
+		{ id: 'scss', name: 'SCSS', icon: 'scss' },
+		{ id: 'gatsby', name: 'Gatsby', icon: 'gatsby' },
+		{ id: 'rxjs', name: 'RxJS', icon: 'rxjs' },
+		{ id: 'zod', name: 'Zod', icon: 'zod' },
+		{ id: 'formik', name: 'Formik', icon: 'formik' },
+		{ id: 'mapbox', name: 'Mapbox', icon: 'mapbox' },
+		{ id: 'saga', name: 'Redux-Saga + Routines', icon: 'reduxsaga' },
+		{ id: 'storybook', name: 'Storybook', icon: 'storybook' },
+		{ id: 'i18n', name: 'i18n', icon: 'i18next' },
+		{ id: 'jest', name: 'Jest', icon: 'jest' },
+	],
+	ericsson: [
+		{ id: 'react', name: 'React', icon: 'react' },
+		{ id: 'k8s', name: 'Kubernetes', icon: 'kubernetes' },
+		{ id: 'ts', name: 'TypeScript', icon: 'typescript' },
+		{ id: 'jenkins', name: 'Jenkins', icon: 'jenkins' },
+		{ id: 'scss', name: 'SCSS', icon: 'scss' },
+		{ id: 'java', name: 'Java', icon: 'java' },
+		{ id: 'html', name: 'HTML', icon: 'html' },
+		{ id: 'gitlab', name: 'GitLab', icon: 'gitlab' },
+		{ id: 'tailwind', name: 'Tailwind CSS', icon: 'tailwindcss' },
+		{ id: 'go', name: 'Go', icon: 'go' },
+		{ id: 'css', name: 'CSS', icon: 'css' },
+		{ id: 'keycloak', name: 'Keycloak', icon: 'keycloak' },
+		{ id: 'rxjs', name: 'RxJS', icon: 'rxjs' },
+		{ id: 'supabase', name: 'Supabase', icon: 'supabase' },
+		{ id: 'zustand', name: 'Zustand', icon: 'zustand' },
+		{ id: 'deno', name: 'Deno', icon: 'deno' },
+		{ id: 'figma', name: 'Figma', icon: 'figma' },
+		{ id: 'python', name: 'Python', icon: 'python' },
+		{ id: 'vite', name: 'Vite', icon: 'vite' },
+		{ id: 'nginx', name: 'Nginx', icon: 'nginx' },
+		{ id: 'docker', name: 'Docker', icon: 'docker' },
+		{ id: 'jfrog', name: 'JFrog', icon: 'jfrog' },
+		{ id: 'kiro', name: 'Kiro CLI', icon: 'kiro' },
+		{ id: 'angular', name: 'Angular', icon: 'angular' },
+	],
+};
+const tools = TOOLS[company];
+const GOLDEN = Math.PI * (3 - Math.sqrt(5));
+const nodes = tools.map((t, i) => {
+	const y = 1 - (2 * (i + 0.5)) / tools.length;
+	const r = Math.sqrt(1 - y * y);
+	return { ...t, p: [Math.cos(i * GOLDEN) * r, y, Math.sin(i * GOLDEN) * r] as [number, number, number] };
+});
+
 const copy = {
 	en: {
-		title: 'How the frontend is structured',
-		intro: 'One Angular foundation supports the web products and is reused to build the mobile app.',
-		framework: 'Framework',
-		angularDescription: 'The application framework that organizes the interface and its features.',
-		buildingBlocks: 'The Angular app is built with',
-		language: 'Language',
-		languageDescription: 'Types and application logic',
-		markup: 'Markup',
-		markupDescription: 'Semantic page and component structure',
-		styles: 'Styles',
-		stylesDescription: 'Component and layout styling',
-		state: 'Global state',
-		stateDescription: 'Shared data used across features',
-		mobileTitle: 'Mobile app',
-		mobileDescription: 'NativeScript wraps the Angular application for native iOS and Android apps, reusing the same frontend foundation.',
+		title: 'How the stack connects',
+		hint: 'Hover or click a star to see how it connects.',
+		links: {
+			wibx: {
+				'ts-angular': 'the language Angular is written in',
+				'html-angular': 'component templates',
+				'scss-angular': 'component styles',
+				'rxjs-angular': 'async data streams',
+				'ngrx-angular': 'shared state across features',
+				'rxjs-ngrx': 'NgRx is built on RxJS',
+				'ts-rxjs': 'typed streams',
+				'ts-html': 'type-checked templates',
+				'angular-ns': 'same app, native iOS and Android',
+				'ts-ns': 'calls iOS and Android APIs directly',
+				'html-ns': 'template syntax, rendered as native views',
+				'scss-ns': 'styles native views',
+				'hbs-html': 'templates that build the site HTML',
+				'astro-html': 'documentation shipped as static HTML',
+				'astro-ts': 'TypeScript built in',
+				'jest-ts': 'unit tests written in TypeScript',
+				'jest-angular': 'unit tests for components and services',
+				'gha-jest': 'runs the tests on every push',
+				'gha-angular': 'builds and deploys the apps',
+				'gha-astro': 'publishes the docs',
+				'swift-ns': 'custom native packages for iOS',
+				'kotlin-ns': 'custom native packages for Android',
+				'scss-css': 'compiles to CSS',
+				'css-html': 'styles the markup',
+			},
+			birdi: {
+				'react-gatsby': 'Gatsby builds the site with React',
+				'gatsby-drupal': 'pulls the content from Drupal',
+				'php-drupal': 'custom Drupal modules',
+				'ts-react': 'typed components',
+				'scss-react': 'component styles',
+				'rxjs-react': 'async data streams',
+				'ts-rxjs': 'typed streams',
+				'zod-formik': 'validates the form values',
+				'zod-ts': 'schemas that infer TypeScript types',
+				'formik-react': 'form state in React components',
+				'mapbox-react': 'pharmacy maps in the app',
+				'saga-react': 'async flows and API calls, with routines',
+				'rxjs-saga': 'streams that feed Redux actions',
+				'storybook-react': 'components organized and documented',
+				'i18n-react': 'translated interface text',
+				'jest-react': 'unit tests for components',
+				'jest-ts': 'tests written in TypeScript',
+			},
+			ericsson: {
+				'ts-react': 'typed components',
+				'html-react': 'component markup',
+				'scss-react': 'component styles',
+				'scss-css': 'compiles to CSS',
+				'tailwind-css': 'generates the CSS',
+				'tailwind-react': 'utility classes in components',
+				'rxjs-react': 'async data streams',
+				'ts-rxjs': 'typed streams',
+				'zustand-react': 'shared UI state',
+				'keycloak-react': 'sign-in and access control',
+				'react-k8s': 'the UI runs as a microservice',
+				'java-k8s': 'services deployed on the cluster',
+				'go-k8s': 'services deployed on the cluster',
+				'gitlab-jenkins': 'code that triggers the pipelines',
+				'jenkins-k8s': 'builds and deploys to the cluster',
+				'python-jenkins': 'test automation scripts',
+				'deno-ts': 'runs TypeScript natively',
+				'supabase-deno': 'edge functions run on Deno',
+				'supabase-react': 'data and auth for the app',
+				'figma-react': 'designs turned into components',
+				'vite-react': 'builds and bundles the app',
+				'vite-ts': 'compiles the TypeScript',
+				'vite-nginx': 'the build Nginx serves',
+				'nginx-k8s': 'web server for the UI in the cluster',
+				'nginx-docker': 'packaged in a container image',
+				'jenkins-docker': 'builds the images',
+				'docker-jfrog': 'images stored in the registry',
+				'docker-k8s': 'containers the cluster runs',
+				'jfrog-k8s': 'the cluster pulls images from it',
+				'kiro-react': 'AI pair programming on the UI',
+				'kiro-python': 'AI help with automation scripts',
+				'ts-angular': 'written in TypeScript',
+				'html-angular': 'component templates',
+				'scss-angular': 'component styles',
+				'rxjs-angular': 'async data streams',
+			},
+		},
 	},
 	es: {
-		title: 'Cómo se estructura el frontend',
-		intro: 'Una misma base Angular impulsa los productos web y se reutiliza para crear la app móvil.',
-		framework: 'Framework',
-		angularDescription: 'El framework que organiza la interfaz y sus funcionalidades.',
-		buildingBlocks: 'La app Angular se construye con',
-		language: 'Lenguaje',
-		languageDescription: 'Tipos y lógica de la aplicación',
-		markup: 'Marcado',
-		markupDescription: 'Estructura semántica de páginas y componentes',
-		styles: 'Estilos',
-		stylesDescription: 'Estilos de componentes y layout',
-		state: 'Estado global',
-		stateDescription: 'Datos compartidos entre funcionalidades',
-		mobileTitle: 'App móvil',
-		mobileDescription: 'NativeScript envuelve la aplicación Angular para crear apps nativas de iOS y Android, reutilizando la misma base frontend.',
+		title: 'Cómo se conecta el stack',
+		hint: 'Pasa el cursor o haz clic en una estrella para ver cómo se conecta.',
+		links: {
+			wibx: {
+				'ts-angular': 'el lenguaje en que se escribe Angular',
+				'html-angular': 'plantillas de componentes',
+				'scss-angular': 'estilos de componentes',
+				'rxjs-angular': 'flujos de datos asíncronos',
+				'ngrx-angular': 'estado compartido entre funcionalidades',
+				'rxjs-ngrx': 'NgRx está construido sobre RxJS',
+				'ts-rxjs': 'flujos tipados',
+				'ts-html': 'plantillas con tipos verificados',
+				'angular-ns': 'la misma app, nativa en iOS y Android',
+				'ts-ns': 'llama directamente a las APIs de iOS y Android',
+				'html-ns': 'sintaxis de plantillas, renderizada como vistas nativas',
+				'scss-ns': 'estilos para vistas nativas',
+				'hbs-html': 'plantillas que generan el HTML del sitio',
+				'astro-html': 'documentación publicada como HTML estático',
+				'astro-ts': 'TypeScript integrado',
+				'jest-ts': 'pruebas unitarias escritas en TypeScript',
+				'jest-angular': 'pruebas unitarias de componentes y servicios',
+				'gha-jest': 'ejecuta las pruebas en cada push',
+				'gha-angular': 'compila y despliega las apps',
+				'gha-astro': 'publica la documentación',
+				'swift-ns': 'paquetes nativos propios para iOS',
+				'kotlin-ns': 'paquetes nativos propios para Android',
+				'scss-css': 'se compila a CSS',
+				'css-html': 'da estilo al marcado',
+			},
+			birdi: {
+				'react-gatsby': 'Gatsby construye el sitio con React',
+				'gatsby-drupal': 'toma el contenido de Drupal',
+				'php-drupal': 'módulos propios de Drupal',
+				'ts-react': 'componentes tipados',
+				'scss-react': 'estilos de componentes',
+				'rxjs-react': 'flujos de datos asíncronos',
+				'ts-rxjs': 'flujos tipados',
+				'zod-formik': 'valida los valores de los formularios',
+				'zod-ts': 'esquemas que infieren tipos de TypeScript',
+				'formik-react': 'estado de formularios en componentes React',
+				'mapbox-react': 'mapas de farmacias en la app',
+				'saga-react': 'flujos asíncronos y llamadas a la API, con routines',
+				'rxjs-saga': 'flujos que alimentan las acciones de Redux',
+				'storybook-react': 'componentes organizados y documentados',
+				'i18n-react': 'textos de la interfaz traducidos',
+				'jest-react': 'pruebas unitarias de componentes',
+				'jest-ts': 'pruebas escritas en TypeScript',
+			},
+			ericsson: {
+				'ts-react': 'componentes tipados',
+				'html-react': 'marcado de componentes',
+				'scss-react': 'estilos de componentes',
+				'scss-css': 'se compila a CSS',
+				'tailwind-css': 'genera el CSS',
+				'tailwind-react': 'clases utilitarias en componentes',
+				'rxjs-react': 'flujos de datos asíncronos',
+				'ts-rxjs': 'flujos tipados',
+				'zustand-react': 'estado compartido de la UI',
+				'keycloak-react': 'inicio de sesión y control de acceso',
+				'react-k8s': 'la UI corre como microservicio',
+				'java-k8s': 'servicios desplegados en el clúster',
+				'go-k8s': 'servicios desplegados en el clúster',
+				'gitlab-jenkins': 'código que dispara los pipelines',
+				'jenkins-k8s': 'compila y despliega al clúster',
+				'python-jenkins': 'scripts de automatización de pruebas',
+				'deno-ts': 'ejecuta TypeScript de forma nativa',
+				'supabase-deno': 'edge functions que corren en Deno',
+				'supabase-react': 'datos y autenticación para la app',
+				'figma-react': 'diseños convertidos en componentes',
+				'vite-react': 'compila y empaqueta la app',
+				'vite-ts': 'compila el TypeScript',
+				'vite-nginx': 'el build que sirve Nginx',
+				'nginx-k8s': 'servidor web de la UI en el clúster',
+				'nginx-docker': 'empaquetado en una imagen de contenedor',
+				'jenkins-docker': 'construye las imágenes',
+				'docker-jfrog': 'imágenes guardadas en el registro',
+				'docker-k8s': 'contenedores que corre el clúster',
+				'jfrog-k8s': 'el clúster descarga las imágenes de ahí',
+				'kiro-react': 'programación en pareja con IA en la UI',
+				'kiro-python': 'ayuda de IA con scripts de automatización',
+				'ts-angular': 'escrito en TypeScript',
+				'html-angular': 'plantillas de componentes',
+				'scss-angular': 'estilos de componentes',
+				'rxjs-angular': 'flujos de datos asíncronos',
+			},
+		},
 	},
 	'pt-br': {
-		title: 'Como o frontend é estruturado',
-		intro: 'Uma base Angular compartilhada atende aos produtos web e é reutilizada na criação do app mobile.',
-		framework: 'Framework',
-		angularDescription: 'O framework que organiza a interface e suas funcionalidades.',
-		buildingBlocks: 'O app Angular é construído com',
-		language: 'Linguagem',
-		languageDescription: 'Tipos e lógica da aplicação',
-		markup: 'Marcação',
-		markupDescription: 'Estrutura semântica de páginas e componentes',
-		styles: 'Estilos',
-		stylesDescription: 'Estilos de componentes e layout',
-		state: 'Estado global',
-		stateDescription: 'Dados compartilhados entre funcionalidades',
-		mobileTitle: 'App mobile',
-		mobileDescription: 'NativeScript envolve a aplicação Angular para criar apps nativos de iOS e Android, reutilizando a mesma base frontend.',
+		title: 'Como a stack se conecta',
+		hint: 'Passe o cursor ou clique em uma estrela para ver como ela se conecta.',
+		links: {
+			wibx: {
+				'ts-angular': 'a linguagem em que o Angular é escrito',
+				'html-angular': 'templates dos componentes',
+				'scss-angular': 'estilos dos componentes',
+				'rxjs-angular': 'fluxos de dados assíncronos',
+				'ngrx-angular': 'estado compartilhado entre funcionalidades',
+				'rxjs-ngrx': 'o NgRx é construído sobre o RxJS',
+				'ts-rxjs': 'fluxos tipados',
+				'ts-html': 'templates com tipos verificados',
+				'angular-ns': 'o mesmo app, nativo em iOS e Android',
+				'ts-ns': 'chama as APIs de iOS e Android diretamente',
+				'html-ns': 'sintaxe de templates, renderizada como views nativas',
+				'scss-ns': 'estilos para views nativas',
+				'hbs-html': 'templates que geram o HTML do site',
+				'astro-html': 'documentação publicada como HTML estático',
+				'astro-ts': 'TypeScript integrado',
+				'jest-ts': 'testes unitários escritos em TypeScript',
+				'jest-angular': 'testes unitários de componentes e serviços',
+				'gha-jest': 'roda os testes a cada push',
+				'gha-angular': 'compila e publica os apps',
+				'gha-astro': 'publica a documentação',
+				'swift-ns': 'pacotes nativos próprios para iOS',
+				'kotlin-ns': 'pacotes nativos próprios para Android',
+				'scss-css': 'compila para CSS',
+				'css-html': 'estiliza a marcação',
+			},
+			birdi: {
+				'react-gatsby': 'o Gatsby constrói o site com React',
+				'gatsby-drupal': 'busca o conteúdo no Drupal',
+				'php-drupal': 'módulos próprios do Drupal',
+				'ts-react': 'componentes tipados',
+				'scss-react': 'estilos dos componentes',
+				'rxjs-react': 'fluxos de dados assíncronos',
+				'ts-rxjs': 'fluxos tipados',
+				'zod-formik': 'valida os valores dos formulários',
+				'zod-ts': 'schemas que inferem tipos TypeScript',
+				'formik-react': 'estado de formulários em componentes React',
+				'mapbox-react': 'mapas de farmácias no app',
+				'saga-react': 'fluxos assíncronos e chamadas à API, com routines',
+				'rxjs-saga': 'fluxos que alimentam as ações do Redux',
+				'storybook-react': 'componentes organizados e documentados',
+				'i18n-react': 'textos da interface traduzidos',
+				'jest-react': 'testes unitários de componentes',
+				'jest-ts': 'testes escritos em TypeScript',
+			},
+			ericsson: {
+				'ts-react': 'componentes tipados',
+				'html-react': 'marcação dos componentes',
+				'scss-react': 'estilos dos componentes',
+				'scss-css': 'compila para CSS',
+				'tailwind-css': 'gera o CSS',
+				'tailwind-react': 'classes utilitárias nos componentes',
+				'rxjs-react': 'fluxos de dados assíncronos',
+				'ts-rxjs': 'fluxos tipados',
+				'zustand-react': 'estado compartilhado da UI',
+				'keycloak-react': 'login e controle de acesso',
+				'react-k8s': 'a UI roda como microsserviço',
+				'java-k8s': 'serviços publicados no cluster',
+				'go-k8s': 'serviços publicados no cluster',
+				'gitlab-jenkins': 'código que dispara os pipelines',
+				'jenkins-k8s': 'compila e publica no cluster',
+				'python-jenkins': 'scripts de automação de testes',
+				'deno-ts': 'executa TypeScript nativamente',
+				'supabase-deno': 'edge functions que rodam no Deno',
+				'supabase-react': 'dados e autenticação para o app',
+				'figma-react': 'designs transformados em componentes',
+				'vite-react': 'compila e empacota o app',
+				'vite-ts': 'compila o TypeScript',
+				'vite-nginx': 'o build que o Nginx serve',
+				'nginx-k8s': 'servidor web da UI no cluster',
+				'nginx-docker': 'empacotado em uma imagem de contêiner',
+				'jenkins-docker': 'gera as imagens',
+				'docker-jfrog': 'imagens guardadas no registro',
+				'docker-k8s': 'contêineres que o cluster executa',
+				'jfrog-k8s': 'o cluster baixa as imagens dele',
+				'kiro-react': 'programação em par com IA na UI',
+				'kiro-python': 'ajuda de IA com scripts de automação',
+				'ts-angular': 'escrito em TypeScript',
+				'html-angular': 'templates dos componentes',
+				'scss-angular': 'estilos dos componentes',
+				'rxjs-angular': 'fluxos de dados assíncronos',
+			},
+		},
 	},
-} satisfies Record<NonNullable<Props['locale']>, Record<string, string>>;
+} as const;
 const labels = copy[locale];
+
+const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+const edges = Object.entries(labels.links[company]).map(([key, label]) => {
+	const [a, b] = key.split('-');
+	return { a: byId[a], b: byId[b], label };
+});
+
+// Same projection as the client script; used for the first (no-JS) frame.
+const W = 1000, H = 600, RX = 330, RY = 210, D = 3.5;
+const project = ([x, y, z]: number[], yaw: number, pitch: number) => {
+	const x1 = x * Math.cos(yaw) + z * Math.sin(yaw);
+	const z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
+	const y2 = y * Math.cos(pitch) - z1 * Math.sin(pitch);
+	const z2 = y * Math.sin(pitch) + z1 * Math.cos(pitch);
+	const s = D / (D - z2);
+	return { x: W / 2 + x1 * RX * s, y: H / 2 + y2 * RY * s, s, z: z2 };
+};
+const START = { yaw: 0.5, pitch: -0.25 };
+const at = Object.fromEntries(nodes.map((n) => [n.id, project(n.p, START.yaw, START.pitch)]));
+
+const graph = JSON.stringify({
+	nodes: nodes.map(({ id, name, p }) => ({ id, name, p })),
+	edges: edges.map(({ a, b, label }) => [a.id, b.id, label]),
+	start: START,
+});
 ---
 
-<section class="frontend-architecture" aria-labelledby="frontend-architecture-title">
-	<header class="architecture-intro">
-		<h3 id="frontend-architecture-title">{labels.title}</h3>
-		<p>{labels.intro}</p>
-	</header>
+<section class="stack" aria-label={labels.title} data-constellation={graph}>
 
-	<h4 class="architecture-building-blocks">{labels.buildingBlocks}</h4>
-	<div class="architecture-web">
-		<div class="architecture-core">
-			<div class="architecture-tech">
-				<Icon icon="angular" size="42" />
-				<div>
-					<span class="architecture-role">{labels.framework}</span>
-					<strong>Angular</strong>
-				</div>
-			</div>
-			<p>{labels.angularDescription}</p>
-		</div>
-
-		<div class="architecture-branch" aria-hidden="true"><span></span><i></i><i></i><i></i><i></i></div>
-
-		<div class="architecture-tools">
-			<article class="architecture-card">
-				<div class="architecture-tech"><Icon icon="typescript" size="34" /><strong>TypeScript</strong></div>
-				<span class="architecture-role">{labels.language}</span>
-				<p>{labels.languageDescription}</p>
-			</article>
-			<article class="architecture-card">
-				<div class="architecture-tech"><Icon icon="scss" size="34" /><strong>SCSS</strong></div>
-				<span class="architecture-role">{labels.styles}</span>
-				<p>{labels.stylesDescription}</p>
-			</article>
-			<article class="architecture-card">
-				<div class="architecture-tech"><Icon icon="ngrx" size="34" /><strong>NgRx</strong></div>
-				<span class="architecture-role">{labels.state}</span>
-				<p>{labels.stateDescription}</p>
-			</article>
-			<article class="architecture-card">
-				<div class="architecture-tech"><Icon icon="html" size="34" /><strong>HTML</strong></div>
-				<span class="architecture-role">{labels.markup}</span>
-				<p>{labels.markupDescription}</p>
-			</article>
-		</div>
+	<div class="stack__sky">
+		<svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" class="stack__lines">
+			{
+				edges.map(({ a, b, label }) => (
+					<g class="stack__edge" data-ends={`${a.id} ${b.id}`}>
+						<line x1={at[a.id].x} y1={at[a.id].y} x2={at[b.id].x} y2={at[b.id].y} data-label={label} />
+					</g>
+				))
+			}
+		</svg>
+		<ul class="stack__stars">
+			{
+				nodes.map((n) => (
+					<li
+						class="stack__star"
+						style={`left:${at[n.id].x / 10}%;top:${(at[n.id].y / H) * 100}%;transform:translate(-50%,-50%) scale(${at[n.id].s.toFixed(3)})`}
+						data-id={n.id}
+						role="button"
+						aria-pressed="false"
+						tabindex="0"
+					>
+						<span class="stack__pill">
+							<Icon icon={n.icon} size="30" />
+							<strong>{n.name}</strong>
+						</span>
+						<small class="stack__rel" />
+					</li>
+				))
+			}
+		</ul>
 	</div>
 
-	<div class="architecture-mobile-connector"><span aria-hidden="true"></span><strong>{labels.mobileTitle}</strong></div>
-	<article class="architecture-mobile">
-		<div class="architecture-mobile-tech"><Icon icon="nativescript" size="38" /><strong>NativeScript</strong></div>
-		<p>{labels.mobileDescription}</p>
-	</article>
+	<p class="stack__caption" aria-hidden="true">{labels.hint}</p>
+
+	<ul class="stack__links">
+		{
+			edges.map(({ a, b, label }) => (
+				<li>
+					{a.name} → {b.name}: {label}
+				</li>
+			))
+		}
+	</ul>
 </section>
 
+<script>
+	type Graph = {
+		nodes: { id: string; name: string; p: [number, number, number] }[];
+		edges: [string, string, string][];
+		start: { yaw: number; pitch: number };
+	};
+	type Pos = { x: number; y: number; s: number; z: number };
+	const W = 1000, H = 600, RX = 330, RY = 210, D = 3.5;
+	const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+	const ease = (t: number) => t * t * (3 - 2 * t);
+
+	function setup(section: HTMLElement) {
+		const g: Graph = JSON.parse(section.dataset.constellation!);
+		const sky = section.querySelector<HTMLElement>('.stack__sky')!;
+		const stars = new Map(
+			[...sky.querySelectorAll<HTMLElement>('.stack__star')].map((el) => [el.dataset.id!, el]),
+		);
+		const edges = [...sky.querySelectorAll<SVGGElement>('.stack__edge')].map((el) => {
+			const [a, b] = el.dataset.ends!.split(' ');
+			const line = el.querySelector('line')!;
+			return { el, a, b, line, label: line.dataset.label! };
+		});
+		const neighbors = (id: string) =>
+			edges.filter((e) => e.a === id || e.b === id).map((e) => (e.a === id ? e.b : e.a));
+		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		// phones: the sky is taller and the icons smaller, so spread the stars
+		// wider and taller to stop them overlapping (stays inside the sky)
+		const wideMq = matchMedia('(min-width: 768px)');
+		const rx = () => (wideMq.matches ? RX : 400);
+		const ry = () => (wideMq.matches ? RY : 250);
+
+		let { yaw, pitch } = g.start;
+		let hovered: string | null = null;
+		let focus: string | null = null; // clicked star: centered, neighbors in a ring
+		let k = 0; // 0 = sphere … 1 = focus layout
+		let dragging = false;
+		let visible = false;
+		new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(sky);
+
+		const sphere = (p: number[]): Pos => {
+			const [x, y, z] = p;
+			const x1 = x * Math.cos(yaw) + z * Math.sin(yaw);
+			const z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
+			const y2 = y * Math.cos(pitch) - z1 * Math.sin(pitch);
+			const z2 = y * Math.sin(pitch) + z1 * Math.cos(pitch);
+			const s = D / (D - z2);
+			return { x: W / 2 + x1 * rx() * s, y: H / 2 + y2 * ry() * s, s, z: z2 };
+		};
+		// Focus layout: the star in the middle, its neighbors floating on a
+		// ring around it, everything else pushed far back.
+		const focusLayout = (now: number): Record<string, Pos> => {
+			const out: Record<string, Pos> = {};
+			const ring = neighbors(focus!);
+			out[focus!] = { x: W / 2, y: H / 2, s: 1.3, z: 1.2 };
+			ring.forEach((id, i) => {
+				const a = -Math.PI / 2 + (i * 2 * Math.PI) / ring.length;
+				const bob = still ? 0 : Math.sin(now / 900 + i * 1.7) * 6;
+				out[id] = { x: W / 2 + Math.cos(a) * rx(), y: H / 2 + Math.sin(a) * (ry() - 10) + bob, s: 1.05, z: 0.8 };
+			});
+			for (const n of g.nodes) if (!out[n.id]) out[n.id] = { ...sphere(n.p), s: 0.6, z: -1.2 };
+			return out;
+		};
+
+		const draw = (now = performance.now()) => {
+			const f = focus ? focusLayout(now) : null;
+			const t = ease(k);
+			const pos: Record<string, Pos> = {};
+			for (const n of g.nodes) {
+				const a = sphere(n.p);
+				const b = f?.[n.id] ?? a;
+				const p = (pos[n.id] = { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), s: lerp(a.s, b.s, t), z: lerp(a.z, b.z, t) });
+				const el = stars.get(n.id)!;
+				el.style.left = `${p.x / 10}%`;
+				el.style.top = `${(p.y / H) * 100}%`;
+				el.style.transform = `translate(-50%,-50%) scale(${p.s.toFixed(3)})`;
+				el.style.zIndex = String(Math.round((p.z + 2) * 100));
+				el.style.setProperty('--depth', Math.max(0, Math.min(1, (p.z + 1.2) / 2.4)).toFixed(3));
+			}
+			for (const e of edges) {
+				const A = pos[e.a], B = pos[e.b];
+				e.line.setAttribute('x1', String(A.x));
+				e.line.setAttribute('y1', String(A.y));
+				e.line.setAttribute('x2', String(B.x));
+				e.line.setAttribute('y2', String(B.y));
+				e.el.style.setProperty('--depth', Math.max(0, Math.min(1, ((A.z + B.z) / 2 + 1.2) / 2.4)).toFixed(3));
+			}
+		};
+
+		const highlight = () => {
+			const id = focus ?? hovered;
+			sky.toggleAttribute('data-active', Boolean(id));
+			sky.toggleAttribute('data-focus', Boolean(focus));
+			// In focus mode each connected star shows how it relates, under its pill.
+			// Hover or focus: the star's neighbors stay fully visible; only in
+			// focus mode do they also show the relation label.
+			const rel = new Map(
+				id ? edges.filter((e) => e.a === id || e.b === id).map((e) => [e.a === id ? e.b : e.a, e.label]) : [],
+			);
+			stars.forEach((el, key) => {
+				el.classList.toggle('is-on', key === id);
+				el.classList.toggle('is-near', rel.has(key));
+				el.querySelector('.stack__rel')!.textContent = focus ? (rel.get(key) ?? '') : '';
+				el.setAttribute('aria-pressed', String(key === focus));
+			});
+			for (const e of edges) e.el.classList.toggle('is-on', Boolean(id) && (e.a === id || e.b === id));
+		};
+		const setFocus = (id: string | null) => {
+			focus = id;
+			if (still) k = id ? 1 : 0;
+			highlight();
+		};
+
+		let moved = 0;
+		stars.forEach((el, id) => {
+			el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && ((hovered = id), highlight()));
+			el.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && ((hovered = null), highlight()));
+			el.addEventListener('click', (e) => {
+				e.stopPropagation();
+				// phones: no tap-to-focus, the sky is just for looking and spinning
+				if (moved < 6 && wideMq.matches) setFocus(focus === id ? null : id);
+			});
+			el.addEventListener('keydown', (e) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					setFocus(focus === id ? null : id);
+				}
+			});
+		});
+		sky.addEventListener('click', () => moved < 6 && setFocus(null));
+		section.addEventListener('keydown', (e) => e.key === 'Escape' && setFocus(null));
+
+		// Drag anywhere in the sky to spin (sphere view only).
+		let last: { x: number; y: number } | null = null;
+		sky.addEventListener('pointerdown', (e) => {
+			last = { x: e.clientX, y: e.clientY };
+			moved = 0;
+			dragging = true;
+		});
+		addEventListener('pointerup', () => ((dragging = false), (last = null)));
+		sky.addEventListener('pointermove', (e) => {
+			if (!last) return;
+			const dx = e.clientX - last.x, dy = e.clientY - last.y;
+			moved += Math.abs(dx) + Math.abs(dy);
+			last = { x: e.clientX, y: e.clientY };
+			if (focus) return;
+			yaw += dx * 0.008;
+			pitch = Math.max(-0.9, Math.min(0.9, pitch + dy * 0.006));
+			draw();
+		});
+
+		const tick = (now: number) => {
+			if (!section.isConnected) return; // page swapped: stop
+			if (visible && sky.offsetParent) {
+				const target = focus ? 1 : 0;
+				const moving = k !== target;
+				if (moving) k = Math.abs(target - k) < 0.02 ? target : k + (target - k) * 0.12;
+				const spin = !focus && !hovered && !dragging && !still;
+				if (spin) yaw += 0.0035;
+				if (moving || spin || (focus && !still)) draw(now);
+			}
+			requestAnimationFrame(tick);
+		};
+		draw();
+		requestAnimationFrame(tick);
+	}
+
+	document.addEventListener('astro:page-load', () =>
+		document.querySelectorAll<HTMLElement>('[data-constellation]').forEach(setup),
+	);
+</script>
+
 <style>
-	.frontend-architecture {
-		width: min(1100px, calc(100vw - 2rem));
+	.stack {
+		width: min(1000px, calc(100vw - 2rem));
 		max-width: none;
-		margin-inline-start: calc(50% - min(550px, calc(50vw - 1rem)));
+		margin-inline-start: calc(50% - min(500px, calc(50vw - 1rem)));
 		margin-block: 1.5rem 2rem;
 	}
-	.architecture-intro { margin-bottom: 1.25rem; text-align: center; }
-	.architecture-intro h3 {
-		margin: 0 0 0.35rem;
-		color: var(--title-color);
-		font-family: var(--title-font);
-		font-size: clamp(1.1rem, 2vw, 1.4rem);
+
+	.stack__sky {
+		position: relative;
+		isolation: isolate; /* star z-indexes stay inside: never over the menu */
+		aspect-ratio: 1000 / 600;
+		margin-block: 1rem 0;
+		overflow: hidden;
+		border-radius: var(--radius-md);
+		cursor: grab;
+		touch-action: pan-y; /* vertical page scroll still works on phones */
+		user-select: none;
+		/* faint star field */
+		background:
+			radial-gradient(circle at 12% 70%, color-mix(in srgb, var(--first-color) 25%, transparent) 1px, transparent 2px) 0 0 / 90px 90px,
+			radial-gradient(circle at 60% 20%, color-mix(in srgb, var(--title-color) 18%, transparent) 1px, transparent 2px) 0 0 / 130px 130px,
+			radial-gradient(ellipse at center, color-mix(in srgb, var(--first-color) 12%, transparent), transparent 70%),
+			color-mix(in srgb, var(--first-color) 4%, transparent);
 	}
-	.architecture-intro p,
-	.architecture-core p,
-	.architecture-card p,
-	.architecture-mobile p {
-		margin: 0.35rem 0 0;
-		color: var(--text-color-light);
+	.stack__sky:active {
+		cursor: grabbing;
+	}
+	.stack__lines {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.stack__edge line {
+		vector-effect: non-scaling-stroke; /* the sky stretches on phones */
+		stroke: var(--first-color);
+		stroke-width: calc(0.8px + var(--depth, 0.5) * 1.6px);
+		stroke-dasharray: 4 6;
+		opacity: calc(0.2 + var(--depth, 0.5) * 0.55);
+		transition: opacity 200ms ease;
+	}
+	[data-active] .stack__edge {
+		opacity: 0.08;
+	}
+	[data-active] .stack__edge.is-on {
+		opacity: 1;
+	}
+	[data-active] .stack__edge.is-on line {
+		opacity: 1;
+		stroke-dasharray: none;
+		stroke-width: 2.5px;
+	}
+
+	.stack__stars {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.stack__star {
+		position: absolute;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		margin: 0;
+		/* far stars recede: smaller (via scale) and dimmer */
+		opacity: calc(0.45 + var(--depth, 0.5) * 0.55);
+		transition: opacity 250ms ease;
+		cursor: pointer;
+		outline: none;
+	}
+	.stack__pill {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.45rem 0.8rem 0.45rem 0.5rem;
+		border: 1px solid color-mix(in srgb, var(--first-color) 30%, transparent);
+		border-radius: 999px;
+		background: var(--body-color);
+		box-shadow: 0 0 calc(var(--depth, 0.5) * 18px) color-mix(in srgb, var(--first-color) 30%, transparent);
+		font-size: var(--small-font-size);
+		white-space: nowrap;
+	}
+	/* hovered/centered and connected stars: fully clear, on top */
+	.stack__star.is-on,
+	.stack__star.is-near,
+	.stack__star:focus-visible {
+		z-index: 1000 !important; /* beats the per-frame depth z-index */
+		opacity: 1;
+	}
+	.stack__star.is-on .stack__pill,
+	.stack__star:focus-visible .stack__pill {
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--first-color) 25%, transparent);
+	}
+	.stack__star.is-near .stack__pill {
+		border-color: var(--first-color);
+	}
+	[data-active] .stack__star:not(.is-on, .is-near) {
+		opacity: 0.25;
+	}
+	[data-focus] .stack__star:not(.is-on, .is-near) {
+		opacity: 0;
+		pointer-events: none;
+	}
+	[data-focus] .stack__edge:not(.is-on) {
+		opacity: 0;
+	}
+	/* how a connected star relates to the centered one */
+	.stack__rel {
+		display: none;
+		/* hangs under the pill without changing the star's box, so lines
+		   still meet the pill's center */
+		position: absolute;
+		top: calc(100% + 0.4rem);
+		width: max-content;
+		max-width: 10rem;
+		padding: 0.15rem 0.5rem;
+		border-radius: 4px;
+		background: var(--body-color);
+		font-family: 'Share Tech Mono', monospace;
+		font-size: 0.8rem;
+		line-height: 1.3;
+		text-align: center;
+		color: var(--title-color);
+	}
+	.stack__star.is-near .stack__rel:not(:empty) {
+		display: block;
+	}
+	.stack__star strong {
+		background: none; /* the layout highlights <strong> with a marker */
+		color: var(--title-color);
+	}
+
+	.stack__caption {
+		/* fixed height: changing text must not push the page around */
+		height: 1.5em;
+		overflow-y: auto;
+		margin: 0.75rem auto 0;
+		max-width: 60ch;
 		font-size: var(--small-font-size);
 		line-height: 1.5;
-	}
-	.architecture-building-blocks {
-		margin: 0 auto 0.75rem;
+		text-align: center;
 		color: var(--text-color-light);
-		font-size: var(--small-font-size);
-		font-weight: 500;
-		text-align: center;
 	}
-	.architecture-web {
-		--architecture-gap: clamp(1rem, 2vw, 1.75rem);
-		display: grid;
-		grid-template-columns: minmax(16rem, 0.8fr) 3rem minmax(0, 2fr);
-		align-items: stretch;
-		gap: var(--architecture-gap);
-		padding: clamp(1.1rem, 3vw, 2rem);
-		border: 1px solid color-mix(in srgb, var(--first-color) 24%, transparent);
-		border-radius: 1rem;
-		background: color-mix(in srgb, var(--first-color) 4%, var(--container-color));
-	}
-	.architecture-core,
-	.architecture-card {
-		min-width: 0;
-		padding: 0.85rem;
-		border: 1px solid color-mix(in srgb, var(--first-color) 22%, transparent);
-		border-radius: 0.75rem;
-		background: var(--container-color);
-	}
-	.architecture-core { align-self: center; border-color: color-mix(in srgb, var(--first-color) 48%, transparent); }
-	.architecture-tech { display: flex; align-items: center; gap: 0.65rem; }
-	.architecture-tech :global(svg),
-	.architecture-mobile-tech :global(svg) { flex: 0 0 auto; }
-	.architecture-tech strong,
-	.architecture-mobile-tech strong { display: block; color: var(--title-color); font-family: var(--title-font); }
-	.architecture-core .architecture-tech strong { font-size: 1.2rem; }
-	.architecture-role { display: block; color: var(--text-color-light); font-size: var(--small-font-size); }
-	.architecture-core .architecture-role { margin-bottom: 0.1rem; }
-	.architecture-branch {
-		position: relative;
-		display: grid;
-		grid-template-rows: repeat(4, minmax(0, 1fr));
-		align-self: stretch;
-		justify-items: end;
-		gap: 0.55rem;
-	}
-	.architecture-branch::before {
+	/* visually hidden: the full link list for screen readers */
+	.stack__links {
 		position: absolute;
-		top: 0.22rem;
-		bottom: 0.22rem;
-		left: 0.2rem;
 		width: 1px;
-		background: color-mix(in srgb, var(--first-color) 48%, transparent);
-		content: '';
-	}
-	.architecture-branch span {
-		position: absolute;
-		top: 50%;
-		left: calc(-1 * var(--architecture-gap));
-		width: calc(var(--architecture-gap) + 0.2rem);
 		height: 1px;
-		background: color-mix(in srgb, var(--first-color) 48%, transparent);
+		overflow: hidden;
+		clip: rect(0 0 0 0);
 	}
-	.architecture-branch i {
-		position: relative;
-		z-index: 1;
-		width: 0.45rem;
-		height: 0.45rem;
-		border: 1px solid var(--first-color);
-		border-radius: 50%;
-		background: var(--container-color);
-	}
-	.architecture-branch i::before {
-		position: absolute;
-		top: 50%;
-		right: 100%;
-		width: calc(3rem - 0.65rem);
-		height: 1px;
-		background: color-mix(in srgb, var(--first-color) 48%, transparent);
-		content: '';
-	}
-	.architecture-tools { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(5.75rem, auto); gap: 0.55rem; }
-	.architecture-card {
-		display: grid;
-		grid-template-columns: minmax(9rem, 0.7fr) minmax(6rem, 0.55fr) minmax(0, 1fr);
-		align-items: center;
-		gap: 0.5rem 1rem;
-		padding: 0.7rem 1rem;
-	}
-	.architecture-card .architecture-tech { gap: 0.55rem; }
-	.architecture-card .architecture-tech strong { font-size: 1rem; }
-	.architecture-card p { margin: 0; font-size: var(--small-font-size); }
-	.architecture-mobile-connector {
-		position: relative;
-		display: grid;
-		place-items: center;
-		height: 2.75rem;
-		margin-inline: auto;
-		color: var(--text-color-light);
-		font-size: var(--small-font-size);
-		text-align: center;
-	}
-	.architecture-mobile-connector span {
-		position: absolute;
-		top: 0;
-		bottom: 0;
-		left: 50%;
-		width: 1px;
-		background: color-mix(in srgb, var(--first-color) 48%, transparent);
-	}
-	.architecture-mobile-connector strong {
-		z-index: 1;
-		padding: 0.2rem 0.5rem;
-		background: var(--body-color);
-	}
-	.architecture-mobile {
-		max-width: 30rem;
-		margin: 0 auto;
-		padding: 0.85rem 1rem;
-		border: 1px solid color-mix(in srgb, var(--first-color) 30%, transparent);
-		border-radius: 0.75rem;
-		background: color-mix(in srgb, var(--first-color) 5%, var(--container-color));
-		text-align: center;
-	}
-	.architecture-mobile-tech { display: flex; justify-content: center; align-items: center; gap: 0.6rem; }
-	@media screen and (max-width: 650px) {
-		.frontend-architecture { width: 100%; margin-inline: 0; }
-		.architecture-web { grid-template-columns: minmax(0, 1fr); gap: 0; }
-		.architecture-core { max-width: 22rem; width: 100%; margin-inline: auto; }
-		.architecture-branch {
-			display: block;
-			height: 1.4rem;
+
+	@media (max-width: 767px) {
+		/* phones: no tap-to-focus, so no "hover or tap" hint either */
+		.stack__caption {
+			display: none;
 		}
-		.architecture-branch::before { top: 0; bottom: 0.35rem; left: 50%; width: 1px; }
-		.architecture-branch span {
-			top: auto;
-			bottom: 0;
-			left: 50%;
-			width: 0.5rem;
-			height: 0.5rem;
-			border-right: 1px solid color-mix(in srgb, var(--first-color) 48%, transparent);
-			border-bottom: 1px solid color-mix(in srgb, var(--first-color) 48%, transparent);
-			background: transparent;
-			transform: translateX(-50%) rotate(45deg);
+		.stack__star {
+			cursor: grab;
 		}
-		.architecture-branch i { display: none; }
-		.architecture-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, auto); gap: 0.55rem; }
-		.architecture-card { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.35rem; padding: 0.75rem; }
-		.architecture-card .architecture-tech { flex-direction: row; align-items: center; margin-bottom: 0.2rem; }
-		.architecture-card .architecture-role { font-size: var(--small-font-size); }
-		.architecture-card p { font-size: var(--small-font-size); }
-	}
-	@media screen and (max-width: 375px) {
-		.architecture-card .architecture-tech :global(svg) { width: 28px; height: 28px; }
-		.architecture-card .architecture-tech strong { font-size: 0.82rem; }
+		/* taller sky: stars are placed in %, so they spread out vertically */
+		.stack__sky {
+			aspect-ratio: 2 / 3;
+		}
+		.stack__pill {
+			padding: 0.25rem;
+		}
+		.stack__pill :global(svg) {
+			width: 24px;
+			height: 24px;
+		}
+		.stack__star strong {
+			display: none; /* icons only */
+		}
+		.stack__star.is-near .stack__rel:not(:empty) {
+			display: none; /* no room for connection labels */
+		}
 	}
 </style>

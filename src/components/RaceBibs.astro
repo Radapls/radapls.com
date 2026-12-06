@@ -23,7 +23,7 @@ const bibs = [
 ];
 ---
 
-<ul class:list={['bibs', className]} aria-label={t('about.race-bib-collection')}>
+<ul class:list={['bibs', className]} aria-label={t('about.moodboard.bibs.label')}>
 	{
 		bibs.map((bib, i) => (
 			<li class="bibs__item" style={`--bib-tilt: ${i % 2 === 0 ? 1.5 : -2}deg;`}>

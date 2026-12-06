@@ -3,10 +3,11 @@
 import en from '../i18n/locales/en.json';
 import es from '../i18n/locales/es.json';
 import ptBr from '../i18n/locales/pt-br.json';
+import { flatten } from '../i18n/flatten';
 
 // keep in sync with src/i18n/index.ts (module imports astro:i18n, unusable client-side)
 const DEFAULT = 'en';
-const tables: Record<string, Record<string, string>> = { en, es, 'pt-br': ptBr };
+const tables: Record<string, Record<string, string>> = { en: flatten(en), es: flatten(es), 'pt-br': flatten(ptBr) };
 const ATTRS = ['aria-label', 'title', 'placeholder', 'alt'] as const;
 const cur = { lang: DEFAULT };
 
@@ -31,6 +32,8 @@ function applyLang(from: string, to: string) {
 	let n: Node | null;
 	while ((n = walker.nextNode())) {
 		if (n.parentElement && skip.test(n.parentElement.tagName)) continue;
+		// native opt-out: content that must stay in its own language (e.g. the English CV)
+		if (n.parentElement?.closest('[translate="no"]')) continue;
 		const raw = n.nodeValue ?? '';
 		const key = raw.trim();
 		const k = reverse[key];

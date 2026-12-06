@@ -8,22 +8,18 @@ const locale = DEFAULT_LOCALE;
 
 ---
 
-<Layout title={t('thanks.page-title')} variant="radapls" withFooter={false} withHeader={false}>
-	<!-- Matches the contact drawer's compose card: its "sent" dialog -->
+<Layout title={t('thanks.page-title')} variant="radapls" stamp="delivered" withFooter={false} withHeader={false} withContact={false}>
+	<!-- Guard: only shown right after a contact-form submit (flag set by
+	     ContactDrawer). Runs before <main> parses, so no flash on redirect.
+	     ponytail: client-side only, a static host can't check the POST. -->
+	<script is:inline data-astro-rerun>
+		if (sessionStorage.getItem('contact-sent')) sessionStorage.removeItem('contact-sent');
+		else location.replace('/');
+	</script>
 	<main class="thanks">
 		<div class="thanks__window">
-			<div class="thanks__titlebar">
-				<span class="thanks__dot" aria-hidden="true"></span>
-				<span class="thanks__dot" aria-hidden="true"></span>
-				<span class="thanks__dot" aria-hidden="true"></span>
-				<span class="thanks__title">
-					{
-						t('thanks.message-sent')
-					}
-				</span>
-			</div>
-
 			<div class="thanks__body">
+				<span class="thanks__stamp" aria-hidden="true">
 				<svg
 					class="thanks__icon"
 					viewBox="0 0 24 24"
@@ -39,14 +35,15 @@ const locale = DEFAULT_LOCALE;
 					<rect x="2" y="4" width="20" height="16" rx="2"></rect>
 					<path d="m22 7-10 6L2 7"></path>
 				</svg>
+				</span>
 				<h1>
 					{
-						t('thanks.thank-you')
+						t('thanks.title')
 					}
 				</h1>
 				<p>
 					{
-						t('thanks.your-message-is-on-its-way-i-usually-rep')
+						t('thanks.description')
 					}
 				</p>
 				<a href={'/'} class="thanks__btn">
@@ -64,7 +61,7 @@ const locale = DEFAULT_LOCALE;
 						<polyline points="15 18 9 12 15 6"></polyline>
 					</svg>
 					{
-						t('thanks.go-back-to-home')
+						t('thanks.home-link')
 					}
 				</a>
 			</div>
@@ -72,41 +69,16 @@ const locale = DEFAULT_LOCALE;
 	</main>
 
 	<style>
-		/* Matches the contact form's compose card (ContactDrawer.astro .mail) */
 		.thanks {
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			min-height: 70vh;
+			min-height: 100svh;
 			padding: 2rem;
 		}
 
 		.thanks__window {
-			width: min(100%, 30rem);
-			padding: clamp(1.25rem, 4vw, 2rem);
-			display: grid;
-			gap: 1.25rem;
-			background: var(--container-color);
-			border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
-			border-radius: var(--radius-lg);
-			box-shadow: var(--shadow-md);
-		}
-
-		.thanks__titlebar {
-			display: flex;
-			align-items: center;
-			gap: 0.65rem;
-			padding-bottom: 0.9rem;
-			border-bottom: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
-		}
-		.thanks__dot {
-			display: none;
-		}
-		.thanks__title {
-			flex: 1;
-			font-size: var(--h3-font-size);
-			font-weight: var(--font-semi-bold);
-			color: var(--title-color);
+			width: min(100%, 40rem);
 		}
 
 		.thanks__body {
@@ -115,21 +87,69 @@ const locale = DEFAULT_LOCALE;
 			align-items: center;
 			text-align: center;
 		}
-		.thanks__icon {
-			color: var(--first-color);
-			margin-bottom: 1rem;
+		/* the envelope as a postage stamp just dropped on the page:
+		   purple stamp, perforated edge (dotted outline), tilted */
+		.thanks__stamp {
+			display: grid;
+			place-items: center;
+			width: 6rem;
+			height: 7rem;
+			margin-bottom: 2rem;
+			background: var(--first-color-deep, var(--first-color));
+			color: #fff;
+			border-radius: 4px;
+			outline: 3px dotted var(--body-color);
+			outline-offset: -6px;
+			box-shadow: var(--shadow-md);
+			rotate: -6deg;
+			animation: thanks-stamp 600ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
 		}
 		h1 {
 			font-family: var(--title-font);
-			font-size: 2rem;
+			font-size: clamp(2.75rem, 8vw, 5rem);
+			line-height: 0.95;
+			letter-spacing: -0.05em;
 			color: var(--title-color);
-			margin-bottom: 0.75rem;
+			margin-bottom: 1rem;
 		}
 		p {
-			font-size: var(--normal-font-size);
+			max-width: 34ch;
+			font-size: clamp(1rem, 2vw, 1.2rem);
 			line-height: 1.6;
-			color: var(--text-color);
-			margin-bottom: 1.5rem;
+			color: var(--text-color-light);
+			margin-bottom: 2rem;
+		}
+		h1,
+		p,
+		.thanks__btn {
+			animation: thanks-rise 500ms ease both;
+		}
+		p {
+			animation-delay: 120ms;
+		}
+		.thanks__btn {
+			animation-delay: 240ms;
+		}
+		@keyframes thanks-stamp {
+			from {
+				opacity: 0;
+				transform: translateY(-1.5rem) scale(1.15);
+				rotate: -16deg;
+			}
+		}
+		@keyframes thanks-rise {
+			from {
+				opacity: 0;
+				transform: translateY(0.75rem);
+			}
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.thanks__stamp,
+			h1,
+			p,
+			.thanks__btn {
+				animation: none;
+			}
 		}
 
 		/* Same send button as the compose window */

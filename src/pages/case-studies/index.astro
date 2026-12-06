@@ -9,7 +9,7 @@ const locale = DEFAULT_LOCALE;
 const t = useTranslations(locale);
 const order = ['ericsson', 'wibx', 'birdi', 'nt', 'iei', 'alcaldia', 'moe'];
 const experiences = (await getCollection('experience'))
-	.filter((entry) => entry.id.startsWith(`${locale}/`) && entry.data.kind !== 'education')
+	.filter((entry) => entry.id.startsWith(`${locale}/`) && entry.data.kind !== 'education' && !entry.data.draft)
 	.sort((a, b) => {
 		const slugA = a.id.split('/')[1];
 		const slugB = b.id.split('/')[1];
@@ -51,10 +51,10 @@ const title = t('case-studies.index.page-title');
 
 			<footer class="case-studies__socials">
 				<p>{t('case-studies.index.connect')}</p>
-				<a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label={t('home.linkedin-profile')}>
+				<a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label={t('home.social.linkedin')}>
 					<i class="uil uil-linkedin" aria-hidden="true"></i><span>LinkedIn</span>
 				</a>
-				<a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label={t('home.github-profile')}>
+				<a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label={t('home.social.github')}>
 					<i class="uil uil-github" aria-hidden="true"></i><span>GitHub</span>
 				</a>
 			</footer>

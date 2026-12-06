@@ -615,13 +615,44 @@ body:has(.nav__menu.show-menu) {
 .button__small {
 	padding: 0.75rem 1rem;
 }
-.button--link {
+/* pill CTA: title font, light weight, arrow nudges on hover */
+.button--pill {
+	font-family: var(--title-font);
+	font-weight: 200;
+	border-radius: var(--radius-pill);
+	gap: var(--mb-1);
+}
+.button__arrow {
+	font-family: var(--title-font);
+	font-weight: 200;
+	font-size: 1.25rem;
+	line-height: 1;
+	flex: 0 0 auto;
+	transition: transform 180ms ease;
+}
+.button:hover .button__arrow {
+	transform: translateX(4px);
+}
+.button--link:hover .button__arrow:first-child {
+	transform: translateX(-4px);
+}
+@media screen and (max-width: 767px) {
+	.button--pill {
+		padding: 0.625rem 1.125rem;
+		font-size: var(--small-font-size);
+	}
+	.button__arrow {
+		font-size: 1rem;
+	}
+}
+.button--link,
+.button--link:hover {
 	padding: 0;
 	background-color: transparent;
 	color: var(--first-color);
+	box-shadow: none;
 }
 .button--link:hover {
-	background-color: transparent;
 	color: var(--first-color-alt);
 }
 .button-form {
@@ -898,14 +929,19 @@ html::-webkit-scrollbar {
 /*==================== WCAG 1.4.3 dark-theme fixes ====================*/
 /* The dark theme's bright accent fails contrast under white text; filled
    surfaces use the deep variant instead (4.8:1). */
-.dark .button,
+.dark .button:not(.button--link):not(.button--white),
 .dark .button-form {
 	background-color: var(--first-color-deep);
 }
-.dark .button:hover,
+.dark .button:not(.button--link):not(.button--white):hover,
 .dark .button-form:hover {
 	background-color: var(--first-color-deep-alt);
 }
 .dark .button--white {
 	color: var(--first-color-deep);
+}
+/* JFRA logo: solid white silhouette on the dark page (header + footer). */
+.dark .nav__brand,
+.dark .brand-image {
+	filter: brightness(0) invert(1);
 }

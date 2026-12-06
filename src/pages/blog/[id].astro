@@ -1,7 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Article from '@layouts/Article.astro';
+import ShareLinks from '@components/Blog/ShareLinks.astro';
 import { BLOG_URL } from 'src/consts';
+import { excerpt } from 'src/utils/excerpt';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
@@ -14,7 +16,8 @@ const { Content } = await render(post);
 
 <Article
 	title={post.data.title}
-	description={post.data.description}
+	description={excerpt(post.body)}
+	image={post.data.cover && new URL(post.data.cover.src, Astro.site).href}
 	canonical={`${BLOG_URL}/${post.id}/`}
 	lang={post.data.lang}
 >
@@ -22,6 +25,7 @@ const { Content } = await render(post);
 		<h1>{post.data.title}</h1>
 		<time datetime={post.data.pubDate.toISOString()}>
 			{post.data.pubDate.toLocaleDateString(post.data.lang ?? 'en', {
+				timeZone: 'UTC', // frontmatter dates are UTC midnight
 				year: 'numeric',
 				month: 'long',
 				day: 'numeric',
@@ -34,6 +38,7 @@ const { Content } = await render(post);
 		)
 	}
 	<Content />
+	<ShareLinks url={`${BLOG_URL}/${post.id}/`} title={post.data.title} />
 </Article>
 
 <style>
@@ -48,6 +53,16 @@ const { Content } = await render(post);
 			font-size: 0.9rem;
 			opacity: 0.6;
 		}
+	}
+
+	/* Long-form reading face for post bodies only (UI stays Poppins).
+	   Newsreader is a screen-reading serif; its italic suits the poems.
+	   :has() scopes it to post pages without wrapping <Content />, which
+	   would break the layout's direct-child paragraph spacing. */
+	:global(.article-body:has(> .post-header)) :global(:is(p, li, blockquote)) {
+		font-family: 'Newsreader', Georgia, serif;
+		font-size: 1.2rem;
+		font-optical-sizing: auto;
 	}
 
 	/* Short full-width banner: height-capped so portrait covers don't

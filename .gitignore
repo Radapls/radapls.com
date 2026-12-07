@@ -33,3 +33,7 @@ pnpm-debug.log*
 .agents
 # cloudflare wrangler local state
 .wrangler/
+
+# playwright
+test-results/
+playwright-report/

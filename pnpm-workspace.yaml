@@ -1,5 +1,5 @@
-minimumReleaseAge: 1140 # pnpm 12 supply-chain guard blocks too-new releases; off for this repo
+minimumReleaseAge: 1140
 allowBuilds:
-  cypress: false
   esbuild: false
   sharp: false
+saveExact: true

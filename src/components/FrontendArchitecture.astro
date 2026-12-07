@@ -80,6 +80,8 @@ const TOOLS: Record<Company, Tool[]> = {
 		{ id: 'jfrog', name: 'JFrog', icon: 'jfrog' },
 		{ id: 'kiro', name: 'Kiro CLI', icon: 'kiro' },
 		{ id: 'angular', name: 'Angular', icon: 'angular' },
+		{ id: 'vitest', name: 'Vitest', icon: 'vitest' },
+		{ id: 'playwright', name: 'Playwright', icon: 'playwright' },
 	],
 };
 const tools = TOOLS[company];
@@ -87,13 +89,17 @@ const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 const nodes = tools.map((t, i) => {
 	const y = 1 - (2 * (i + 0.5)) / tools.length;
 	const r = Math.sqrt(1 - y * y);
-	return { ...t, p: [Math.cos(i * GOLDEN) * r, y, Math.sin(i * GOLDEN) * r] as [number, number, number] };
+	return {
+		...t,
+		p: [Math.cos(i * GOLDEN) * r, y, Math.sin(i * GOLDEN) * r] as [number, number, number],
+	};
 });
 
 const copy = {
 	en: {
 		title: 'How the stack connects',
 		hint: 'Hover or click a star to see how it connects.',
+		hub: 'the AI agent orchestrating the work on it',
 		links: {
 			wibx: {
 				'ts-angular': 'the language Angular is written in',
@@ -147,7 +153,6 @@ const copy = {
 				'scss-css': 'compiles to CSS',
 				'tailwind-css': 'generates the CSS',
 				'tailwind-react': 'utility classes in components',
-				'rxjs-react': 'async data streams',
 				'ts-rxjs': 'typed streams',
 				'zustand-react': 'shared UI state',
 				'keycloak-react': 'sign-in and access control',
@@ -172,6 +177,10 @@ const copy = {
 				'jfrog-k8s': 'the cluster pulls images from it',
 				'kiro-react': 'AI pair programming on the UI',
 				'kiro-python': 'AI help with automation scripts',
+				'vitest-react': 'unit tests for components',
+				'vitest-vite': 'runs on the same Vite config',
+				'playwright-react': 'end-to-end tests of the UI',
+				'playwright-jenkins': 'e2e suite runs in the pipeline',
 				'ts-angular': 'written in TypeScript',
 				'html-angular': 'component templates',
 				'scss-angular': 'component styles',
@@ -182,6 +191,7 @@ const copy = {
 	es: {
 		title: 'Cómo se conecta el stack',
 		hint: 'Pasa el cursor o haz clic en una estrella para ver cómo se conecta.',
+		hub: 'el agente de IA que orquesta el trabajo sobre él',
 		links: {
 			wibx: {
 				'ts-angular': 'el lenguaje en que se escribe Angular',
@@ -235,7 +245,6 @@ const copy = {
 				'scss-css': 'se compila a CSS',
 				'tailwind-css': 'genera el CSS',
 				'tailwind-react': 'clases utilitarias en componentes',
-				'rxjs-react': 'flujos de datos asíncronos',
 				'ts-rxjs': 'flujos tipados',
 				'zustand-react': 'estado compartido de la UI',
 				'keycloak-react': 'inicio de sesión y control de acceso',
@@ -260,6 +269,10 @@ const copy = {
 				'jfrog-k8s': 'el clúster descarga las imágenes de ahí',
 				'kiro-react': 'programación en pareja con IA en la UI',
 				'kiro-python': 'ayuda de IA con scripts de automatización',
+				'vitest-react': 'pruebas unitarias de componentes',
+				'vitest-vite': 'usa la misma configuración de Vite',
+				'playwright-react': 'pruebas de extremo a extremo de la UI',
+				'playwright-jenkins': 'la suite e2e corre en el pipeline',
 				'ts-angular': 'escrito en TypeScript',
 				'html-angular': 'plantillas de componentes',
 				'scss-angular': 'estilos de componentes',
@@ -270,6 +283,7 @@ const copy = {
 	'pt-br': {
 		title: 'Como a stack se conecta',
 		hint: 'Passe o cursor ou clique em uma estrela para ver como ela se conecta.',
+		hub: 'o agente de IA que orquestra o trabalho nele',
 		links: {
 			wibx: {
 				'ts-angular': 'a linguagem em que o Angular é escrito',
@@ -323,7 +337,6 @@ const copy = {
 				'scss-css': 'compila para CSS',
 				'tailwind-css': 'gera o CSS',
 				'tailwind-react': 'classes utilitárias nos componentes',
-				'rxjs-react': 'fluxos de dados assíncronos',
 				'ts-rxjs': 'fluxos tipados',
 				'zustand-react': 'estado compartilhado da UI',
 				'keycloak-react': 'login e controle de acesso',
@@ -348,6 +361,10 @@ const copy = {
 				'jfrog-k8s': 'o cluster baixa as imagens dele',
 				'kiro-react': 'programação em par com IA na UI',
 				'kiro-python': 'ajuda de IA com scripts de automação',
+				'vitest-react': 'testes unitários de componentes',
+				'vitest-vite': 'usa a mesma configuração do Vite',
+				'playwright-react': 'testes de ponta a ponta da UI',
+				'playwright-jenkins': 'a suíte e2e roda no pipeline',
 				'ts-angular': 'escrito em TypeScript',
 				'html-angular': 'templates dos componentes',
 				'scss-angular': 'estilos dos componentes',
@@ -361,11 +378,27 @@ const labels = copy[locale];
 const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
 const edges = Object.entries(labels.links[company]).map(([key, label]) => {
 	const [a, b] = key.split('-');
-	return { a: byId[a], b: byId[b], label };
+	return { a: byId[a], b: byId[b], label: label as string };
 });
 
+// A hub tool touches every other tool: link it to each one that doesn't
+// already have a hand-written link with it.
+const HUB: Partial<Record<Company, string>> = { ericsson: 'kiro' };
+const hub = HUB[company];
+if (hub) {
+	const linked = new Set(
+		edges.flatMap((e) => (e.a.id === hub ? [e.b.id] : e.b.id === hub ? [e.a.id] : [])),
+	);
+	for (const n of nodes)
+		if (n.id !== hub && !linked.has(n.id)) edges.push({ a: byId[hub], b: n, label: labels.hub });
+}
+
 // Same projection as the client script; used for the first (no-JS) frame.
-const W = 1000, H = 600, RX = 330, RY = 210, D = 3.5;
+const W = 1000,
+	H = 600,
+	RX = 330,
+	RY = 210,
+	D = 3.5;
 const project = ([x, y, z]: number[], yaw: number, pitch: number) => {
 	const x1 = x * Math.cos(yaw) + z * Math.sin(yaw);
 	const z1 = -x * Math.sin(yaw) + z * Math.cos(yaw);
@@ -385,13 +418,23 @@ const graph = JSON.stringify({
 ---
 
 <section class="stack" aria-label={labels.title} data-constellation={graph}>
-
 	<div class="stack__sky">
-		<svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" class="stack__lines">
+		<svg
+			viewBox={`0 0 ${W} ${H}`}
+			preserveAspectRatio="none"
+			aria-hidden="true"
+			class="stack__lines"
+		>
 			{
 				edges.map(({ a, b, label }) => (
 					<g class="stack__edge" data-ends={`${a.id} ${b.id}`}>
-						<line x1={at[a.id].x} y1={at[a.id].y} x2={at[b.id].x} y2={at[b.id].y} data-label={label} />
+						<line
+							x1={at[a.id].x}
+							y1={at[a.id].y}
+							x2={at[b.id].x}
+							y2={at[b.id].y}
+							data-label={label}
+						/>
 					</g>
 				))
 			}
@@ -438,7 +481,11 @@ const graph = JSON.stringify({
 		start: { yaw: number; pitch: number };
 	};
 	type Pos = { x: number; y: number; s: number; z: number };
-	const W = 1000, H = 600, RX = 330, RY = 210, D = 3.5;
+	const W = 1000,
+		H = 600,
+		RX = 330,
+		RY = 210,
+		D = 3.5;
 	const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 	const ease = (t: number) => t * t * (3 - 2 * t);
 
@@ -488,7 +535,12 @@ const graph = JSON.stringify({
 			ring.forEach((id, i) => {
 				const a = -Math.PI / 2 + (i * 2 * Math.PI) / ring.length;
 				const bob = still ? 0 : Math.sin(now / 900 + i * 1.7) * 6;
-				out[id] = { x: W / 2 + Math.cos(a) * rx(), y: H / 2 + Math.sin(a) * (ry() - 10) + bob, s: 1.05, z: 0.8 };
+				out[id] = {
+					x: W / 2 + Math.cos(a) * rx(),
+					y: H / 2 + Math.sin(a) * (ry() - 10) + bob,
+					s: 1.05,
+					z: 0.8,
+				};
 			});
 			for (const n of g.nodes) if (!out[n.id]) out[n.id] = { ...sphere(n.p), s: 0.6, z: -1.2 };
 			return out;
@@ -501,7 +553,12 @@ const graph = JSON.stringify({
 			for (const n of g.nodes) {
 				const a = sphere(n.p);
 				const b = f?.[n.id] ?? a;
-				const p = (pos[n.id] = { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), s: lerp(a.s, b.s, t), z: lerp(a.z, b.z, t) });
+				const p = (pos[n.id] = {
+					x: lerp(a.x, b.x, t),
+					y: lerp(a.y, b.y, t),
+					s: lerp(a.s, b.s, t),
+					z: lerp(a.z, b.z, t),
+				});
 				const el = stars.get(n.id)!;
 				el.style.left = `${p.x / 10}%`;
 				el.style.top = `${(p.y / H) * 100}%`;
@@ -510,12 +567,16 @@ const graph = JSON.stringify({
 				el.style.setProperty('--depth', Math.max(0, Math.min(1, (p.z + 1.2) / 2.4)).toFixed(3));
 			}
 			for (const e of edges) {
-				const A = pos[e.a], B = pos[e.b];
+				const A = pos[e.a],
+					B = pos[e.b];
 				e.line.setAttribute('x1', String(A.x));
 				e.line.setAttribute('y1', String(A.y));
 				e.line.setAttribute('x2', String(B.x));
 				e.line.setAttribute('y2', String(B.y));
-				e.el.style.setProperty('--depth', Math.max(0, Math.min(1, ((A.z + B.z) / 2 + 1.2) / 2.4)).toFixed(3));
+				e.el.style.setProperty(
+					'--depth',
+					Math.max(0, Math.min(1, ((A.z + B.z) / 2 + 1.2) / 2.4)).toFixed(3),
+				);
 			}
 		};
 
@@ -527,7 +588,11 @@ const graph = JSON.stringify({
 			// Hover or focus: the star's neighbors stay fully visible; only in
 			// focus mode do they also show the relation label.
 			const rel = new Map(
-				id ? edges.filter((e) => e.a === id || e.b === id).map((e) => [e.a === id ? e.b : e.a, e.label]) : [],
+				id
+					? edges
+							.filter((e) => e.a === id || e.b === id)
+							.map((e) => [e.a === id ? e.b : e.a, e.label])
+					: [],
 			);
 			stars.forEach((el, key) => {
 				el.classList.toggle('is-on', key === id);
@@ -535,7 +600,8 @@ const graph = JSON.stringify({
 				el.querySelector('.stack__rel')!.textContent = focus ? (rel.get(key) ?? '') : '';
 				el.setAttribute('aria-pressed', String(key === focus));
 			});
-			for (const e of edges) e.el.classList.toggle('is-on', Boolean(id) && (e.a === id || e.b === id));
+			for (const e of edges)
+				e.el.classList.toggle('is-on', Boolean(id) && (e.a === id || e.b === id));
 		};
 		const setFocus = (id: string | null) => {
 			focus = id;
@@ -545,8 +611,14 @@ const graph = JSON.stringify({
 
 		let moved = 0;
 		stars.forEach((el, id) => {
-			el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && ((hovered = id), highlight()));
-			el.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && ((hovered = null), highlight()));
+			el.addEventListener(
+				'pointerenter',
+				(e) => e.pointerType === 'mouse' && ((hovered = id), highlight()),
+			);
+			el.addEventListener(
+				'pointerleave',
+				(e) => e.pointerType === 'mouse' && ((hovered = null), highlight()),
+			);
 			el.addEventListener('click', (e) => {
 				e.stopPropagation();
 				// phones: no tap-to-focus, the sky is just for looking and spinning
@@ -572,7 +644,8 @@ const graph = JSON.stringify({
 		addEventListener('pointerup', () => ((dragging = false), (last = null)));
 		sky.addEventListener('pointermove', (e) => {
 			if (!last) return;
-			const dx = e.clientX - last.x, dy = e.clientY - last.y;
+			const dx = e.clientX - last.x,
+				dy = e.clientY - last.y;
 			moved += Math.abs(dx) + Math.abs(dy);
 			last = { x: e.clientX, y: e.clientY };
 			if (focus) return;
@@ -622,9 +695,23 @@ const graph = JSON.stringify({
 		user-select: none;
 		/* faint star field */
 		background:
-			radial-gradient(circle at 12% 70%, color-mix(in srgb, var(--first-color) 25%, transparent) 1px, transparent 2px) 0 0 / 90px 90px,
-			radial-gradient(circle at 60% 20%, color-mix(in srgb, var(--title-color) 18%, transparent) 1px, transparent 2px) 0 0 / 130px 130px,
-			radial-gradient(ellipse at center, color-mix(in srgb, var(--first-color) 12%, transparent), transparent 70%),
+			radial-gradient(
+					circle at 12% 70%,
+					color-mix(in srgb, var(--first-color) 25%, transparent) 1px,
+					transparent 2px
+				)
+				0 0 / 90px 90px,
+			radial-gradient(
+					circle at 60% 20%,
+					color-mix(in srgb, var(--title-color) 18%, transparent) 1px,
+					transparent 2px
+				)
+				0 0 / 130px 130px,
+			radial-gradient(
+				ellipse at center,
+				color-mix(in srgb, var(--first-color) 12%, transparent),
+				transparent 70%
+			),
 			color-mix(in srgb, var(--first-color) 4%, transparent);
 	}
 	.stack__sky:active {
@@ -681,7 +768,8 @@ const graph = JSON.stringify({
 		border: 1px solid color-mix(in srgb, var(--first-color) 30%, transparent);
 		border-radius: 999px;
 		background: var(--body-color);
-		box-shadow: 0 0 calc(var(--depth, 0.5) * 18px) color-mix(in srgb, var(--first-color) 30%, transparent);
+		box-shadow: 0 0 calc(var(--depth, 0.5) * 18px)
+			color-mix(in srgb, var(--first-color) 30%, transparent);
 		font-size: var(--small-font-size);
 		white-space: nowrap;
 	}

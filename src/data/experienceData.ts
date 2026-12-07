@@ -71,7 +71,8 @@ export const workData = [
 		summary: {
 			en: 'First role after my career change: AR filters, system design, back-office tooling and landing pages.',
 			es: 'Mi primer rol tras el cambio de carrera: filtros AR, diseño de sistemas, back-office y landing pages.',
-			'pt-br': 'Primeiro papel após a mudança de carreira: filtros de RA, design de sistemas, back-office e landing pages.',
+			'pt-br':
+				'Primeiro papel após a mudança de carreira: filtros de RA, design de sistemas, back-office e landing pages.',
 		},
 		link: '/case-studies/wibx',
 	},
@@ -87,7 +88,8 @@ export const workData = [
 		summary: {
 			en: 'US healthcare frontend: my first English-language project, from zero to HIPAA fluency.',
 			es: 'Frontend de salud en EE. UU.: mi primer proyecto en inglés, de cero a dominar HIPAA.',
-			'pt-br': 'Frontend de saúde nos EUA: meu primeiro projeto em inglês, do zero ao domínio de HIPAA.',
+			'pt-br':
+				'Frontend de saúde nos EUA: meu primeiro projeto em inglês, do zero ao domínio de HIPAA.',
 		},
 		link: '/case-studies/birdi',
 	},
@@ -103,7 +105,8 @@ export const workData = [
 		summary: {
 			en: 'Social research on intercultural education and community development across the Pacific region.',
 			es: 'Investigación social en educación intercultural y desarrollo comunitario en la región Pacífica.',
-			'pt-br': 'Pesquisa social em educação intercultural e desenvolvimento comunitário na região do Pacífico.',
+			'pt-br':
+				'Pesquisa social em educação intercultural e desenvolvimento comunitário na região do Pacífico.',
 		},
 		link: '/case-studies/iei',
 	},
@@ -118,7 +121,8 @@ export const workData = [
 		summary: {
 			en: 'Delivery Unit member tracking the city’s development plan and flagship projects.',
 			es: 'Miembro de la Delivery Unit, haciendo seguimiento al plan de desarrollo y proyectos insignia de la ciudad.',
-			'pt-br': 'Membro da Delivery Unit, monitorando o plano de desenvolvimento e os projetos emblemáticos da cidade.',
+			'pt-br':
+				'Membro da Delivery Unit, monitorando o plano de desenvolvimento e os projetos emblemáticos da cidade.',
 		},
 		link: '/case-studies/alcaldia',
 	},
@@ -133,7 +137,8 @@ export const workData = [
 		summary: {
 			en: 'Electoral observation research for transparency and citizen oversight of democracy.',
 			es: 'Investigación en observación electoral para la transparencia y el control ciudadano de la democracia.',
-			'pt-br': 'Pesquisa em observação eleitoral pela transparência e controle cidadão da democracia.',
+			'pt-br':
+				'Pesquisa em observação eleitoral pela transparência e controle cidadão da democracia.',
 		},
 		link: '/case-studies/moe',
 	},

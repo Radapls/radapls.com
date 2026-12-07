@@ -33,41 +33,20 @@ const loopData = format === 'image' ? Array.from({ length: SETS }, () => data).f
 
 {
 	format === 'image' ? (
-		<section
-			class={`marquee ${type}`}
-			aria-label={t('slider.label')}
-		>
+		<section class={`marquee ${type}`} aria-label={t('slider.label')}>
 			<div class="marquee__track" style={`--set-count:${data.length}`}>
 				{(loopData as Slide[]).map((slide) => (
-					<div
-						class="marquee__card"
-						tabindex="0"
-						role="button"
-						aria-haspopup="dialog"
-					>
-						<img
-							draggable="false"
-							src={slide.src}
-							alt={t(slide.description)}
-						/>
+					<div class="marquee__card" tabindex="0" role="button" aria-haspopup="dialog">
+						<img draggable="false" src={slide.src} alt={t(slide.description)} />
 					</div>
 				))}
 			</div>
-			<dialog
-				class="marquee__dialog"
-				aria-label={t('slider.enlarged')}
-			>
+			<dialog class="marquee__dialog" aria-label={t('slider.enlarged')}>
 				<img alt="" />
-				<button
-					class="marquee__nav marquee__nav--prev"
-					aria-label={t('slider.previous')}
-				>
+				<button class="marquee__nav marquee__nav--prev" aria-label={t('slider.previous')}>
 					‹
 				</button>
-				<button
-					class="marquee__nav marquee__nav--next"
-					aria-label={t('slider.next')}
-				>
+				<button class="marquee__nav marquee__nav--next" aria-label={t('slider.next')}>
 					›
 				</button>
 			</dialog>

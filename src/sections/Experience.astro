@@ -12,16 +12,10 @@ const slugOf = (link: string) => link.split('/').pop();
 
 <section class="qualification section">
 	<h2 class="section__title">
-		{
-			t('experience.timeline')
-		}
+		{t('experience.timeline')}
 	</h2>
 	<div class="container layout-stack">
-		<div
-			class="qualification__tabs"
-			role="tablist"
-			aria-label={t('experience.timeline')}
-		>
+		<div class="qualification__tabs" role="tablist" aria-label={t('experience.timeline')}>
 			{
 				experienceTabs.map((tab, i) => (
 					<ExperienceTabs
@@ -109,9 +103,7 @@ const slugOf = (link: string) => link.split('/').pop();
 					}
 					<button type="button" class="qualification__cta" data-contact-open>
 						<span class="qualification__cta-title">
-							{
-								t('experience.cta')
-							}
+							{t('experience.cta')}
 						</span>
 					</button>
 					{

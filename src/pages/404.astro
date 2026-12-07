@@ -8,9 +8,11 @@ const title = t('404.title');
 ---
 
 <Layout {title} stamp="lost" withFooter={false} withHeader={false}>
-	{/* Same postal family as /thanks: there the letter arrived; here it
+	{
+		/* Same postal family as /thanks: there the letter arrived; here it
 	    bounced. The stamp carries the code, the postmark says why, and the
-	    address that failed is shown struck through. */}
+	    address that failed is shown struck through. */
+	}
 	<section class="lost">
 		<div class="lost__stamp" aria-hidden="true">
 			<div class="lost__stamp-face">
@@ -29,7 +31,12 @@ const title = t('404.title');
 				{t('404.home-link')}
 				<span class="button__arrow" aria-hidden="true">→&#xFE0E;</span>
 			</a>
-			<button type="button" class="button button--flex button--pill button--link lost__back" data-lost-back hidden>
+			<button
+				type="button"
+				class="button button--flex button--pill button--link lost__back"
+				data-lost-back
+				hidden
+			>
 				<span class="button__arrow" aria-hidden="true">←&#xFE0E;</span>
 				{t('404.back')}
 			</button>
@@ -82,8 +89,8 @@ const title = t('404.title');
 		position: relative;
 		margin-bottom: 3rem;
 		padding: 0.6rem;
-		background: radial-gradient(circle, transparent 0.28rem, var(--paper) 0.3rem) -0.4rem -0.4rem / 0.8rem
-			0.8rem;
+		background: radial-gradient(circle, transparent 0.28rem, var(--paper) 0.3rem) -0.4rem -0.4rem /
+			0.8rem 0.8rem;
 		filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.18));
 		rotate: -4deg;
 		animation: lost-stamp 600ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
@@ -99,7 +106,9 @@ const title = t('404.title');
 		background: var(--first-color-deep, var(--first-color));
 		color: #fff;
 		/* thin printed frame inside the face */
-		box-shadow: inset 0 0 0 0.45rem var(--first-color-deep, var(--first-color)), inset 0 0 0 0.55rem rgb(255 255 255 / 0.45);
+		box-shadow:
+			inset 0 0 0 0.45rem var(--first-color-deep, var(--first-color)),
+			inset 0 0 0 0.55rem rgb(255 255 255 / 0.45);
 	}
 	.lost__code {
 		font-family: var(--title-font);

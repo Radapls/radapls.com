@@ -41,7 +41,14 @@ const creditsUrl = '/credits';
 			href="https://github.com/Radapls/radapls.github.io/blob/main/LICENSE"
 			aria-label={t('footer.licenses.code')}
 		>
-			<Image src={AgplBadge} alt="AGPL-3.0" width={75} height={31} class="footer__agpl" loading="lazy" />
+			<Image
+				src={AgplBadge}
+				alt="AGPL-3.0"
+				width={75}
+				height={31}
+				class="footer__agpl"
+				loading="lazy"
+			/>
 		</a>
 		<a
 			href="https://www.w3.org/WAI/WCAG2AA-Conformance"
@@ -53,9 +60,7 @@ const creditsUrl = '/credits';
 	</div>
 	<div class="footer__credits-row">
 		<a class="button button--flex button--pill button--link footer__credits" href={creditsUrl}>
-			{
-				t('footer.credits')
-			}
+			{t('footer.credits')}
 			<span class="button__arrow" aria-hidden="true">→&#xFE0E;</span>
 		</a>
 	</div>

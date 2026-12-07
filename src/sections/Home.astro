@@ -6,7 +6,10 @@ const t = useTranslations(Astro.currentLocale as Lang);
 
 // Flightboard phrases per locale (home.flight-1…5); the animation follows the client-side switcher
 const flightPhrases = Object.fromEntries(
-	Object.entries(tables).map(([lang, table]) => [lang, [1, 2, 3, 4, 5].map((n) => table[`home.titles.${n}`])]),
+	Object.entries(tables).map(([lang, table]) => [
+		lang,
+		[1, 2, 3, 4, 5].map((n) => table[`home.titles.${n}`]),
+	]),
 );
 ---
 
@@ -18,9 +21,7 @@ const flightPhrases = Object.fromEntries(
 		</h1>
 		<p class="home__alias layout-full">
 			<span>
-				{
-					t('home.aka')
-				}
+				{t('home.aka')}
 			</span>
 			<strong>radapls</strong>
 		</p>
@@ -33,20 +34,13 @@ const flightPhrases = Object.fromEntries(
 				aria-label={t('home.titles.play')}
 			>
 				<span data-flightboard-text>
-					{
-						t('home.titles.1')
-					}
+					{t('home.titles.1')}
 				</span>
 			</button>
 		</h2>
 		<div class="home__actions layout-center">
-			<a
-				href="/about"
-				class="button button--flex button--pill"
-			>
-				{
-					t('home.about-link')
-				}
+			<a href="/about" class="button button--flex button--pill">
+				{t('home.about-link')}
 				<span class="button__arrow" aria-hidden="true">→&#xFE0E;</span>
 			</a>
 			<div class="home__social">

@@ -99,9 +99,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 						<rect x="2" y="4" width="20" height="16" rx="2"></rect>
 						<path d="m22 7-10 6L2 7"></path>
 					</svg>
-					{
-						t('contact.send')
-					}
+					{t('contact.send')}
 				</button>
 			</div>
 
@@ -110,7 +108,12 @@ const t = useTranslations(Astro.currentLocale as Lang);
 		</form>
 
 		<div class="contact-channels">
-			<a class="contact-channel" href={WHATSAPP as string} target="_blank" rel="noopener noreferrer">
+			<a
+				class="contact-channel"
+				href={WHATSAPP as string}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
 				<i class="uil uil-whatsapp" aria-hidden="true"></i>
 				<span>WhatsApp</span>
 				<svg
@@ -177,7 +180,8 @@ const t = useTranslations(Astro.currentLocale as Lang);
 	// One-time pass for /thanks: only reachable right after a real submit.
 	// sessionStorage survives the FormSubmit round trip in the same tab.
 	document.addEventListener('submit', (e) => {
-		if ((e.target as HTMLElement).closest('#contact-drawer')) sessionStorage.setItem('contact-sent', '1');
+		if ((e.target as HTMLElement).closest('#contact-drawer'))
+			sessionStorage.setItem('contact-sent', '1');
 	});
 	// Router swaps recreate the drawer closed; drop the scroll-lock class too.
 	document.addEventListener('astro:page-load', () => setOpen(false));
@@ -270,7 +274,10 @@ const t = useTranslations(Astro.currentLocale as Lang);
 		font-size: var(--small-font-size);
 		font-weight: var(--font-medium);
 		text-decoration: none;
-		transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+		transition:
+			border-color 180ms ease,
+			background-color 180ms ease,
+			transform 180ms ease;
 	}
 	.contact-channel i {
 		font-size: 1.25rem;
@@ -342,7 +349,9 @@ const t = useTranslations(Astro.currentLocale as Lang);
 		font-family: var(--body-font);
 		color: var(--text-color);
 		padding: 0.65rem 0.75rem;
-		transition: border-color 180ms ease, box-shadow 180ms ease;
+		transition:
+			border-color 180ms ease,
+			box-shadow 180ms ease;
 	}
 	.mail__input:focus-visible,
 	.mail__body:focus-visible {
@@ -390,7 +399,10 @@ const t = useTranslations(Astro.currentLocale as Lang);
 		border-radius: var(--radius-md);
 		box-shadow: var(--shadow-sm);
 		cursor: pointer;
-		transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+		transition:
+			background-color 180ms ease,
+			transform 180ms ease,
+			box-shadow 180ms ease;
 	}
 	.mail__send:hover {
 		background-color: var(--first-color-deep-alt, var(--first-color-alt));

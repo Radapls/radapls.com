@@ -149,7 +149,9 @@ const headerKey = `header-${variant}-${hideLocaleSelect ? 'nolocale' : 'locale'}
 					>
 						<path d="M1 3.5h13M1 7.5h13M1 11.5h13" stroke="currentColor" stroke-width="1.5" />
 					</svg>
-					<span class="nav__toggle-icon nav__toggle-icon--close" aria-hidden="true">×</span>
+					<span class="nav__toggle-icon nav__toggle-icon--close" aria-hidden="true">
+						×
+					</span>
 				</button>
 				<a href="/" class="nav__logo">
 					<RadaplsLogo
@@ -194,7 +196,9 @@ const headerKey = `header-${variant}-${hideLocaleSelect ? 'nolocale' : 'locale'}
 							height={35}
 						/>
 					</a>
-					<span class="co-brand__separator" aria-hidden="true">×</span>
+					<span class="co-brand__separator" aria-hidden="true">
+						×
+					</span>
 					{coBrand && (
 						<a href={coBrand.url} class="nav__logo" target="_blank" rel="noopener noreferrer">
 							{coBrandSrc ? (
@@ -230,15 +234,26 @@ const headerKey = `header-${variant}-${hideLocaleSelect ? 'nolocale' : 'locale'}
 					data-open-label={t('header.open-menu')}
 					data-close-label={t('header.close-menu')}
 				>
-					<svg class="nav__toggle-icon nav__toggle-icon--open" width="20" height="20" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+					<svg
+						class="nav__toggle-icon nav__toggle-icon--open"
+						width="20"
+						height="20"
+						viewBox="0 0 15 15"
+						fill="none"
+						aria-hidden="true"
+					>
 						<path d="M1 3.5h13M1 7.5h13M1 11.5h13" stroke="currentColor" stroke-width="1.5" />
 					</svg>
-					<span class="nav__toggle-icon nav__toggle-icon--close" aria-hidden="true">×</span>
+					<span class="nav__toggle-icon nav__toggle-icon--close" aria-hidden="true">
+						×
+					</span>
 				</button>
 				<div class="nav__menu" id="nav-menu">
 					<HeaderMenuLinks>
 						<div class="nav__settings">
-							<div class="nav__btns"><ThemeIcon /></div>
+							<div class="nav__btns">
+								<ThemeIcon />
+							</div>
 							{!hideLocaleSelect && <LocaleSelect />}
 						</div>
 					</HeaderMenuLinks>
@@ -333,7 +348,7 @@ const headerKey = `header-${variant}-${hideLocaleSelect ? 'nolocale' : 'locale'}
 			navToggle?.setAttribute(
 				'aria-label',
 				(navToggle.dataset[open ? 'closeLabel' : 'openLabel'] as string) ??
-					navToggle.getAttribute('aria-label')!
+					navToggle.getAttribute('aria-label')!,
 			);
 		};
 		// The header persists across view transitions, so clear any open state
@@ -342,30 +357,38 @@ const headerKey = `header-${variant}-${hideLocaleSelect ? 'nolocale' : 'locale'}
 		if (navToggle) navToggle.onclick = () => openMenu(!navMenu?.classList.contains('show-menu'));
 
 		// Close the mobile menu after tapping a nav link.
-		document.querySelectorAll('.nav__link, .nav-menu-pill[href^="/"], .nav-menu-case, .nav-menu-panel__all-cases').forEach((link) => {
-			link.addEventListener('click', () => openMenu(false));
-		});
+		document
+			.querySelectorAll(
+				'.nav__link, .nav-menu-pill[href^="/"], .nav-menu-case, .nav-menu-panel__all-cases',
+			)
+			.forEach((link) => {
+				link.addEventListener('click', () => openMenu(false));
+			});
 
 		/* Don't re-navigate when the destination is the current page
 		   (e.g. tapping the logo while already at the top of the home
 		   page): the router swap re-decodes the logo and looks like a
 		   refresh. Section links keep their hash — scroll to the section,
 		   not the top. */
-		document.querySelectorAll('.nav__logo, .nav__link, .nav-menu-pill[href^="/"], .nav-menu-case, .nav-menu-panel__all-cases').forEach((link) => {
-			link.addEventListener('click', (e) => {
-				const href = link.getAttribute('href');
-				if (!href || href.startsWith('#')) return;
-				const url = new URL(href, location.href);
-				if (url.pathname === location.pathname) {
-					e.preventDefault();
-					if (url.hash) {
-						document.querySelector(url.hash)?.scrollIntoView({ behavior: 'smooth' });
-					} else {
-						window.scrollTo({ top: 0, behavior: 'smooth' });
+		document
+			.querySelectorAll(
+				'.nav__logo, .nav__link, .nav-menu-pill[href^="/"], .nav-menu-case, .nav-menu-panel__all-cases',
+			)
+			.forEach((link) => {
+				link.addEventListener('click', (e) => {
+					const href = link.getAttribute('href');
+					if (!href || href.startsWith('#')) return;
+					const url = new URL(href, location.href);
+					if (url.pathname === location.pathname) {
+						e.preventDefault();
+						if (url.hash) {
+							document.querySelector(url.hash)?.scrollIntoView({ behavior: 'smooth' });
+						} else {
+							window.scrollTo({ top: 0, behavior: 'smooth' });
+						}
 					}
-				}
+				});
 			});
-		});
 	}
 
 	document.addEventListener('astro:page-load', setupHeader);

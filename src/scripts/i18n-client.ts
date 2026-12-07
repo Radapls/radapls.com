@@ -7,7 +7,11 @@ import { flatten } from '../i18n/flatten';
 
 // keep in sync with src/i18n/index.ts (module imports astro:i18n, unusable client-side)
 const DEFAULT = 'en';
-const tables: Record<string, Record<string, string>> = { en: flatten(en), es: flatten(es), 'pt-br': flatten(ptBr) };
+const tables: Record<string, Record<string, string>> = {
+	en: flatten(en),
+	es: flatten(es),
+	'pt-br': flatten(ptBr),
+};
 const ATTRS = ['aria-label', 'title', 'placeholder', 'alt'] as const;
 const cur = { lang: DEFAULT };
 

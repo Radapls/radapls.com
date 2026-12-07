@@ -52,21 +52,23 @@ const cr = center.r ?? 56;
 			rel="noopener noreferrer"
 			aria-label={center.title}
 		>
-			<circle cx={center.x} cy={center.y} r={cr + 4} class="pmap__halo" />
+			<circle cx={center.x} cy={center.y} r={cr + 4} class="pmap__halo"></circle>
 			<clipPath id="pmap-clip-center">
-				<circle cx={center.x} cy={center.y} r={cr} />
+				<circle cx={center.x} cy={center.y} r={cr}></circle>
 			</clipPath>
-			{center.image && (
-				<image
-					href={center.image.src}
-					x={center.x - cr * 0.9}
-					y={center.y - cr * 0.9}
-					width={cr * 1.8}
-					height={cr * 1.8}
-					clip-path="url(#pmap-clip-center)"
-					preserveAspectRatio="xMidYMid meet"
-				/>
-			)}
+			{
+				center.image && (
+					<image
+						href={center.image.src}
+						x={center.x - cr * 0.9}
+						y={center.y - cr * 0.9}
+						width={cr * 1.8}
+						height={cr * 1.8}
+						clip-path="url(#pmap-clip-center)"
+						preserveAspectRatio="xMidYMid meet"
+					/>
+				)
+			}
 			<text x={center.x} y={center.y + cr + 22} class="pmap__label">{center.title}</text>
 		</a>
 		{
@@ -117,17 +119,19 @@ const cr = center.r ?? 56;
 	</svg>
 
 	<nav class="pmap__mobile-areas" aria-label="Project categories">
-		{areas.map((a, i) => (
-			<button
-				class="pmap__area-button"
-				data-area={a.id}
-				aria-pressed={i === 0 ? 'true' : 'false'}
-				type="button"
-			>
-				<span>{a.title}</span>
-				{a.sub && <small>{a.sub}</small>}
-			</button>
-		))}
+		{
+			areas.map((a, i) => (
+				<button
+					class="pmap__area-button"
+					data-area={a.id}
+					aria-pressed={i === 0 ? 'true' : 'false'}
+					type="button"
+				>
+					<span>{a.title}</span>
+					{a.sub && <small>{a.sub}</small>}
+				</button>
+			))
+		}
 	</nav>
 
 	{
@@ -165,7 +169,9 @@ const cr = center.r ?? 56;
 									<a href={p.url} target="_blank" rel="noopener noreferrer">
 										{item}
 									</a>
-								) : item}
+								) : (
+									item
+								)}
 							</li>
 						);
 					})}
@@ -173,8 +179,8 @@ const cr = center.r ?? 56;
 				{a.panelOutro && <p class="pmap__panel-outro">{a.panelOutro}</p>}
 				{a.projects.some((p) => p.description) && (
 					<div class="pmap__feature-description" aria-live="polite" hidden>
-						<strong></strong>
-						<p></p>
+						<strong />
+						<p />
 					</div>
 				)}
 			</div>
@@ -195,7 +201,9 @@ const cr = center.r ?? 56;
 			p.classList.toggle('is-active', (p as HTMLElement).dataset.area === id);
 			const description = p.querySelector('.pmap__feature-description') as HTMLElement | null;
 			if (description) description.hidden = true;
-			p.querySelectorAll('.pmap__feature-button').forEach((feature) => feature.setAttribute('aria-pressed', 'false'));
+			p.querySelectorAll('.pmap__feature-button').forEach((feature) =>
+				feature.setAttribute('aria-pressed', 'false'),
+			);
 		});
 	};
 	const onClick = (e: Event) => {
@@ -254,8 +262,13 @@ const cr = center.r ?? 56;
 		cursor: pointer;
 	}
 	.pmap__area-button:hover,
-	.pmap__area-button:focus-visible { color: var(--title-color); }
-	.pmap__area-button:focus-visible { outline: 2px solid var(--first-color); outline-offset: 2px; }
+	.pmap__area-button:focus-visible {
+		color: var(--title-color);
+	}
+	.pmap__area-button:focus-visible {
+		outline: 2px solid var(--first-color);
+		outline-offset: 2px;
+	}
 	.pmap__area-button[aria-pressed='true'] {
 		border-bottom-color: var(--first-color);
 		color: var(--title-color);
@@ -389,7 +402,9 @@ const cr = center.r ?? 56;
 		border-radius: 0.5rem;
 		background: color-mix(in srgb, var(--first-color) 6%, var(--container-color));
 	}
-	.pmap__feature-description[hidden] { display: none; }
+	.pmap__feature-description[hidden] {
+		display: none;
+	}
 	.pmap__feature-description strong {
 		color: var(--title-color);
 		font-family: var(--title-font);
@@ -430,9 +445,13 @@ const cr = center.r ?? 56;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: 0.1rem;
 		}
-		.pmap__area-button { min-width: 0; padding-inline: 0.25rem; font-size: 0.9rem; }
+		.pmap__area-button {
+			min-width: 0;
+			padding-inline: 0.25rem;
+			font-size: 0.9rem;
+		}
 		.pmap__projects {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: 0.75rem 0.5rem;
 		}
 		.pmap__projects img,

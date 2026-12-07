@@ -7,9 +7,15 @@ export async function getStaticPaths() {
 	// ponytail: single-path i18n — paths come from default-locale entries only;
 	// translations are rendered below and swapped client-side.
 	return work
-		.filter((post) => post.id.startsWith('en/') && post.data.kind !== 'education' && !post.data.draft)
+		.filter(
+			(post) => post.id.startsWith('en/') && post.data.kind !== 'education' && !post.data.draft,
+		)
 		.map((post) => ({ params: { id: post.id.replace(/^en\//, '') }, props: { post } }));
 }
 ---
 
-<CasePage post={Astro.props.post} backHref="/case-studies/" backLabelKey="case-studies.back-to-all" />
+<CasePage
+	post={Astro.props.post}
+	backHref="/case-studies/"
+	backLabelKey="case-studies.back-to-all"
+/>

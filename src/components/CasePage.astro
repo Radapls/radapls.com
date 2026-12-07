@@ -30,14 +30,17 @@ const variants = (
 			if (!entry) return null; // missing translation falls back to default locale
 			const { Content } = await render(entry);
 			return { loc, Content, data: entry.data };
-		})
+		}),
 	)
 ).filter((v) => v !== null);
 
 const { title, description, variant, video } = post.data;
 // Banner renders ≤300px tall — cap raster gifs/webps instead of shipping the original.
 const gif = post.data.gif;
-const gifSrc = gif && gif.format !== 'svg' ? (await getImage({ src: gif, height: 600, format: 'webp', quality: 65 })).src : gif?.src;
+const gifSrc =
+	gif && gif.format !== 'svg'
+		? (await getImage({ src: gif, height: 600, format: 'webp', quality: 65 })).src
+		: gif?.src;
 const bannerSrc =
 	variant === 'iei'
 		? '/iei-entrance.svg'
@@ -47,33 +50,44 @@ const bannerSrc =
 				? '/alcaldia-entrance.svg'
 				: variant === 'ericsson'
 					? '/ericsson-entrance.svg'
-				: gifSrc;
+					: gifSrc;
 ---
 
 <WorkLayout {variant} {title} {description} noLinks>
-	<div class:list={['animated-image', { 'animated-image--spaced': ['iei', 'moe', 'alcaldia', 'ericsson'].includes(variant) }]}>
-		{video ? (
-			<video src={video} poster={bannerSrc} autoplay loop muted playsinline aria-hidden="true"></video>
-		) : (
-			<img alt="" src={bannerSrc} draggable="false" />
-		)}
+	<div
+		class:list={[
+			'animated-image',
+			{ 'animated-image--spaced': ['iei', 'moe', 'alcaldia', 'ericsson'].includes(variant) },
+		]}
+	>
+		{
+			video ? (
+				<video src={video} poster={bannerSrc} autoplay loop muted playsinline aria-hidden="true" />
+			) : (
+				<img alt="" src={bannerSrc} draggable="false" />
+			)
+		}
 	</div>
-	{variants.map(({ loc, Content, data }) => (
-		<div
-			class:list={['case-locale', { 'is-active': loc === DEFAULT_LOCALE }]}
-			data-locale={loc}
-			data-title={data.title}
-			data-description={data.description}
-		>
-			<a class="case-studies-back" href={backHref}>
-				<span class="case-studies-back__wrapper">{labelForLocale(loc)}</span>
-			</a>
-			<p class="case-facts">
-				{factsFor(loc).map((fact) => <span>{fact}</span>)}
-			</p>
-			<Content />
-		</div>
-	))}
+	{
+		variants.map(({ loc, Content, data }) => (
+			<div
+				class:list={['case-locale', { 'is-active': loc === DEFAULT_LOCALE }]}
+				data-locale={loc}
+				data-title={data.title}
+				data-description={data.description}
+			>
+				<a class="case-studies-back" href={backHref}>
+					<span class="case-studies-back__wrapper">{labelForLocale(loc)}</span>
+				</a>
+				<p class="case-facts">
+					{factsFor(loc).map((fact) => (
+						<span>{fact}</span>
+					))}
+				</p>
+				<Content />
+			</div>
+		))
+	}
 </WorkLayout>
 
 <script>

@@ -89,34 +89,22 @@ const posters = [
 	<div class="container layout-grid">
 		<header class="about__hero layout-center">
 			<h1 class="section__title" id="about-title">
-				{
-					t('about.hero.title')
-				}
+				{t('about.hero.title')}
 			</h1>
 			<p class="about__summary">
-				{
-					t('about.hero.summary')
-				}
+				{t('about.hero.summary')}
 			</p>
 		</header>
 	</div>
 </section>
 
-<section
-	class="about section"
-	id="About"
-	aria-label={t('about.moodboard.section-label')}
->
+<section class="about section" id="About" aria-label={t('about.moodboard.section-label')}>
 	<div class="about__container container layout-grid layout-items-start">
 		<header class="about-section-heading layout-full">
 			<p class="about-section-kicker">01</p>
 			<h2>{t('about.moodboard.title')}</h2>
 		</header>
-		<div
-			class="about__gallery layout-full"
-			role="group"
-			aria-label={t('about.moodboard.label')}
-		>
+		<div class="about__gallery layout-full" role="group" aria-label={t('about.moodboard.label')}>
 			<div class="about__portrait-core">
 				<Image
 					class="about__portrait"
@@ -129,16 +117,29 @@ const posters = [
 				/>
 			</div>
 
-			{/* no visible captions: the pieces speak for themselves; the old caption text stays as the accessible name */}
-			<figure class="about__wall-item about__wall-item--moai" aria-label={t('about.moodboard.moai.caption')}>
-				<div class="about__moai" role="img" aria-label={t('about.moodboard.moai.label')}><Moai /></div>
+			{
+				/* no visible captions: the pieces speak for themselves; the old caption text stays as the accessible name */
+			}
+			<figure
+				class="about__wall-item about__wall-item--moai"
+				aria-label={t('about.moodboard.moai.caption')}
+			>
+				<div class="about__moai" role="img" aria-label={t('about.moodboard.moai.label')}>
+					<Moai />
+				</div>
 			</figure>
 
-			<figure class="about__wall-item about__wall-item--type" aria-label={t('about.moodboard.type.caption')}>
+			<figure
+				class="about__wall-item about__wall-item--type"
+				aria-label={t('about.moodboard.type.caption')}
+			>
 				<TypeSpecimen />
 			</figure>
 
-			<figure class="about__wall-item about__wall-item--bibs" aria-label={t('about.moodboard.bibs.caption')}>
+			<figure
+				class="about__wall-item about__wall-item--bibs"
+				aria-label={t('about.moodboard.bibs.caption')}
+			>
 				<RaceBibs class="about__wall-bibs" />
 			</figure>
 
@@ -146,7 +147,10 @@ const posters = [
 				<Flag />
 			</figure>
 
-			<figure class="about__wall-item about__wall-item--quote" aria-label={t('about.moodboard.quote.label')}>
+			<figure
+				class="about__wall-item about__wall-item--quote"
+				aria-label={t('about.moodboard.quote.label')}
+			>
 				<blockquote class="about__intro">
 					<p class="about__lead">{t('about.moodboard.quote.work')}</p>
 					<p class="about__lead">{t('about.moodboard.quote.writing')}</p>
@@ -181,7 +185,9 @@ const posters = [
 			</h2>
 		</header>
 		<article class="publication-feature layout-full">
-			{/* the page is a mouse shortcut to the same PDF; keyboard and screen readers use the button */}
+			{
+				/* the page is a mouse shortcut to the same PDF; keyboard and screen readers use the button */
+			}
 			<a
 				class="publication-feature__page"
 				href={featuredPublication.pdf}
@@ -248,9 +254,7 @@ const posters = [
 			data-blog-link
 			data-blog-url={`${BLOG_URL}/`}
 		>
-			{
-				t('about.publications.read-all')
-			}
+			{t('about.publications.read-all')}
 			<svg
 				viewBox="0 0 24 24"
 				width="14"
@@ -321,11 +325,7 @@ const posters = [
 						{ src: filter3, label: 'about.fun-facts.spark.filters.3' },
 						{ src: filter4, label: 'about.fun-facts.spark.filters.4' },
 					].map(({ src, label }) => (
-						<span
-							class="spark-sub__tile"
-							role="img"
-							aria-label={t(label)}
-						>
+						<span class="spark-sub__tile" role="img" aria-label={t(label)}>
 							<video src={src} autoplay loop muted playsinline aria-hidden="true" />
 						</span>
 					))
@@ -973,13 +973,27 @@ const posters = [
 				'quote    quote';
 			column-gap: 1rem;
 		}
-		.about__portrait-core { grid-area: portrait; }
-		.about__wall-item--type { grid-area: type; }
-		.about__wall-item--bibs { grid-area: bibs; }
-		.about__wall-item--moai { grid-area: moai; }
-		.about__wall-item--cv { grid-area: cv; }
-		.about__wall-item--flag { grid-area: flag; }
-		.about__wall-item--quote { grid-area: quote; }
+		.about__portrait-core {
+			grid-area: portrait;
+		}
+		.about__wall-item--type {
+			grid-area: type;
+		}
+		.about__wall-item--bibs {
+			grid-area: bibs;
+		}
+		.about__wall-item--moai {
+			grid-area: moai;
+		}
+		.about__wall-item--cv {
+			grid-area: cv;
+		}
+		.about__wall-item--flag {
+			grid-area: flag;
+		}
+		.about__wall-item--quote {
+			grid-area: quote;
+		}
 		.about__wall-item--moai .about__moai {
 			width: 6.5rem;
 			height: 6.5rem;
@@ -1009,13 +1023,27 @@ const posters = [
 				'flag     flag'
 				'quote    quote';
 		}
-		.about__portrait-core { grid-area: portrait; }
-		.about__wall-item--type { grid-area: type; }
-		.about__wall-item--bibs { grid-area: bibs; }
-		.about__wall-item--moai { grid-area: moai; }
-		.about__wall-item--cv { grid-area: cv; }
-		.about__wall-item--flag { grid-area: flag; }
-		.about__wall-item--quote { grid-area: quote; }
+		.about__portrait-core {
+			grid-area: portrait;
+		}
+		.about__wall-item--type {
+			grid-area: type;
+		}
+		.about__wall-item--bibs {
+			grid-area: bibs;
+		}
+		.about__wall-item--moai {
+			grid-area: moai;
+		}
+		.about__wall-item--cv {
+			grid-area: cv;
+		}
+		.about__wall-item--flag {
+			grid-area: flag;
+		}
+		.about__wall-item--quote {
+			grid-area: quote;
+		}
 	}
 
 	@media screen and (min-width: 1024px) {

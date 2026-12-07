@@ -12,7 +12,6 @@ const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-
 const byYear = Map.groupBy(posts, (p) => p.data.pubDate.getUTCFullYear());
 const langs = [...new Set(posts.map((p) => p.data.lang ?? 'en'))];
 const types = [...new Set(posts.map((p) => p.data.type ?? 'post'))];
@@ -31,19 +30,33 @@ const types = [...new Set(posts.map((p) => p.data.type ?? 'post'))];
 				<form id="blog-filters" class="chips" aria-label="Filter posts">
 					<fieldset>
 						<legend>Type</legend>
-						<label><input type="radio" name="type" value="all" checked />All</label>
+						<label>
+							<input type="radio" name="type" value="all" checked />
+							All
+						</label>
 						{types.map((type) => (
-							<label><input type="radio" name="type" value={type} />{TYPE_LABELS[type] ?? type}s</label>
+							<label>
+								<input type="radio" name="type" value={type} />
+								{TYPE_LABELS[type] ?? type}s
+							</label>
 						))}
 					</fieldset>
 					<fieldset>
 						<legend>Language</legend>
-						<label><input type="radio" name="lang" value="all" checked />All</label>
+						<label>
+							<input type="radio" name="lang" value="all" checked />
+							All
+						</label>
 						{langs.map((lang) => (
-							<label><input type="radio" name="lang" value={lang} />{lang.toUpperCase()}</label>
+							<label>
+								<input type="radio" name="lang" value={lang} />
+								{lang.toUpperCase()}
+							</label>
 						))}
 					</fieldset>
-					<p class="chips__count" aria-live="polite"><span id="filter-count">{posts.length}</span> posts</p>
+					<p class="chips__count" aria-live="polite">
+						<span id="filter-count">{posts.length}</span> posts
+					</p>
 				</form>
 
 				{[...byYear].map(([year, list]) => (
@@ -85,7 +98,9 @@ const types = [...new Set(posts.map((p) => p.data.type ?? 'post'))];
 						</ul>
 					</section>
 				))}
-				<p id="no-results" class="no-results" hidden>No posts match these filters.</p>
+				<p id="no-results" class="no-results" hidden>
+					No posts match these filters.
+				</p>
 			</>
 		)
 	}
@@ -106,7 +121,9 @@ const types = [...new Set(posts.map((p) => p.data.type ?? 'post'))];
 			for (const year of document.querySelectorAll<HTMLElement>('.year')) {
 				let inYear = 0;
 				for (const li of year.querySelectorAll<HTMLElement>('li')) {
-					const ok = (type === 'all' || li.dataset.type === type) && (lang === 'all' || li.dataset.lang === lang);
+					const ok =
+						(type === 'all' || li.dataset.type === type) &&
+						(lang === 'all' || li.dataset.lang === lang);
 					li.hidden = !ok;
 					if (ok) inYear++;
 				}

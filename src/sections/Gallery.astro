@@ -40,10 +40,18 @@ const entries: (GalleryEntry & { image?: string })[] = projects;
 					target={entry.external ? '_blank' : undefined}
 					rel={entry.external ? 'noopener noreferrer' : undefined}
 				>
-					<img class="gallery__media" src={entry.image ?? '/placeholder.svg'} alt="" loading="lazy" decoding="async" />
+					<img
+						class="gallery__media"
+						src={entry.image ?? '/placeholder.svg'}
+						alt=""
+						loading="lazy"
+						decoding="async"
+					/>
 					<span class="gallery__name">
 						{entry.title}
-						<span class="gallery__arrow" aria-hidden="true">→</span>
+						<span class="gallery__arrow" aria-hidden="true">
+							→
+						</span>
 					</span>
 				</a>
 			))

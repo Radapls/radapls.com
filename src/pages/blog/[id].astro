@@ -24,17 +24,25 @@ const { Content } = await render(post);
 	<header class="post-header">
 		<h1>{post.data.title}</h1>
 		<time datetime={post.data.pubDate.toISOString()}>
-			{post.data.pubDate.toLocaleDateString(post.data.lang ?? 'en', {
-				timeZone: 'UTC', // frontmatter dates are UTC midnight
-				year: 'numeric',
-				month: 'long',
-				day: 'numeric',
-			})}
+			{
+				post.data.pubDate.toLocaleDateString(post.data.lang ?? 'en', {
+					timeZone: 'UTC', // frontmatter dates are UTC midnight
+					year: 'numeric',
+					month: 'long',
+					day: 'numeric',
+				})
+			}
 		</time>
 	</header>
 	{
 		post.data.cover && (
-			<img class="cover" src={post.data.cover.src} alt="" width={post.data.cover.width} height={post.data.cover.height} />
+			<img
+				class="cover"
+				src={post.data.cover.src}
+				alt=""
+				width={post.data.cover.width}
+				height={post.data.cover.height}
+			/>
 		)
 	}
 	<Content />

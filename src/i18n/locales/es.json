@@ -110,22 +110,55 @@
 	"credits": {
 		"page-title": "Créditos y agradecimientos | Juan Felipe Rada",
 		"title": "Créditos y agradecimientos",
-		"intro": "Una nota sobre las herramientas y servicios de terceros usados para crear y mantener este portafolio. Los distintivos del pie de página indican las licencias del código y las publicaciones.",
-		"tools-title": "Herramientas y bibliotecas",
-		"services-title": "Servicios y recursos externos",
-		"served-by": "servido por",
-		"uses": {
-			"framework": "framework del sitio",
-			"integrations": "integraciones",
-			"critical-css": "inserción de CSS crítico",
-			"typescript": "lenguaje de programación y verificación de tipos",
-			"image-processing": "procesamiento de imágenes durante la compilación",
-			"dev-utilities": "herramientas de desarrollo",
-			"fonts": "Poppins, Newsreader y tipografías de exhibición",
-			"title-typeface": "tipografía de títulos, usada bajo una licencia de uso personal en este portafolio personal y sin fines comerciales",
-			"icons": "íconos de tecnologías",
-			"contact-form": "envío del formulario de contacto",
-			"wcag-badge": "origen del distintivo WCAG del pie de página"
+		"intro": "Este portafolio se apoya en el trabajo de otras personas. Aquí está cada herramienta, servicio y tipografía de terceros que usa: qué hace cada una en este sitio, si toca tu navegador y bajo qué licencia se usa.",
+		"toc": "Secciones de créditos",
+		"personal-use": "Uso personal",
+		"groups": {
+			"browser": {
+				"title": "Se cargan en tu navegador",
+				"lead": "Mientras navegas, tu navegador descarga estos recursos desde sus propios servidores. Como en cualquier petición web, esos servidores pueden ver tu dirección IP."
+			},
+			"contact": {
+				"title": "Cuando me contactas",
+				"lead": "Solo se usa si envías el formulario de contacto. No se envía nada hasta que presionas Enviar."
+			},
+			"hosting": {
+				"title": "Alojamiento",
+				"lead": "Desde dónde se sirven el sitio y el blog."
+			},
+			"type": {
+				"title": "Tipografías",
+				"lead": "Fuentes alojadas en este mismo sitio, no en un tercero."
+			},
+			"build": {
+				"title": "Construido con",
+				"lead": "Solo se ejecutan cuando se construye el sitio. Su código no se envía a tu navegador."
+			},
+			"own": {
+				"title": "Licencias de este sitio",
+				"lead": "Qué significan las insignias del pie de página: cómo puedes reutilizar el código y los textos de este sitio."
+			}
+		},
+		"own": {
+			"code": "Código fuente",
+			"posts": "Publicaciones del blog"
+		},
+		"items": {
+			"google-fonts": "Sirve Poppins (texto), Newsreader (poemas del blog) y las tipografías decorativas del póster tipográfico en Sobre mí.",
+			"devicon": "Logos de tecnologías en las listas de habilidades y casos de estudio, entregados por la CDN de jsDelivr.",
+			"astro-router": "Un pequeño script que hace fluida la navegación entre páginas (transiciones de vista).",
+			"formsubmit": "Recibe el formulario de contacto y lo reenvía a mi correo. Solo ve lo que escribes en el formulario.",
+			"cloudflare": "Sirve radapls.com y blog.radapls.com.",
+			"gatwick": "La tipografía de los títulos, de Pangram Pangram. Se usa bajo su licencia de uso personal en este portafolio sin fines comerciales.",
+			"poster-faces": "Muestras en el póster tipográfico de la sección Sobre mí.",
+			"astro": "El framework que convierte las páginas, publicaciones y casos de estudio en un sitio estático.",
+			"typescript": "Verificación de tipos para el código del sitio.",
+			"sharp": "Redimensiona y comprime imágenes y animaciones durante la construcción.",
+			"critters": "Incrusta el CSS que cada página necesita primero, para que se muestre más rápido.",
+			"dev-tools": "Formato de código, optimización de SVG, limpieza de la construcción y pruebas de extremo a extremo.",
+			"code": "Puedes reutilizarlo y modificarlo, siempre que lo que publiques con él también sea código abierto bajo la misma licencia.",
+			"posts": "Puedes compartirlas y adaptarlas dando crédito, bajo la misma licencia.",
+			"wcag": "Este sitio busca cumplir las pautas de accesibilidad WCAG 2.1 nivel AA. La insignia enlaza a la explicación del W3C sobre esa declaración."
 		}
 	},
 	"cta": {
@@ -212,7 +245,7 @@
 		"navigation": "Explorar",
 		"open-menu": "Abrir menú",
 		"social-links": "Encuéntrame en línea",
-		"menu-intro": "Desarrollador frontend, politólogo y estratega de negocios digitales."
+		"menu-intro": "Desarrollador UX/UI, politólogo y estratega de negocios digitales."
 	},
 	"hobbies": {
 		"title": "Pasatiempos",

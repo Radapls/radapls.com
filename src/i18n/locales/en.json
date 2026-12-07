@@ -110,22 +110,55 @@
 	"credits": {
 		"page-title": "Credits & acknowledgments | Juan Felipe Rada",
 		"title": "Credits & acknowledgments",
-		"intro": "A note on the third-party tools and services used to build and run this portfolio. The license badges in the footer cover the site’s source code and posts.",
-		"tools-title": "Tools and libraries",
-		"services-title": "External services and assets",
-		"served-by": "served by",
-		"uses": {
-			"framework": "website framework",
-			"integrations": "integrations",
-			"critical-css": "critical CSS inlining",
-			"typescript": "programming language and type checking",
-			"image-processing": "image processing during builds",
-			"dev-utilities": "development utilities",
-			"fonts": "Poppins, Newsreader and display fonts",
-			"title-typeface": "title typeface, used under a personal-use license on this personal, non-commercial portfolio",
-			"icons": "technology icons",
-			"contact-form": "contact form delivery",
-			"wcag-badge": "source of the WCAG badge shown in the footer"
+		"intro": "This portfolio stands on other people's work. Here is every third-party tool, service and typeface it uses: what each one does on this site, whether it touches your browser, and the license it's used under.",
+		"toc": "Credits sections",
+		"personal-use": "Personal use",
+		"groups": {
+			"browser": {
+				"title": "Loaded in your browser",
+				"lead": "While you browse, your browser downloads these from their own servers. Like any web request, those servers can see your IP address."
+			},
+			"contact": {
+				"title": "When you contact me",
+				"lead": "Only used if you send the contact form. Nothing is sent until you press Send."
+			},
+			"hosting": {
+				"title": "Hosting",
+				"lead": "Where the site and blog are served from."
+			},
+			"type": {
+				"title": "Typefaces",
+				"lead": "Self-hosted fonts, served from this site rather than a third party."
+			},
+			"build": {
+				"title": "Built with",
+				"lead": "These run only when the site is built. Their code is not sent to your browser."
+			},
+			"own": {
+				"title": "This site's own licenses",
+				"lead": "What the badges in the footer mean: how you may reuse this site's code and writing."
+			}
+		},
+		"own": {
+			"code": "Source code",
+			"posts": "Blog posts"
+		},
+		"items": {
+			"google-fonts": "Serves Poppins (body text), Newsreader (blog poems) and the display faces on the About type poster.",
+			"devicon": "Technology logos in the skills and case-study lists, delivered by the jsDelivr CDN.",
+			"astro-router": "A small script that makes page-to-page navigation smooth (view transitions).",
+			"formsubmit": "Receives the contact form and forwards it to my inbox. It sees only what you type in the form.",
+			"cloudflare": "Serves radapls.com and blog.radapls.com.",
+			"gatwick": "The headings typeface, by Pangram Pangram. Used under its personal-use license on this non-commercial portfolio.",
+			"poster-faces": "Specimens on the type poster in the About section.",
+			"astro": "The framework that turns the pages, posts and case studies into a static site.",
+			"typescript": "Type checking for the site's code.",
+			"sharp": "Resizes and compresses images and animations during the build.",
+			"critters": "Inlines the CSS each page needs first, so it renders faster.",
+			"dev-tools": "Code formatting, SVG optimization, build cleanup and end-to-end tests.",
+			"code": "You may reuse and modify it, as long as anything you publish with it is also open source under the same license.",
+			"posts": "You may share and adapt them with credit, under the same license.",
+			"wcag": "This site aims to meet WCAG 2.1 Level AA accessibility guidelines. The badge links to the W3C's explanation of that claim."
 		}
 	},
 	"cta": {
@@ -212,7 +245,7 @@
 		"navigation": "Explore",
 		"open-menu": "Open menu",
 		"social-links": "Find me online",
-		"menu-intro": "Frontend developer, political scientist, and digital business strategist."
+		"menu-intro": "UX/UI Developer, political scientist, and digital business strategist."
 	},
 	"hobbies": {
 		"title": "Hobbies",

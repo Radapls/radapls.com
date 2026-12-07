@@ -2,47 +2,175 @@
 import Layout from '@layouts/Layout.astro';
 import { DEFAULT_LOCALE, useTranslations } from 'src/i18n';
 
-
 const locale = DEFAULT_LOCALE;
 const t = useTranslations(locale);
+
+type Item = { id: string; name: string; href: string; license?: string; licenseHref?: string };
+
+const MIT = 'https://opensource.org/license/mit';
+const APACHE = 'https://www.apache.org/licenses/LICENSE-2.0';
+const OFL = 'https://openfontlicense.org/';
+
+// Grouped by what a visitor cares about: what touches their browser first,
+// build-time tooling last. Descriptions live in credits.items.<id>.
+const groups: { id: string; items: Item[] }[] = [
+	{
+		id: 'browser',
+		items: [
+			{
+				id: 'google-fonts',
+				name: 'Google Fonts',
+				href: 'https://fonts.google.com/',
+				license: 'OFL 1.1',
+				licenseHref: OFL,
+			},
+			{
+				id: 'devicon',
+				name: 'Devicon · jsDelivr',
+				href: 'https://devicon.dev/',
+				license: 'MIT',
+				licenseHref: MIT,
+			},
+			{
+				id: 'astro-router',
+				name: 'Astro',
+				href: 'https://astro.build/',
+				license: 'MIT',
+				licenseHref: MIT,
+			},
+		],
+	},
+	{
+		id: 'contact',
+		items: [{ id: 'formsubmit', name: 'FormSubmit', href: 'https://formsubmit.co/' }],
+	},
+	{
+		id: 'hosting',
+		items: [
+			{ id: 'cloudflare', name: 'Cloudflare Workers', href: 'https://workers.cloudflare.com/' },
+		],
+	},
+	{
+		id: 'type',
+		items: [
+			{
+				id: 'gatwick',
+				name: 'PP Gatwick',
+				href: 'https://pangrampangram.com/products/gatwick',
+				license: t('credits.personal-use'),
+			},
+			{ id: 'poster-faces', name: 'Bayer Universal · Insignia · OCR-A', href: '/about' },
+		],
+	},
+	{
+		id: 'build',
+		items: [
+			{
+				id: 'astro',
+				name: 'Astro + MDX, RSS, Sitemap',
+				href: 'https://astro.build/',
+				license: 'MIT',
+				licenseHref: MIT,
+			},
+			{
+				id: 'typescript',
+				name: 'TypeScript',
+				href: 'https://www.typescriptlang.org/',
+				license: 'Apache-2.0',
+				licenseHref: APACHE,
+			},
+			{
+				id: 'sharp',
+				name: 'Sharp',
+				href: 'https://sharp.pixelplumbing.com/',
+				license: 'Apache-2.0',
+				licenseHref: APACHE,
+			},
+			{
+				id: 'critters',
+				name: 'astro-critters',
+				href: 'https://www.npmjs.com/package/astro-critters',
+				license: 'CC0 1.0',
+				licenseHref: 'https://creativecommons.org/publicdomain/zero/1.0/',
+			},
+			{
+				id: 'dev-tools',
+				name: 'Prettier · SVGO · Rimraf · Playwright',
+				href: 'https://prettier.io/',
+				license: 'MIT / ISC / Apache-2.0',
+			},
+		],
+	},
+	{
+		id: 'own',
+		items: [
+			{
+				id: 'code',
+				name: t('credits.own.code'),
+				href: 'https://github.com/Radapls/radapls.github.io',
+				license: 'AGPL-3.0',
+				licenseHref: 'https://github.com/Radapls/radapls.github.io/blob/main/LICENSE',
+			},
+			{
+				id: 'posts',
+				name: t('credits.own.posts'),
+				href: '/blog',
+				license: 'CC BY-SA 4.0',
+				licenseHref: 'https://creativecommons.org/licenses/by-sa/4.0/',
+			},
+			{ id: 'wcag', name: 'WCAG 2.1 AA', href: 'https://www.w3.org/WAI/WCAG2AA-Conformance' },
+		],
+	},
+];
+
+const external = (href: string) =>
+	href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
 
-<Layout
-	title={t('credits.page-title')}
-	variant="radapls"
-	stamp="credits"
->
+<Layout title={t('credits.page-title')} variant="radapls" stamp="credits">
 	<main class="credits section">
 		<div class="container">
-			<h1 class="section__title">
-				{t('credits.title')}
-			</h1>
-			<p class="credits__intro">
-				{t('credits.intro')}
-			</p>
+			<h1 class="section__title">{t('credits.title')}</h1>
+			<p class="credits__intro">{t('credits.intro')}</p>
 
-			<section class="credits__group" aria-labelledby="credits-tools">
-				<h2 id="credits-tools">{t('credits.tools-title')}</h2>
-				<ul>
-					<li><a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a> — <span>{t('credits.uses.framework')}</span></li>
-					<li><a href="https://docs.astro.build/en/guides/integrations-guide/mdx/" target="_blank" rel="noopener noreferrer">Astro MDX</a>, <a href="https://docs.astro.build/en/guides/integrations-guide/rss/" target="_blank" rel="noopener noreferrer">RSS</a>, <a href="https://docs.astro.build/en/guides/integrations-guide/sitemap/" target="_blank" rel="noopener noreferrer">Sitemap</a> — <span>{t('credits.uses.integrations')}</span></li>
-					<li><a href="https://www.npmjs.com/package/astro-critters" target="_blank" rel="noopener noreferrer">astro-critters</a> — <span>{t('credits.uses.critical-css')}</span></li>
-					<li><a href="https://www.typescriptlang.org/" target="_blank" rel="noopener noreferrer">TypeScript</a> — <span>{t('credits.uses.typescript')}</span></li>
-					<li><a href="https://sharp.pixelplumbing.com/" target="_blank" rel="noopener noreferrer">Sharp</a> — <span>{t('credits.uses.image-processing')}</span></li>
-					<li><a href="https://www.cypress.io/" target="_blank" rel="noopener noreferrer">Cypress</a>, <a href="https://prettier.io/" target="_blank" rel="noopener noreferrer">Prettier</a>, <a href="https://github.com/svg/svgo" target="_blank" rel="noopener noreferrer">SVGO</a>, <a href="https://github.com/isaacs/rimraf" target="_blank" rel="noopener noreferrer">Rimraf</a> — <span>{t('credits.uses.dev-utilities')}</span></li>
-				</ul>
-			</section>
+			<nav class="credits__toc" aria-label={t('credits.toc')}>
+				{groups.map((g) => <a href={`#credits-${g.id}`}>{t(`credits.groups.${g.id}.title`)}</a>)}
+			</nav>
 
-			<section class="credits__group" aria-labelledby="credits-services">
-				<h2 id="credits-services">{t('credits.services-title')}</h2>
-				<ul>
-					<li><a href="https://fonts.google.com/" target="_blank" rel="noopener noreferrer">Google Fonts</a> — <span>{t('credits.uses.fonts')}</span></li>
-					<li><a href="https://pangrampangram.com/products/gatwick-glider" target="_blank" rel="noopener noreferrer">PP Gatwick Glider</a> — <span>{t('credits.uses.title-typeface')}</span></li>
-					<li><a href="https://devicon.dev/" target="_blank" rel="noopener noreferrer">Devicon</a> (<span>{t('credits.served-by')}</span> <a href="https://www.jsdelivr.com/" target="_blank" rel="noopener noreferrer">jsDelivr</a>) — <span>{t('credits.uses.icons')}</span></li>
-					<li><a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> — <span>{t('credits.uses.contact-form')}</span></li>
-					<li><a href="https://www.w3.org/WAI/WCAG2AA-Conformance" target="_blank" rel="noopener noreferrer">W3C</a> — <span>{t('credits.uses.wcag-badge')}</span></li>
-				</ul>
-			</section>
+			{
+				groups.map((g) => (
+					<section
+						class="credits__group"
+						id={`credits-${g.id}`}
+						aria-labelledby={`credits-${g.id}-title`}
+					>
+						<h2 id={`credits-${g.id}-title`}>{t(`credits.groups.${g.id}.title`)}</h2>
+						<p class="credits__lead">{t(`credits.groups.${g.id}.lead`)}</p>
+						<ul class="credits__list">
+							{g.items.map((item) => (
+								<li class="credits__item">
+									<a class="credits__name" href={item.href} {...external(item.href)}>
+										{item.name}
+									</a>
+									<p class="credits__what">{t(`credits.items.${item.id}`)}</p>
+									{item.license &&
+										(item.licenseHref ? (
+											<a
+												class="credits__license"
+												href={item.licenseHref}
+												{...external(item.licenseHref)}
+											>
+												{item.license}
+											</a>
+										) : (
+											<span class="credits__license">{item.license}</span>
+										))}
+								</li>
+							))}
+						</ul>
+					</section>
+				))
+			}
 		</div>
 	</main>
 </Layout>
@@ -53,32 +181,91 @@ const t = useTranslations(locale);
 		padding-block: 3rem 5rem;
 	}
 	.credits__intro {
-		max-width: 48rem;
-		margin: 0 auto 2.5rem;
+		max-width: 44rem;
+		margin: 0 auto 1.5rem;
 		color: var(--text-color);
 		line-height: 1.7;
 		text-align: center;
 	}
+	.credits__toc {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem;
+		max-width: 48rem;
+		margin: 0 auto 2.5rem;
+	}
+	.credits__toc a {
+		padding: 0.3rem 0.75rem;
+		border: 1px solid color-mix(in srgb, var(--first-color) 22%, transparent);
+		border-radius: var(--radius-pill);
+		color: var(--title-color);
+		font-size: var(--smaller-font-size);
+		text-decoration: none;
+	}
+	.credits__toc a:hover,
+	.credits__toc a:focus-visible {
+		border-color: var(--first-color);
+		color: var(--first-color);
+	}
+
 	.credits__group {
 		max-width: 48rem;
-		margin: 0 auto 2rem;
+		margin: 0 auto 1.5rem;
 		padding: 1.5rem;
 		background: var(--container-color);
 		border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
 		border-radius: var(--radius-lg);
 		box-shadow: var(--shadow-sm);
+		scroll-margin-top: 6rem;
 	}
 	.credits__group h2 {
-		margin-bottom: 0.75rem;
 		color: var(--title-color);
 		font-size: var(--h3-font-size);
 	}
-	.credits__group ul {
-		padding-left: 1.25rem;
-		color: var(--text-color);
-		line-height: 1.9;
+	.credits__lead {
+		margin: 0.35rem 0 1rem;
+		color: var(--text-color-light);
+		font-size: var(--small-font-size);
+		line-height: 1.6;
 	}
-	.credits__group a {
+
+	.credits__list {
+		padding: 0;
+		list-style: none;
+	}
+	/* name + license on one line, the "what it does here" line below */
+	.credits__item {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 0.15rem 1rem;
+		padding-block: 0.75rem;
+		border-top: 1px solid color-mix(in srgb, var(--text-color) 10%, transparent);
+	}
+	.credits__name {
+		color: var(--first-color);
+		font-weight: var(--font-semi-bold);
+	}
+	.credits__what {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		color: var(--text-color);
+		font-size: var(--small-font-size);
+		line-height: 1.6;
+	}
+	.credits__license {
+		align-self: start;
+		padding: 0.1rem 0.55rem;
+		border-radius: var(--radius-pill);
+		background: color-mix(in srgb, var(--first-color) 10%, transparent);
+		color: var(--title-color);
+		font-family: 'Share Tech Mono', monospace;
+		font-size: var(--smaller-font-size);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	a.credits__license:hover,
+	a.credits__license:focus-visible {
 		color: var(--first-color);
 	}
 </style>

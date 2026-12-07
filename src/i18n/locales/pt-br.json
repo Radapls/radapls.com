@@ -110,22 +110,55 @@
 	"credits": {
 		"page-title": "Créditos e agradecimentos | Juan Felipe Rada",
 		"title": "Créditos e agradecimentos",
-		"intro": "Uma nota sobre as ferramentas e serviços de terceiros usados para criar e manter este portfólio. Os selos no rodapé indicam as licenças do código e das publicações.",
-		"tools-title": "Ferramentas e bibliotecas",
-		"services-title": "Serviços e recursos externos",
-		"served-by": "servido por",
-		"uses": {
-			"framework": "framework do site",
-			"integrations": "integrações",
-			"critical-css": "inclusão de CSS crítico",
-			"typescript": "linguagem de programação e verificação de tipos",
-			"image-processing": "processamento de imagens durante a compilação",
-			"dev-utilities": "ferramentas de desenvolvimento",
-			"fonts": "Poppins, Newsreader e fontes de destaque",
-			"title-typeface": "fonte dos títulos, usada sob licença para uso pessoal neste portfólio pessoal e sem fins comerciais",
-			"icons": "ícones de tecnologias",
-			"contact-form": "envio do formulário de contato",
-			"wcag-badge": "origem do selo WCAG exibido no rodapé"
+		"intro": "Este portfólio se apoia no trabalho de outras pessoas. Aqui está cada ferramenta, serviço e fonte de terceiros que ele usa: o que cada um faz neste site, se toca o seu navegador e sob qual licença é usado.",
+		"toc": "Seções de créditos",
+		"personal-use": "Uso pessoal",
+		"groups": {
+			"browser": {
+				"title": "Carregados no seu navegador",
+				"lead": "Enquanto você navega, seu navegador baixa estes recursos dos próprios servidores deles. Como em qualquer requisição web, esses servidores podem ver seu endereço IP."
+			},
+			"contact": {
+				"title": "Quando você me contata",
+				"lead": "Só é usado se você enviar o formulário de contato. Nada é enviado até você clicar em Enviar."
+			},
+			"hosting": {
+				"title": "Hospedagem",
+				"lead": "De onde o site e o blog são servidos."
+			},
+			"type": {
+				"title": "Fontes",
+				"lead": "Fontes hospedadas neste próprio site, não em terceiros."
+			},
+			"build": {
+				"title": "Construído com",
+				"lead": "Só rodam quando o site é gerado. O código deles não é enviado ao seu navegador."
+			},
+			"own": {
+				"title": "Licenças deste site",
+				"lead": "O que significam os selos do rodapé: como você pode reutilizar o código e os textos deste site."
+			}
+		},
+		"own": {
+			"code": "Código-fonte",
+			"posts": "Posts do blog"
+		},
+		"items": {
+			"google-fonts": "Serve a Poppins (texto), a Newsreader (poemas do blog) e as fontes decorativas do pôster tipográfico em Sobre mim.",
+			"devicon": "Logos de tecnologias nas listas de habilidades e estudos de caso, entregues pela CDN do jsDelivr.",
+			"astro-router": "Um pequeno script que deixa a navegação entre páginas suave (view transitions).",
+			"formsubmit": "Recebe o formulário de contato e o encaminha para o meu e-mail. Ele vê apenas o que você digita no formulário.",
+			"cloudflare": "Serve radapls.com e blog.radapls.com.",
+			"gatwick": "A fonte dos títulos, da Pangram Pangram. Usada sob a licença de uso pessoal neste portfólio sem fins comerciais.",
+			"poster-faces": "Amostras no pôster tipográfico da seção Sobre mim.",
+			"astro": "O framework que transforma as páginas, posts e estudos de caso em um site estático.",
+			"typescript": "Verificação de tipos para o código do site.",
+			"sharp": "Redimensiona e comprime imagens e animações durante a geração.",
+			"critters": "Incorpora o CSS que cada página precisa primeiro, para que ela apareça mais rápido.",
+			"dev-tools": "Formatação de código, otimização de SVG, limpeza da geração e testes de ponta a ponta.",
+			"code": "Você pode reutilizá-lo e modificá-lo, desde que o que publicar com ele também seja código aberto sob a mesma licença.",
+			"posts": "Você pode compartilhá-los e adaptá-los com crédito, sob a mesma licença.",
+			"wcag": "Este site busca atender às diretrizes de acessibilidade WCAG 2.1 nível AA. O selo leva à explicação do W3C sobre essa declaração."
 		}
 	},
 	"cta": {
@@ -212,7 +245,7 @@
 		"navigation": "Explorar",
 		"open-menu": "Abrir menu",
 		"social-links": "Me encontre online",
-		"menu-intro": "Desenvolvedor frontend, cientista político e estrategista de negócios digitais."
+		"menu-intro": "Desenvolvedor UX/UI, cientista político e estrategista de negócios digitais."
 	},
 	"hobbies": {
 		"title": "Passatempos",

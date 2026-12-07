@@ -8,13 +8,11 @@ import { useTranslations, type Lang } from 'src/i18n';
 const t = useTranslations(Astro.currentLocale as Lang);
 ---
 
-<!--==================== HOBBIES ====================-->
+{/*==================== HOBBIES ====================*/}
 <section class="services section" id="Services">
 	<h2 class="section__title">
 		👨🏼‍🎨
-		{
-			t('hobbies.title')
-		}
+		{t('hobbies.title')}
 	</h2>
 	<div class="container layout-auto-grid">
 		<HobbyCard
@@ -23,17 +21,9 @@ const t = useTranslations(Astro.currentLocale as Lang);
 			alt={t('hobbies.pottery.label')}
 		/>
 
-		<HobbyCard
-			title={t('hobbies.sewing.title')}
-			image={Sewing}
-			alt={t('hobbies.sewing.label')}
-		/>
+		<HobbyCard title={t('hobbies.sewing.title')} image={Sewing} alt={t('hobbies.sewing.label')} />
 
-		<HobbyCard
-			title={t('hobbies.poetry.title')}
-			image={Poetry}
-			alt={t('hobbies.poetry.label')}
-		/>
+		<HobbyCard title={t('hobbies.poetry.title')} image={Poetry} alt={t('hobbies.poetry.label')} />
 	</div>
 </section>
 

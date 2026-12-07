@@ -12,7 +12,8 @@ interface Props {
 	lang?: Lang;
 }
 
-const { title, description, noLinks, canonical, lang, image } = Astro.props.frontmatter || Astro.props;
+const { title, description, noLinks, canonical, lang, image } =
+	Astro.props.frontmatter || Astro.props;
 ---
 
 <Base {title} {description} noLinks={noLinks} {canonical} {lang} {image}>
@@ -21,8 +22,10 @@ const { title, description, noLinks, canonical, lang, image } = Astro.props.fron
 	</article>
 </Base>
 
-<!-- is:global + class scoping: slot content (MDX) carries the page's scope id,
-     not this component's, so scoped descendant selectors never matched it -->
+{
+	/* is:global + class scoping: slot content (MDX) carries the page's scope id,
+     not this component's, so scoped descendant selectors never matched it */
+}
 <style is:global>
 	.article-body {
 		/* Reading measure: ~70–80 characters per line (WCAG 1.4.8) */

@@ -56,10 +56,16 @@ const showHeaderBack = !['', '/', '/en', '/es', '/pt-br'].includes(currentPath);
 ---
 
 <!doctype html>
-<!-- Animate the whole page as one viewport-sized snapshot. A named <main>
+{
+	/* Animate the whole page as one viewport-sized snapshot. A named <main>
      morphs between its old (scrolled) and new rects, which reads as the page
-     sliding back to the top mid-navigation. -->
-<html lang={LOCALES[locale].lang || locale} dir={LOCALES[locale].dir || null} transition:animate={canonical ? 'none' : 'fade'}>
+     sliding back to the top mid-navigation. */
+}
+<html
+	lang={LOCALES[locale].lang || locale}
+	dir={LOCALES[locale].dir || null}
+	transition:animate={canonical ? 'none' : 'fade'}
+>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
@@ -165,22 +171,22 @@ const showHeaderBack = !['', '/', '/en', '/es', '/pt-br'].includes(currentPath);
 		<ClientRouter />
 	</head>
 	<body>
-		{withHeader && <Header {variant} hideLocaleSelect={Boolean(canonical)} showBack={showHeaderBack} />}
-		<main
-			class:list={['main', { 'full-page': fullHeight }]}
-			id="main"
-			tabindex="-1"
-		>
+		{
+			withHeader && (
+				<Header {variant} hideLocaleSelect={Boolean(canonical)} showBack={showHeaderBack} />
+			)
+		}
+		<main class:list={['main', { 'full-page': fullHeight }]} id="main" tabindex="-1">
 			<slot />
 		</main>
 		{withFooter && <Footer {variant} />}
 		{withContact && <ScrollUp />}
 		{withContact && <ContactDrawer />}
 		<Stamps lang={locale} {stamp} />
-	<script>
-	import '../scripts/i18n-client';
-</script>
-</body>
+		<script>
+			import '../scripts/i18n-client';
+		</script>
+	</body>
 </html>
 
 <script>

@@ -9,7 +9,10 @@ const locale = DEFAULT_LOCALE;
 const t = useTranslations(locale);
 const order = ['ericsson', 'wibx', 'birdi', 'nt', 'iei', 'alcaldia', 'moe'];
 const experiences = (await getCollection('experience'))
-	.filter((entry) => entry.id.startsWith(`${locale}/`) && entry.data.kind !== 'education' && !entry.data.draft)
+	.filter(
+		(entry) =>
+			entry.id.startsWith(`${locale}/`) && entry.data.kind !== 'education' && !entry.data.draft,
+	)
 	.sort((a, b) => {
 		const slugA = a.id.split('/')[1];
 		const slugB = b.id.split('/')[1];
@@ -29,32 +32,55 @@ const title = t('case-studies.index.page-title');
 			</header>
 
 			<ul class="case-studies__grid" aria-label={t('case-studies.index.my-experience')}>
-				{experiences.map((experience) => {
-					const slug = experience.id.split('/')[1];
-					const organization = experience.data.title.replace(/^JFRA\s*\|\s*/, '');
-					return (
-						<li class="case-card">
-							<a class="case-card__link" href={`/case-studies/${slug}/`}>
-								<div class="case-card__image">
-									{experience.data.gif && <Image src={experience.data.gif} alt="" width={640} quality={65} loading="lazy" />}
-								</div>
-								<div class="case-card__body">
-									<h2>{organization}</h2>
-									<p>{t(`case-studies.${slug}.summary`)}</p>
-									<span class="case-card__more"><span>{t('case-studies.index.explore')}</span> <span aria-hidden="true">→</span></span>
-								</div>
-							</a>
-						</li>
-					);
-				})}
+				{
+					experiences.map((experience) => {
+						const slug = experience.id.split('/')[1];
+						const organization = experience.data.title.replace(/^JFRA\s*\|\s*/, '');
+						return (
+							<li class="case-card">
+								<a class="case-card__link" href={`/case-studies/${slug}/`}>
+									<div class="case-card__image">
+										{experience.data.gif && (
+											<Image
+												src={experience.data.gif}
+												alt=""
+												height={600}
+												quality={65}
+												loading="lazy"
+											/>
+										)}
+									</div>
+									<div class="case-card__body">
+										<h2>{organization}</h2>
+										<p>{t(`case-studies.${slug}.summary`)}</p>
+										<span class="case-card__more">
+											<span>{t('case-studies.index.explore')}</span>{' '}
+											<span aria-hidden="true">→</span>
+										</span>
+									</div>
+								</a>
+							</li>
+						);
+					})
+				}
 			</ul>
 
 			<footer class="case-studies__socials">
 				<p>{t('case-studies.index.connect')}</p>
-				<a href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label={t('home.social.linkedin')}>
+				<a
+					href={LINKEDIN}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={t('home.social.linkedin')}
+				>
 					<i class="uil uil-linkedin" aria-hidden="true"></i><span>LinkedIn</span>
 				</a>
-				<a href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label={t('home.social.github')}>
+				<a
+					href={GITHUB}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={t('home.social.github')}
+				>
 					<i class="uil uil-github" aria-hidden="true"></i><span>GitHub</span>
 				</a>
 			</footer>
@@ -63,8 +89,12 @@ const title = t('case-studies.index.page-title');
 </Layout>
 
 <style>
-	.case-studies { padding-block: clamp(3rem, 7vw, 6rem); }
-	.case-studies__inner { max-width: 1100px; }
+	.case-studies {
+		padding-block: clamp(3rem, 7vw, 6rem);
+	}
+	.case-studies__inner {
+		max-width: 1100px;
+	}
 	.case-studies__header {
 		max-width: 42rem;
 		margin: 0 auto clamp(2rem, 5vw, 3.5rem);
@@ -97,7 +127,10 @@ const title = t('case-studies.index.page-title');
 		border-radius: 1rem;
 		background: var(--container-color);
 		overflow: hidden;
-		transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+		transition:
+			transform 180ms ease,
+			box-shadow 180ms ease,
+			border-color 180ms ease;
 	}
 	.case-card:hover,
 	.case-card:focus-within {
@@ -105,7 +138,12 @@ const title = t('case-studies.index.page-title');
 		border-color: color-mix(in srgb, var(--first-color) 48%, transparent);
 		box-shadow: var(--shadow-md);
 	}
-	.case-card__link { display: block; height: 100%; color: inherit; text-decoration: none; }
+	.case-card__link {
+		display: block;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+	}
 	.case-card__image {
 		display: grid;
 		place-items: center;
@@ -120,8 +158,13 @@ const title = t('case-studies.index.page-title');
 		border-radius: 0.4rem;
 		object-fit: contain;
 	}
-	.case-card__body { padding: 1.25rem 1.35rem 1.4rem; }
-	.case-card__body h2 { margin-bottom: 0.5rem; font-size: 1.25rem; }
+	.case-card__body {
+		padding: 1.25rem 1.35rem 1.4rem;
+	}
+	.case-card__body h2 {
+		margin-bottom: 0.5rem;
+		font-size: 1.25rem;
+	}
 	.case-card__body p {
 		min-height: 3.2em;
 		color: var(--text-color-light);
@@ -145,7 +188,11 @@ const title = t('case-studies.index.page-title');
 		gap: 0.75rem;
 		margin-top: clamp(2rem, 5vw, 3.5rem);
 	}
-	.case-studies__socials p { width: 100%; text-align: center; color: var(--text-color-light); }
+	.case-studies__socials p {
+		width: 100%;
+		text-align: center;
+		color: var(--text-color-light);
+	}
 	.case-studies__socials a {
 		display: inline-flex;
 		align-items: center;
@@ -154,13 +201,26 @@ const title = t('case-studies.index.page-title');
 		border: 1px solid color-mix(in srgb, var(--first-color) 25%, transparent);
 		border-radius: var(--radius-pill);
 		color: var(--title-color);
-		transition: color 180ms ease, border-color 180ms ease;
+		transition:
+			color 180ms ease,
+			border-color 180ms ease;
 	}
-	.case-studies__socials a:hover { color: var(--first-color); border-color: var(--first-color); }
-	.case-studies__socials i { font-size: 1.15rem; }
+	.case-studies__socials a:hover {
+		color: var(--first-color);
+		border-color: var(--first-color);
+	}
+	.case-studies__socials i {
+		font-size: 1.15rem;
+	}
 	@media screen and (max-width: 680px) {
-		.case-studies__grid { grid-template-columns: 1fr; }
-		.case-card__image { aspect-ratio: 16 / 9; }
-		.case-card__body p { min-height: 0; }
+		.case-studies__grid {
+			grid-template-columns: 1fr;
+		}
+		.case-card__image {
+			aspect-ratio: 16 / 9;
+		}
+		.case-card__body p {
+			min-height: 0;
+		}
 	}
 </style>

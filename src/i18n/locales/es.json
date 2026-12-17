@@ -111,7 +111,7 @@
 		"page-title": "Créditos y agradecimientos | Juan Felipe Rada",
 		"title": "Créditos y agradecimientos",
 		"intro": "Este portafolio se apoya en el trabajo de otras personas. Aquí está cada herramienta, servicio y tipografía de terceros que usa: qué hace cada una en este sitio, si toca tu navegador y bajo qué licencia se usa.",
-		"toc": "Secciones de créditos",
+		"all-rights": "Todos los derechos reservados",
 		"personal-use": "Uso personal",
 		"groups": {
 			"browser": {
@@ -130,13 +130,21 @@
 				"title": "Tipografías",
 				"lead": "Fuentes alojadas en este mismo sitio, no en un tercero."
 			},
+			"art": {
+				"title": "Ilustración",
+				"lead": "Arte original dibujado para este sitio."
+			},
+			"coauthors": {
+				"title": "Coautores",
+				"lead": "Asistentes de programación con IA que trabajaron conmigo en este sitio. Revisé y publiqué cada cambio."
+			},
 			"build": {
 				"title": "Construido con",
 				"lead": "Solo se ejecutan cuando se construye el sitio. Su código no se envía a tu navegador."
 			},
 			"own": {
 				"title": "Licencias de este sitio",
-				"lead": "Qué significan las insignias del pie de página: cómo puedes reutilizar el código y los textos de este sitio."
+				"lead": "Cómo puedes reutilizar el código y los textos de este sitio."
 			}
 		},
 		"own": {
@@ -150,7 +158,9 @@
 			"formsubmit": "Recibe el formulario de contacto y lo reenvía a mi correo. Solo ve lo que escribes en el formulario.",
 			"cloudflare": "Sirve radapls.com y blog.radapls.com.",
 			"gatwick": "La tipografía de los títulos, de Pangram Pangram. Se usa bajo su licencia de uso personal en este portafolio sin fines comerciales.",
-			"poster-faces": "Muestras en el póster tipográfico de la sección Sobre mí.",
+			"mahui-duque": "El retrato y los íconos dibujados a mano, de Mahui Duque, hechos para este sitio. Todos los derechos pertenecen a Mahui Duque.",
+			"claude": "Coescribió código de este sitio: diseños, componentes, traducciones y esta misma página de créditos.",
+			"codex": "Coescribió código de este sitio conmigo.",
 			"astro": "El framework que convierte las páginas, publicaciones y casos de estudio en un sitio estático.",
 			"typescript": "Verificación de tipos para el código del sitio.",
 			"sharp": "Redimensiona y comprime imágenes y animaciones durante la construcción.",
@@ -212,12 +222,9 @@
 	},
 	"footer": {
 		"since": "Desde 1997",
-		"credits": "Créditos de terceros",
-		"licenses": {
-			"posts": "Publicaciones bajo licencia CC BY-SA 4.0",
-			"code": "Código fuente bajo licencia AGPL-3.0",
-			"wcag": "Declaración de conformidad WCAG 2.1 nivel AA"
-		}
+		"credits": "Créditos",
+		"projects": "Proyectos",
+		"contact-me": "Escríbeme"
 	},
 	"header": {
 		"cases": {

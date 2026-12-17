@@ -111,7 +111,7 @@
 		"page-title": "Créditos e agradecimentos | Juan Felipe Rada",
 		"title": "Créditos e agradecimentos",
 		"intro": "Este portfólio se apoia no trabalho de outras pessoas. Aqui está cada ferramenta, serviço e fonte de terceiros que ele usa: o que cada um faz neste site, se toca o seu navegador e sob qual licença é usado.",
-		"toc": "Seções de créditos",
+		"all-rights": "Todos os direitos reservados",
 		"personal-use": "Uso pessoal",
 		"groups": {
 			"browser": {
@@ -130,13 +130,21 @@
 				"title": "Fontes",
 				"lead": "Fontes hospedadas neste próprio site, não em terceiros."
 			},
+			"art": {
+				"title": "Ilustração",
+				"lead": "Arte original desenhada para este site."
+			},
+			"coauthors": {
+				"title": "Coautores",
+				"lead": "Assistentes de programação com IA que trabalharam comigo neste site. Revisei e publiquei cada mudança."
+			},
 			"build": {
 				"title": "Construído com",
 				"lead": "Só rodam quando o site é gerado. O código deles não é enviado ao seu navegador."
 			},
 			"own": {
 				"title": "Licenças deste site",
-				"lead": "O que significam os selos do rodapé: como você pode reutilizar o código e os textos deste site."
+				"lead": "Como você pode reutilizar o código e os textos deste site."
 			}
 		},
 		"own": {
@@ -150,7 +158,9 @@
 			"formsubmit": "Recebe o formulário de contato e o encaminha para o meu e-mail. Ele vê apenas o que você digita no formulário.",
 			"cloudflare": "Serve radapls.com e blog.radapls.com.",
 			"gatwick": "A fonte dos títulos, da Pangram Pangram. Usada sob a licença de uso pessoal neste portfólio sem fins comerciais.",
-			"poster-faces": "Amostras no pôster tipográfico da seção Sobre mim.",
+			"mahui-duque": "O retrato e os ícones desenhados à mão, de Mahui Duque, feitos para este site. Todos os direitos pertencem a Mahui Duque.",
+			"claude": "Coescreveu código deste site: layouts, componentes, traduções e esta própria página de créditos.",
+			"codex": "Coescreveu código deste site comigo.",
 			"astro": "O framework que transforma as páginas, posts e estudos de caso em um site estático.",
 			"typescript": "Verificação de tipos para o código do site.",
 			"sharp": "Redimensiona e comprime imagens e animações durante a geração.",
@@ -212,12 +222,9 @@
 	},
 	"footer": {
 		"since": "Desde 1997",
-		"credits": "Créditos de terceiros",
-		"licenses": {
-			"posts": "Publicações sob licença CC BY-SA 4.0",
-			"code": "Código-fonte sob licença AGPL-3.0",
-			"wcag": "Declaração de conformidade WCAG 2.1 nível AA"
-		}
+		"credits": "Créditos",
+		"projects": "Projetos",
+		"contact-me": "Fale comigo"
 	},
 	"header": {
 		"cases": {

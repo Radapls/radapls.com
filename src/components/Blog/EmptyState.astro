@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import CoffeeIcon from '@assets/img/icons/coffee.webp';
 import { useTranslations, type Lang } from 'src/i18n';
 
 const t = useTranslations(Astro.currentLocale as Lang);
@@ -6,6 +8,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 
 <section class="noPost">
 	<div>
+		<Image class="section__icon" src={CoffeeIcon} alt="" width={96} />
 		{t('blog.empty')}
 	</div>
 </section>

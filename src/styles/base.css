@@ -44,30 +44,6 @@
 	font-display: swap;
 }
 
-/* Specimen-sheet faces (src/assets/fonts): Bayer Universal, Insignia
-   and OCR-A BT, only used on the About type poster */
-@font-face {
-	font-family: 'Bayer Universal';
-	src: url('../assets/fonts/BayerUniversal-Regular.woff') format('woff');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Insignia';
-	src: url('../assets/fonts/Insignia.woff') format('woff');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'OCR-A BT';
-	src: url('../assets/fonts/OCR-a___.woff') format('woff');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
 :root {
 	--header-height: 5rem;
 
@@ -201,10 +177,18 @@ button {
 }
 .section__title {
 	font-size: var(--h1-font-size);
-	font-family: "PP Gatwick Glider", var(--title-font);
+	font-family: 'PP Gatwick Glider', var(--title-font);
 	text-align: center;
 	/* Breathing room under the title now that sections have no subtitle */
 	margin-bottom: var(--mb-3);
+}
+
+/* Hand-drawn icon by Mahui Duque, stacked above a title (decorative) */
+.section__icon {
+	display: block;
+	width: clamp(3rem, 6vw, 4.5rem);
+	height: auto;
+	margin: 0 auto 0.75rem;
 }
 
 .scroll-lock {
@@ -341,7 +325,9 @@ button {
 	height: 28px;
 	color: var(--title-color);
 	border-radius: 50%;
-	transition: color 0.2s ease, background-color 0.2s ease;
+	transition:
+		color 0.2s ease,
+		background-color 0.2s ease;
 }
 .nav__back span {
 	font-family: 'PP Gatwick Jumbo', 'Poppins', sans-serif;
@@ -415,7 +401,9 @@ button {
 	overflow-y: auto;
 	transform: translateY(-100%);
 	visibility: hidden;
-	transition: transform 0.3s, visibility 0.3s;
+	transition:
+		transform 0.3s,
+		visibility 0.3s;
 }
 .nav__menu .nav__list {
 	display: flex;
@@ -512,19 +500,6 @@ body:has(.nav__menu.show-menu) {
 }
 
 /*==================== HOME ====================*/
-.home__social {
-	display: grid;
-	grid-template-columns: max-content;
-	row-gap: 1rem;
-}
-.home__social-icon {
-	font-size: 1.25rem;
-	color: var(--first-color);
-	transition: 0.2s;
-}
-.home__social-icon:hover {
-	color: var(--first-color-alt);
-}
 .home__blob {
 	width: 200px;
 	fill: var(--first-color);

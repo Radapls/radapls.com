@@ -5,6 +5,8 @@ const t = useTranslations(Astro.currentLocale as Lang);
 import ExperienceTabs from '@components/Experience/ExperienceTabs.astro';
 import { experienceTabs, educationData, workData } from '@data/experienceData';
 import ExperienceContent from '@components/Experience/ExperienceContent.astro';
+import { Image } from 'astro:assets';
+import LaptopIcon from '@assets/img/icons/laptop.webp';
 
 // i18n keys are the entry's slug: '/case-studies/wibx' -> 'wibx'
 const slugOf = (link: string) => link.split('/').pop();
@@ -12,6 +14,7 @@ const slugOf = (link: string) => link.split('/').pop();
 
 <section class="qualification section">
 	<h2 class="section__title">
+		<Image class="section__icon" src={LaptopIcon} alt="" width={96} loading="lazy" />
 		{t('experience.timeline')}
 	</h2>
 	<div class="container layout-stack">

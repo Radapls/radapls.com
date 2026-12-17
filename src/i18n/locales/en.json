@@ -111,7 +111,7 @@
 		"page-title": "Credits & acknowledgments | Juan Felipe Rada",
 		"title": "Credits & acknowledgments",
 		"intro": "This portfolio stands on other people's work. Here is every third-party tool, service and typeface it uses: what each one does on this site, whether it touches your browser, and the license it's used under.",
-		"toc": "Credits sections",
+		"all-rights": "All rights reserved",
 		"personal-use": "Personal use",
 		"groups": {
 			"browser": {
@@ -130,13 +130,21 @@
 				"title": "Typefaces",
 				"lead": "Self-hosted fonts, served from this site rather than a third party."
 			},
+			"art": {
+				"title": "Illustration",
+				"lead": "Original artwork drawn for this site."
+			},
+			"coauthors": {
+				"title": "Co-authors",
+				"lead": "AI coding assistants that worked on this site with me. I reviewed and shipped every change."
+			},
 			"build": {
 				"title": "Built with",
 				"lead": "These run only when the site is built. Their code is not sent to your browser."
 			},
 			"own": {
 				"title": "This site's own licenses",
-				"lead": "What the badges in the footer mean: how you may reuse this site's code and writing."
+				"lead": "How you may reuse this site's code and writing."
 			}
 		},
 		"own": {
@@ -150,7 +158,9 @@
 			"formsubmit": "Receives the contact form and forwards it to my inbox. It sees only what you type in the form.",
 			"cloudflare": "Serves radapls.com and blog.radapls.com.",
 			"gatwick": "The headings typeface, by Pangram Pangram. Used under its personal-use license on this non-commercial portfolio.",
-			"poster-faces": "Specimens on the type poster in the About section.",
+			"mahui-duque": "The portrait and the hand-drawn icons, drawn by Mahui Duque for this site. All rights belong to Mahui Duque.",
+			"claude": "Co-wrote code for this site: layouts, components, translations and the credits page itself.",
+			"codex": "Co-wrote code for this site alongside me.",
 			"astro": "The framework that turns the pages, posts and case studies into a static site.",
 			"typescript": "Type checking for the site's code.",
 			"sharp": "Resizes and compresses images and animations during the build.",
@@ -212,12 +222,9 @@
 	},
 	"footer": {
 		"since": "Since 1997",
-		"credits": "Third-party credits",
-		"licenses": {
-			"posts": "Posts licensed under CC BY-SA 4.0",
-			"code": "Source code licensed under AGPL-3.0",
-			"wcag": "WCAG 2.1 Level AA conformance claim"
-		}
+		"credits": "Credits",
+		"projects": "Projects",
+		"contact-me": "Contact me"
 	},
 	"header": {
 		"cases": {

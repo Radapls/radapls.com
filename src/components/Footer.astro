@@ -1,10 +1,7 @@
 ---
 import Logo from '@assets/img/JFRA.svg';
-import WcagBadge from '@assets/img/wcag21-aa-blue.svg';
-import CcBadge from '@assets/img/license-cc-by-sa.svg';
-import AgplBadge from '@assets/img/license-agpl.svg';
-import { Image } from 'astro:assets';
 import type { BrandType } from 'src/types/variants';
+import { BLOG_URL, GITHUB, GLOBAL_EMAIL, LINKEDIN } from 'src/consts';
 import { useTranslations, type Lang } from 'src/i18n';
 
 interface Props {
@@ -12,12 +9,19 @@ interface Props {
 }
 
 const t = useTranslations(Astro.currentLocale as Lang);
-const creditsUrl = '/credits';
+
+// Same personal projects as the homepage gallery / portfolio section.
+const projects = [
+	{ title: t('portfolio.roulette-runner.title'), href: 'https://github.com/Radapls/roulette' },
+	{ title: t('portfolio.cunctum-ui.title'), href: 'https://cunctae.github.io/cunctum-ui/' },
+	{ title: t('portfolio.space-invaders.title'), href: 'https://radapls.github.io/space-invaders/' },
+];
+const external = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
 <footer class="footer__bg">
-	<div class="footer__container">
-		<div class="footer__brand-container">
+	<div class="footer__container container">
+		<div class="footer__brand">
 			<Logo
 				class="brand-image"
 				role="img"
@@ -25,93 +29,82 @@ const creditsUrl = '/credits';
 				height={30}
 				width={30}
 			/>
-			<p class="footer__title">
-				<span>{t('footer.since')}</span>
-			</p>
+			<p class="footer__title">{t('footer.since')}</p>
 		</div>
-	</div>
-	<div class="footer__badges">
-		<a
-			href="https://creativecommons.org/licenses/by-sa/4.0/"
-			aria-label={t('footer.licenses.posts')}
-		>
-			<Image src={CcBadge} alt="CC BY-SA 4.0" width={88} height={31} loading="lazy" />
-		</a>
-		<a
-			href="https://github.com/Radapls/radapls.github.io/blob/main/LICENSE"
-			aria-label={t('footer.licenses.code')}
-		>
-			<Image
-				src={AgplBadge}
-				alt="AGPL-3.0"
-				width={75}
-				height={31}
-				class="footer__agpl"
-				loading="lazy"
-			/>
-		</a>
-		<a
-			href="https://www.w3.org/WAI/WCAG2AA-Conformance"
-			rel="noopener noreferrer"
-			aria-label={t('footer.licenses.wcag')}
-		>
-			<Image src={WcagBadge} alt="WCAG 2.1 Level AA" width={88} height={31} loading="lazy" />
-		</a>
-	</div>
-	<div class="footer__credits-row">
-		<a class="button button--flex button--pill button--link footer__credits" href={creditsUrl}>
-			{t('footer.credits')}
-			<span class="button__arrow" aria-hidden="true">→&#xFE0E;</span>
-		</a>
+
+		<nav class="footer__col" aria-labelledby="footer-explore">
+			<h2 id="footer-explore">{t('header.navigation')}</h2>
+			<a href="/about">{t('header.about')}</a>
+			<a href="/case-studies/">{t('header.client-work')}</a>
+			<a href="/blog/" data-blog-link data-blog-url={BLOG_URL}>{t('header.blog')}</a>
+			<a href="/credits">{t('footer.credits')}</a>
+		</nav>
+
+		<nav class="footer__col" aria-labelledby="footer-projects">
+			<h2 id="footer-projects">{t('footer.projects')}</h2>
+			{
+				projects.map((p) => (
+					<a href={p.href} {...external}>
+						{p.title}
+					</a>
+				))
+			}
+		</nav>
+
+		<nav class="footer__col" aria-labelledby="footer-contact">
+			<h2 id="footer-contact">{t('header.contact')}</h2>
+			{/* opens the contact drawer; plain mailto where the drawer isn't rendered (/thanks) */}
+			<a href={`mailto:${GLOBAL_EMAIL}`} data-contact-open>{t('footer.contact-me')}</a>
+			<a href={LINKEDIN} {...external}>LinkedIn</a>
+			<a href={GITHUB} {...external}>GitHub</a>
+		</nav>
 	</div>
 </footer>
 
 <style>
-	.footer__container {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 3rem;
-	}
-
 	.footer__bg {
 		padding: 3rem 0;
 		position: relative;
+		border-top: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
 	}
-
+	.footer__container {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		gap: 2rem;
+	}
+	.footer__brand {
+		display: flex;
+		align-items: center;
+		align-self: start;
+		gap: 0.5rem;
+	}
 	.footer__title {
 		font-family: var(--title-font);
 		font-weight: var(--font-semi-bold);
 		font-size: var(--normal-font-size);
-		display: inline;
 		color: var(--text-color);
 	}
-
-	.footer__brand-container {
+	.footer__col {
 		display: flex;
-		align-items: center;
+		flex-direction: column;
+		align-items: flex-start;
 		gap: 0.5rem;
 	}
-
-	.footer__badges {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 1.5rem;
-	}
-	.footer__credits-row {
-		display: flex;
-		justify-content: center;
-		margin-top: 1.25rem;
-	}
-	.footer__credits {
-		gap: 0.5rem;
+	.footer__col h2 {
+		margin-bottom: 0.25rem;
+		color: var(--title-color);
 		font-size: var(--small-font-size);
+		font-weight: var(--font-semi-bold);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
 	}
-	/* AGPL badge is red/purple art: white silhouette on the dark page. */
-	:global(.dark) .footer__agpl {
-		filter: brightness(0) invert(1);
+	.footer__col a {
+		color: var(--text-color);
+		font-size: var(--small-font-size);
+		text-decoration: none;
+	}
+	.footer__col a:hover,
+	.footer__col a:focus-visible {
+		color: var(--first-color);
 	}
 </style>

@@ -1,6 +1,7 @@
 ---
-import { LINKEDIN, GITHUB } from 'src/consts';
 import { tables, useTranslations, type Lang } from 'src/i18n';
+import { Image } from 'astro:assets';
+import FullBody from '@assets/img/illustration-full.webp';
 
 const t = useTranslations(Astro.currentLocale as Lang);
 
@@ -17,7 +18,18 @@ const flightPhrases = Object.fromEntries(
 	<div class="container layout-grid">
 		<h1 class="home__title layout-full">
 			<span>Juan Felipe</span>
-			<span>Rada<span class="home__title-mark">.</span></span>
+			<span class="home__title-last"
+				>Rada<span class="home__title-mark">.</span>
+				{/* decorative: the heading already names him */}
+				<Image
+					class="home__figure"
+					src={FullBody}
+					alt=""
+					widths={[240, 480]}
+					sizes="(min-width: 1600px) 225px, 14vw"
+					loading="eager"
+				/>
+			</span>
 		</h1>
 		<p class="home__alias layout-full">
 			<span>
@@ -43,24 +55,6 @@ const flightPhrases = Object.fromEntries(
 				{t('home.about-link')}
 				<span class="button__arrow" aria-hidden="true">→&#xFE0E;</span>
 			</a>
-			<div class="home__social">
-				<a
-					href={LINKEDIN}
-					target="_blank"
-					class="home__social-icon"
-					aria-label={t('home.social.linkedin')}
-				>
-					<i class="uil uil-linkedin" aria-hidden="true"></i>
-				</a>
-				<a
-					href={GITHUB}
-					target="_blank"
-					class="home__social-icon"
-					aria-label={t('home.social.github')}
-				>
-					<i class="uil uil-github" aria-hidden="true"></i>
-				</a>
-			</div>
 		</div>
 	</div>
 </section>
@@ -73,7 +67,7 @@ const flightPhrases = Object.fromEntries(
 		align-items: baseline;
 		gap: 0.2em;
 		white-space: nowrap;
-		font-size: clamp(2rem, 9vw, 7.5rem);
+		font-size: var(--home-title-size);
 		font-weight: var(--font-bold);
 		line-height: 0.88;
 		letter-spacing: -0.075em;
@@ -164,21 +158,34 @@ const flightPhrases = Object.fromEntries(
 		justify-content: center;
 		flex-wrap: wrap;
 	}
-	.home__social {
-		display: flex;
-		flex-direction: row;
-		gap: var(--mb-1-5);
-		transform: none;
+	/* Full-body illustration by Mahui Duque, hung off the end of "Rada."
+	   and tucked 0.9em under it (the h1 isolates, the figure sits at
+	   z-index -1, so the text paints over it). Its height follows the
+	   title but is capped by the viewport height; it rises 22% of its
+	   height above the name and hangs past the tagline. The text
+	   stays on the page's center line (under the header logo); the
+	   figure hangs off into the right margin. */
+	.home {
+		--home-title-size: clamp(2rem, 8vw, 7.5rem);
+		--fig-h: min(5.5 * var(--home-title-size), 62svh);
+		--fig-overlap: calc(0.9 * var(--home-title-size));
 	}
-	.home__social-icon {
-		font-size: 1.5rem;
-		color: var(--first-color);
-		transition: color 0.2s;
+	.home__title {
+		isolation: isolate;
 	}
-	.home__social-icon:hover {
-		color: var(--first-color-alt);
+	.home__title-last {
+		position: relative;
 	}
-
+	.home__figure {
+		position: absolute;
+		z-index: -1;
+		top: calc(var(--fig-h) * -0.22);
+		left: calc(100% - var(--fig-overlap));
+		width: auto;
+		max-width: none;
+		height: var(--fig-h);
+		pointer-events: none;
+	}
 	/* Entrance: text block gently rises in on first load */
 	#Home .layout-grid {
 		animation: home-rise 700ms ease-out both;

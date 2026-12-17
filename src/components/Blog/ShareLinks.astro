@@ -1,0 +1,157 @@
+---
+/**
+ * Share row at the end of a blog post. X, Facebook and LinkedIn have share
+ * URLs (plain links, no JS). Instagram has none: that button opens the native
+ * share sheet (where Instagram lives on phones) and falls back to copying the
+ * link on desktop.
+ */
+interface Props {
+	url: string;
+	title: string;
+}
+
+const { url, title } = Astro.props;
+const u = encodeURIComponent(url);
+const text = encodeURIComponent(title);
+
+// Inline brand glyphs (24×24): the site's Unicons font isn't loaded, so
+// `uil-*` icon classes render blank.
+const ICONS = {
+	x: '<path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>',
+	facebook:
+		'<path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.5V11H7v4h2.5v7h4v-7H17l.5-4h-4V8.6c0-.4.2-.6.5-.6Z"/>',
+	linkedin:
+		'<path fill="currentColor" d="M5 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z"/>',
+	instagram:
+		'<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>',
+};
+
+const links = [
+	{ label: 'X (Twitter)', href: `https://x.com/intent/post?url=${u}&text=${text}`, icon: ICONS.x },
+	{
+		label: 'Facebook',
+		href: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+		icon: ICONS.facebook,
+	},
+	{
+		label: 'LinkedIn',
+		href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+		icon: ICONS.linkedin,
+	},
+];
+---
+
+<aside class="share" aria-labelledby="share-title">
+	<h2 id="share-title" class="share__title">Share this post</h2>
+	<div class="share__buttons">
+		{
+			links.map((l) => (
+				<a
+					class="share__btn"
+					href={l.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`Share on ${l.label} (opens in a new tab)`}
+				>
+					<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" set:html={l.icon} />
+					<span>{l.label}</span>
+				</a>
+			))
+		}
+		<button type="button" class="share__btn" data-share-native data-url={url} data-title={title}>
+			<svg
+				viewBox="0 0 24 24"
+				width="16"
+				height="16"
+				aria-hidden="true"
+				set:html={ICONS.instagram}
+			/>
+			<span>Instagram</span>
+		</button>
+	</div>
+	<span class="share__status" role="status" aria-live="polite"></span>
+</aside>
+
+<script>
+	// Delegated: survives ClientRouter swaps without re-binding.
+	document.addEventListener('click', async (e) => {
+		const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-share-native]');
+		if (!btn) return;
+		const { url = location.href, title = document.title } = btn.dataset;
+		const status = btn.closest('.share')?.querySelector('.share__status');
+		if (navigator.share) {
+			try {
+				await navigator.share({ url, title });
+			} catch {
+				/* user closed the sheet */
+			}
+			return;
+		}
+		await navigator.clipboard.writeText(url);
+		if (status) status.textContent = 'Link copied. Paste it in your Instagram story or bio.';
+	});
+</script>
+
+<style>
+	.share {
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid color-mix(in srgb, var(--title-color) 15%, transparent);
+	}
+	/* the post layout styles every h2 like a section heading; reset it */
+	.share__title {
+		margin: 0 0 1rem;
+		padding: 0;
+		border: 0;
+		font-family: 'Share Tech Mono', monospace;
+		font-size: var(--small-font-size);
+		font-weight: 400;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--text-color-light);
+	}
+	.share__buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.share__btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.5rem 1rem;
+		border: 1px solid color-mix(in srgb, var(--title-color) 22%, transparent);
+		border-radius: var(--radius-pill, 999px);
+		background: none;
+		color: var(--title-color);
+		font: inherit;
+		font-size: var(--small-font-size);
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			background-color 160ms ease,
+			color 160ms ease,
+			border-color 160ms ease;
+	}
+	.share__btn:hover,
+	.share__btn:focus-visible {
+		background: var(--first-color-deep, var(--first-color));
+		border-color: transparent;
+		color: #fff;
+	}
+	.share__btn svg {
+		flex-shrink: 0;
+	}
+	.share__status {
+		display: block;
+		min-height: 1.5em;
+		margin-top: 0.75rem;
+		font-size: var(--smaller-font-size);
+		color: var(--text-color-light);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.share__btn {
+			transition: none;
+		}
+	}
+</style>

@@ -1,0 +1,404 @@
+{
+	"404": {
+		"title": "Page not found",
+		"description": "This address doesn't lead anywhere. The page may have moved, or the link has a typo.",
+		"home-link": "Back to home",
+		"back": "Go back",
+		"stamp": "Address unknown"
+	},
+	"about": {
+		"page-title": "About | Juan Felipe Rada",
+		"hero": {
+			"title": "About",
+			"summary": "Brazil-based multidisciplinary humanist exploring the connections between the humanities, design, and code."
+		},
+		"moodboard": {
+			"title": "Moodboard",
+			"section-label": "My room",
+			"label": "A few things from my room",
+			"portrait-alt": "Digital illustration of Juan Felipe Rada",
+			"moai": {
+				"label": "A moai from my room",
+				"caption": "A small stone Moai, kept close among the things that make my room feel like mine."
+			},
+			"type": {
+				"label": "Typography specimen poster",
+				"caption": "A specimen poster for the typefaces I keep coming back to."
+			},
+			"bibs": {
+				"label": "Race bib collection",
+				"caption": "Each bib marks a race, a route, and a finish line."
+			},
+			"quote": {
+				"label": "A note about my work and writing",
+				"work": "I work as a UI/UX developer in telecommunications, paying attention to the small interface details that shape people’s experience. Across different technology sectors, I try to bring a human touch to development.",
+				"writing": "I also write. My opinions are personal, shaped by an intimate point of view."
+			},
+			"cv": "View CV"
+		},
+		"publications": {
+			"title": "Publications",
+			"read-all": "Read all my writing",
+			"archive-link": "Archived Issuu source",
+			"by-author": "By Juan Felipe Rada",
+			"co-author": "Co-authored by Juan Felipe Rada Arias",
+			"poem-credit": "Poem by Juan Felipe Rada Arias · 23rd edition, p. 46 · 48-page archive copy",
+			"types": {
+				"pdf": "PDF publication",
+				"bulletin": "Peace bulletin",
+				"thesis": "Undergraduate thesis",
+				"magazine-poem": "Poem · Pasá la Voz magazine"
+			},
+			"full-pdf": "Read the full PDF"
+		},
+		"fun-facts": {
+			"title": "Fun facts",
+			"posters": {
+				"title": "My first design jobs",
+				"description": "When I started a design course, these posters were among my first assignments: SAMCRO, my cat, reimagined in a different art movement each time.",
+				"art-deco": {
+					"title": "Art déco",
+					"alt": "Art déco poster of SAMCRO, my cat, designed by me"
+				},
+				"constructivism": {
+					"title": "Constructivism",
+					"alt": "Constructivist poster of SAMCRO, my cat, designed by me"
+				},
+				"japonism": {
+					"title": "Japonism",
+					"alt": "Japonism poster of SAMCRO, my cat, designed by me"
+				},
+				"psychedelia": {
+					"title": "Psychedelia",
+					"alt": "Psychedelia poster of SAMCRO, my cat, designed by me"
+				}
+			},
+			"spark": {
+				"title": "Spark AR filters",
+				"description": "I built Instagram AR filters with Meta's Spark AR while working with Wibx. ",
+				"removed-link": "Meta removed the program in January 2025",
+				"description-end": ", and the live filters went down with it. This work used to live on its own project page — it now lives here.",
+				"filters": {
+					"1": "Filter 1 preview",
+					"2": "Filter 2 preview",
+					"3": "Filter 3 preview",
+					"4": "Filter 4 preview"
+				}
+			},
+			"pottery": {
+				"title": "Pottery",
+				"description": "A few pieces I made by hand: bowls, vases and a stacked vessel, left with the raw texture of the clay.",
+				"alt": "Handmade dark clay bowls and vases on a wooden table in the sun"
+			}
+		}
+	},
+	"blog": {
+		"empty": "No post exists"
+	},
+	"contact": {
+		"title": "Contact details",
+		"close": "Close",
+		"to": "To:",
+		"from": "From:",
+		"subject": "Subject:",
+		"name-placeholder": "Your name",
+		"email-placeholder": "you@mail.com",
+		"default-subject": "Let’s work together",
+		"message-placeholder": "Write your message here…",
+		"send": "Send"
+	},
+	"credits": {
+		"page-title": "Credits & acknowledgments | Juan Felipe Rada",
+		"title": "Credits & acknowledgments",
+		"intro": "This portfolio stands on other people's work. Here is every third-party tool, service and typeface it uses: what each one does on this site, whether it touches your browser, and the license it's used under.",
+		"all-rights": "All rights reserved",
+		"personal-use": "Personal use",
+		"groups": {
+			"browser": {
+				"title": "Loaded in your browser",
+				"lead": "While you browse, your browser downloads these from their own servers. Like any web request, those servers can see your IP address."
+			},
+			"contact": {
+				"title": "When you contact me",
+				"lead": "Only used if you send the contact form. Nothing is sent until you press Send."
+			},
+			"hosting": {
+				"title": "Hosting",
+				"lead": "Where the site and blog are served from."
+			},
+			"type": {
+				"title": "Typefaces",
+				"lead": "Self-hosted fonts, served from this site rather than a third party."
+			},
+			"art": {
+				"title": "Illustration",
+				"lead": "Original artwork drawn for this site."
+			},
+			"coauthors": {
+				"title": "Co-authors",
+				"lead": "AI coding assistants that worked on this site with me. I reviewed and shipped every change."
+			},
+			"build": {
+				"title": "Built with",
+				"lead": "These run only when the site is built. Their code is not sent to your browser."
+			},
+			"own": {
+				"title": "This site's own licenses",
+				"lead": "How you may reuse this site's code and writing."
+			}
+		},
+		"own": {
+			"code": "Source code",
+			"posts": "Blog posts"
+		},
+		"items": {
+			"google-fonts": "Serves Poppins (body text), Newsreader (blog poems) and the display faces on the About type poster.",
+			"devicon": "Technology logos in the skills and case-study lists, delivered by the jsDelivr CDN.",
+			"astro-router": "A small script that makes page-to-page navigation smooth (view transitions).",
+			"formsubmit": "Receives the contact form and forwards it to my inbox. It sees only what you type in the form.",
+			"cloudflare": "Serves radapls.com and blog.radapls.com.",
+			"gatwick": "The headings typeface, by Pangram Pangram. Used under its personal-use license on this non-commercial portfolio.",
+			"mahui-duque": "The portrait and the hand-drawn icons, drawn by Mahui Duque for this site. All rights belong to Mahui Duque.",
+			"claude": "Co-wrote code for this site: layouts, components, translations and the credits page itself.",
+			"codex": "Co-wrote code for this site alongside me.",
+			"astro": "The framework that turns the pages, posts and case studies into a static site.",
+			"typescript": "Type checking for the site's code.",
+			"sharp": "Resizes and compresses images and animations during the build.",
+			"critters": "Inlines the CSS each page needs first, so it renders faster.",
+			"dev-tools": "Code formatting, SVG optimization, build cleanup and end-to-end tests.",
+			"code": "You may reuse and modify it, as long as anything you publish with it is also open source under the same license.",
+			"posts": "You may share and adapt them with credit, under the same license.",
+			"wcag": "This site aims to meet WCAG 2.1 Level AA accessibility guidelines. The badge links to the W3C's explanation of that claim."
+		}
+	},
+	"cta": {
+		"title": "Have a new project in mind?",
+		"subtitle": "Contact me now!",
+		"button": "Contact Me"
+	},
+	"experience": {
+		"next": "Next experience",
+		"previous": "Previous experience",
+		"cta": "Want to be the next?",
+		"timeline": "Timeline",
+		"tabs": {
+			"work": "Work",
+			"education": "Education"
+		},
+		"items": {
+			"icesi": {
+				"role": "Master in Digital Business Strategy",
+				"period": "2021 - 2022"
+			},
+			"javeriana": {
+				"role": "Political Science",
+				"period": "2014 - 2019"
+			},
+			"ericsson": {
+				"role": "UI/UX Developer",
+				"period": "Oct 2025 - Present"
+			},
+			"wibx": {
+				"role": "FrontEnd Developer",
+				"period": "Jan 2022 - Oct 2025"
+			},
+			"birdi": {
+				"role": "FrontEnd Developer",
+				"period": "May 2023 - Jan 2025"
+			},
+			"iei": {
+				"role": "Social Researcher",
+				"period": "Jun 2020 - Dec 2021"
+			},
+			"alcaldia": {
+				"role": "Delivery Unit Member",
+				"period": "Mar 2019 - Dec 2019"
+			},
+			"moe": {
+				"role": "Research Assistant",
+				"period": "Jan 2018 - Jul 2018"
+			}
+		}
+	},
+	"footer": {
+		"since": "Since 1997",
+		"credits": "Credits",
+		"projects": "Projects",
+		"contact-me": "Contact me"
+	},
+	"header": {
+		"cases": {
+			"wibx": {
+				"role": "Frontend · Product platform",
+				"alt": "Wibx product interface"
+			},
+			"ericsson": {
+				"role": "UI/UX · Telecom",
+				"alt": "Ericsson logo"
+			},
+			"birdi": {
+				"role": "Frontend · Healthcare",
+				"alt": "BirdiRx product interface"
+			}
+		},
+		"about": "About",
+		"back-to-portfolio": "Back to portfolio",
+		"blog": "Blog",
+		"close-menu": "Close menu",
+		"contact": "Contact",
+		"client-work": "Client Work",
+		"featured-cases": "Featured case studies",
+		"all-experiences": "All experiences",
+		"navigation": "Explore",
+		"open-menu": "Open menu",
+		"social-links": "Find me online",
+		"menu-intro": "UX/UI Developer, political scientist, and digital business strategist."
+	},
+	"hobbies": {
+		"title": "Hobbies",
+		"poetry": {
+			"title": "Poetry",
+			"label": "Poetry project"
+		},
+		"pottery": {
+			"title": "Pottery",
+			"label": "Pottery project"
+		},
+		"sewing": {
+			"title": "Sewing",
+			"label": "Sewing project"
+		}
+	},
+	"home": {
+		"about-link": "About Me",
+		"social": {
+			"github": "GitHub profile",
+			"linkedin": "LinkedIn profile"
+		},
+		"titles": {
+			"play": "Start the rotating title board",
+			"1": "Curious Coder",
+			"2": "Political Scientist",
+			"3": "Digital Business Strategist",
+			"4": "Poet?",
+			"5": "Runner?"
+		},
+		"aka": "aka"
+	},
+	"portfolio": {
+		"title": "Projects",
+		"cunctum-ui": {
+			"title": "Cunctum UI",
+			"description": "An Open Source Design system for Cunctae.com"
+		},
+		"roulette-runner": {
+			"title": "Roulette Runner",
+			"description": "Win your next run distance!. Project in Monkey C for Garmin Devices"
+		},
+		"space-invaders": {
+			"title": "Space Invaders",
+			"description": "Space Invaders project created with JavaScript and HTML Canvas"
+		}
+	},
+	"scrollup": {
+		"label": "Scroll to top"
+	},
+	"skills": {
+		"title": "Skills"
+	},
+	"slider": {
+		"label": "Project screenshots",
+		"enlarged": "Enlarged screenshot",
+		"previous": "Previous image",
+		"next": "Next image",
+		"wibx": {
+			"landing": "Landing experience",
+			"token-dashboard": "Token dashboard",
+			"wallet": "Wallet overview",
+			"marketplace": "Marketplace view",
+			"office": "A corner of the Wibx office",
+			"coin": "The Wibx coin on the office wall"
+		},
+		"birdi": {
+			"medicine-cabinet": "Medicine Cabinet redesign",
+			"family-account": "Family Account launch",
+			"subscription": "Subscription program",
+			"payment-history": "Payment history redesign"
+		},
+		"ericsson": {
+			"campus": "The Ericsson campus in Brazil, 70 years of production",
+			"breakfast": "Breakfast with the team",
+			"team": "The team at the office",
+			"dinner": "Team dinner"
+		},
+		"iei": {
+			"mapping": "Social cartography workshop with community leaders in Santander de Quilichao",
+			"presentation": "Presenting at a USAID Nuestra Tierra Próspera program session",
+			"fieldwork": "Fieldwork session with community partners"
+		}
+	},
+	"thanks": {
+		"title": "Thank You!",
+		"description": "Your message is on its way. I usually reply within a couple of days.",
+		"home-link": "Go Back to Home",
+		"page-title": "Juan Felipe Rada | Thanks!"
+	},
+	"theme": {
+		"toggle-label": "Theme switch color"
+	},
+	"i18n": {
+		"language": "Language"
+	},
+	"case-studies": {
+		"index": {
+			"my-experience": "My experience",
+			"timeline": "Timeline",
+			"intro": "A selection of teams, organizations, and projects I’ve worked with.",
+			"explore": "Explore experience",
+			"connect": "Connect with me",
+			"page-title": "Juan Felipe Rada | My experience"
+		},
+		"back-to-all": "Case Study",
+		"ericsson": {
+			"summary": "UI/UX development across two key telecom projects."
+		},
+		"wibx": {
+			"summary": "First role after my career change: the company's first design system, modules like SmartForms, AR filters, back-office tooling and landing pages."
+		},
+		"birdi": {
+			"summary": "US healthcare frontend: my first English-language project, from zero to HIPAA fluency."
+		},
+		"nt": {
+			"summary": "Frontend development embedded in client teams across Latin America, most notably BirdiRx."
+		},
+		"iei": {
+			"summary": "Social research on intercultural education and community development across the Pacific region."
+		},
+		"alcaldia": {
+			"summary": "Delivery Unit member tracking the city's development plan and flagship projects."
+		},
+		"moe": {
+			"summary": "Electoral observation research for transparency and citizen oversight of democracy."
+		}
+	},
+	"education": {
+		"back-to-all": "Education"
+	},
+	"gallery": {
+		"title": "Projects"
+	},
+	"stamps": {
+		"title": "You found a stamp!",
+		"progress": "{count} of {total} stamps collected",
+		"done-title": "Collection complete",
+		"done-text": "You've visited every corner of the site — even the ones most people never see. Thanks for exploring.",
+		"close": "Close",
+		"items": {
+			"lost": "Lost",
+			"delivered": "Delivered",
+			"credits": "Credits",
+			"cv": "CV",
+			"about": "About"
+		}
+	}
+}

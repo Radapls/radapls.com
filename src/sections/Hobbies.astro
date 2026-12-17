@@ -8,56 +8,27 @@ import { useTranslations, type Lang } from 'src/i18n';
 const t = useTranslations(Astro.currentLocale as Lang);
 ---
 
-<!--==================== HOBBIES ====================-->
+{/*==================== HOBBIES ====================*/}
 <section class="services section" id="Services">
 	<h2 class="section__title">
 		👨🏼‍🎨
-		{
-			t({
-				en: 'Hobbies',
-				es: 'Pasatiempos',
-				'pt-br': 'Passatempos',
-			})
-		}
+		{t('hobbies.title')}
 	</h2>
-	<span class="section__subtitle">
-		{
-			t({
-				en: 'Some things outside work!',
-				es: '¡Algunas cosas fuera del trabajo!',
-				'pt-br': 'Algumas coisas fora do trabalho!',
-			})
-		}
-	</span>
-	<div class="services__container container grid">
+	<div class="container layout-auto-grid">
 		<HobbyCard
-			title={t({
-				en: 'Pottery',
-				es: 'Cerámica',
-				'pt-br': 'Cerâmica',
-			})}
+			title={t('hobbies.pottery.title')}
 			image={Pottery}
-			alt="Pottery Project"
+			alt={t('hobbies.pottery.label')}
 		/>
 
-		<HobbyCard
-			title={t({
-				en: 'Sewing',
-				es: 'Costura',
-				'pt-br': 'Costura',
-			})}
-			image={Sewing}
-			alt="Sewing Project"
-		/>
+		<HobbyCard title={t('hobbies.sewing.title')} image={Sewing} alt={t('hobbies.sewing.label')} />
 
-		<HobbyCard
-			title={t({
-				en: 'Poetry',
-				es: 'Poesía',
-				'pt-br': 'Poesia',
-			})}
-			image={Poetry}
-			alt="Poetry Project"
-		/>
+		<HobbyCard title={t('hobbies.poetry.title')} image={Poetry} alt={t('hobbies.poetry.label')} />
 	</div>
 </section>
+
+<style>
+	#Services {
+		--layout-card-min: 15rem;
+	}
+</style>

@@ -1,96 +1,110 @@
 ---
-import Logo from '@assets/img/JFR.webp';
-import { Image } from 'astro:assets';
+import Logo from '@assets/img/JFRA.svg';
 import type { BrandType } from 'src/types/variants';
+import { BLOG_URL, GITHUB, GLOBAL_EMAIL, LINKEDIN } from 'src/consts';
 import { useTranslations, type Lang } from 'src/i18n';
-
-const t = useTranslations(Astro.currentLocale as Lang);
 
 interface Props {
 	variant?: BrandType;
 }
+
+const t = useTranslations(Astro.currentLocale as Lang);
+
+// Same personal projects as the homepage gallery / portfolio section.
+const projects = [
+	{ title: t('portfolio.roulette-runner.title'), href: 'https://github.com/Radapls/roulette' },
+	{ title: t('portfolio.cunctum-ui.title'), href: 'https://cunctae.github.io/cunctum-ui/' },
+	{ title: t('portfolio.space-invaders.title'), href: 'https://radapls.github.io/space-invaders/' },
+];
+const external = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
 <footer class="footer__bg">
-	<div class="footer__container">
-		<div class="footer__brand-container">
-			<Image
+	<div class="footer__container container">
+		<div class="footer__brand">
+			<Logo
 				class="brand-image"
-				src={Logo}
-				alt="Logo Juan Felipe Rada"
-				draggable="false"
+				role="img"
+				aria-label="Logo Juan Felipe Rada"
 				height={30}
 				width={30}
 			/>
-			<h6 class="footer__title">
-				<span>
-					&copy; {new Date().getFullYear() + ' '}
-				</span>
-				Juan Felipe Rada
-			</h6>
+			<p class="footer__title">{t('footer.since')}</p>
 		</div>
+
+		<nav class="footer__col" aria-labelledby="footer-explore">
+			<h2 id="footer-explore">{t('header.navigation')}</h2>
+			<a href="/about">{t('header.about')}</a>
+			<a href="/case-studies/">{t('header.client-work')}</a>
+			<a href="/blog/" data-blog-link data-blog-url={BLOG_URL}>{t('header.blog')}</a>
+			<a href="/credits">{t('footer.credits')}</a>
+		</nav>
+
+		<nav class="footer__col" aria-labelledby="footer-projects">
+			<h2 id="footer-projects">{t('footer.projects')}</h2>
+			{
+				projects.map((p) => (
+					<a href={p.href} {...external}>
+						{p.title}
+					</a>
+				))
+			}
+		</nav>
+
+		<nav class="footer__col" aria-labelledby="footer-contact">
+			<h2 id="footer-contact">{t('header.contact')}</h2>
+			{/* opens the contact drawer; plain mailto where the drawer isn't rendered (/thanks) */}
+			<a href={`mailto:${GLOBAL_EMAIL}`} data-contact-open>{t('footer.contact-me')}</a>
+			<a href={LINKEDIN} {...external}>LinkedIn</a>
+			<a href={GITHUB} {...external}>GitHub</a>
+		</nav>
 	</div>
-	<p class="licenses">
-		{
-			t({
-				en: 'Posts:',
-				es: 'Publicaciones:',
-				'pt-br': 'Publicações:',
-			})
-		}
-		<a href="https://creativecommons.org/licenses/by-sa/4.0/" aria-label="Posts license type link"
-			>CC-BY-SA</a
-		> |
-		{
-			t({
-				en: 'Source code:',
-				es: 'Código fuente:',
-				'pt-br': 'Código fonte:',
-			})
-		}
-		<a
-			href="https://github.com/Radapls/radapls.github.io/blob/main/LICENSE"
-			aria-label="Source code license type link"
-		>
-			AGPL-3.0
-		</a>
-	</p>
 </footer>
 
 <style>
-	.footer__container {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 3rem;
-	}
-
 	.footer__bg {
 		padding: 3rem 0;
 		position: relative;
+		border-top: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
 	}
-
-	.footer__title {
-		font-size: var(--normal-font-size);
-		display: inline;
-		color: var(--text-color);
+	.footer__container {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		gap: 2rem;
 	}
-	span {
-		font-weight: var(--font-medium);
-	}
-
-	.footer__brand-container {
+	.footer__brand {
 		display: flex;
 		align-items: center;
+		align-self: start;
 		gap: 0.5rem;
 	}
-
-	.licenses {
-		text-align: center;
-		font-size: var(--small-font-size);
+	.footer__title {
+		font-family: var(--title-font);
+		font-weight: var(--font-semi-bold);
+		font-size: var(--normal-font-size);
+		color: var(--text-color);
 	}
-
-	:global(.dark) .brand-image {
-		filter: grayscale(1) contrast(0.5) brightness(3.5);
+	.footer__col {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
+	.footer__col h2 {
+		margin-bottom: 0.25rem;
+		color: var(--title-color);
+		font-size: var(--small-font-size);
+		font-weight: var(--font-semi-bold);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+	.footer__col a {
+		color: var(--text-color);
+		font-size: var(--small-font-size);
+		text-decoration: none;
+	}
+	.footer__col a:hover,
+	.footer__col a:focus-visible {
+		color: var(--first-color);
 	}
 </style>

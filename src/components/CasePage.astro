@@ -1,0 +1,193 @@
+---
+import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import WorkLayout from '@layouts/WorkLayout.astro';
+import { DEFAULT_LOCALE, useTranslations, type Lang } from 'src/i18n';
+
+interface Props {
+	post: any;
+	backHref: string;
+	backLabelKey: string;
+}
+
+const { post, backHref, backLabelKey } = Astro.props;
+
+const LOCALES = [DEFAULT_LOCALE, 'es', 'pt-br'];
+const labelForLocale = (locale: string) => useTranslations(locale as Lang)(backLabelKey);
+
+const id = post.id.replace(/^en\//, '');
+// Role · dates under the chip, from the same keys as the home timeline.
+const factsFor = (locale: string) => {
+	const t = useTranslations(locale as Lang);
+	return [t(`experience.items.${id}.role`), t(`experience.items.${id}.period`)];
+};
+const all = await getCollection('experience');
+
+const variants = (
+	await Promise.all(
+		LOCALES.map(async (loc) => {
+			const entry = loc === DEFAULT_LOCALE ? post : all.find((p) => p.id === `${loc}/${id}`);
+			if (!entry) return null; // missing translation falls back to default locale
+			const { Content } = await render(entry);
+			return { loc, Content, data: entry.data };
+		}),
+	)
+).filter((v) => v !== null);
+
+const { title, description, variant, video } = post.data;
+// Banner renders ≤300px tall — cap raster gifs/webps instead of shipping the original.
+const gif = post.data.gif;
+const gifSrc =
+	gif && gif.format !== 'svg'
+		? (await getImage({ src: gif, height: 600, format: 'webp', quality: 65 })).src
+		: gif?.src;
+const bannerSrc =
+	variant === 'iei'
+		? '/iei-entrance.svg'
+		: variant === 'moe'
+			? '/moe-entrance.svg'
+			: variant === 'alcaldia'
+				? '/alcaldia-entrance.svg'
+				: variant === 'ericsson'
+					? '/ericsson-entrance.svg'
+					: gifSrc;
+---
+
+<WorkLayout {variant} {title} {description} noLinks>
+	<div
+		class:list={[
+			'animated-image',
+			{ 'animated-image--spaced': ['iei', 'moe', 'alcaldia', 'ericsson'].includes(variant) },
+		]}
+	>
+		{
+			video ? (
+				<video src={video} poster={bannerSrc} autoplay loop muted playsinline aria-hidden="true" />
+			) : (
+				<img alt="" src={bannerSrc} draggable="false" />
+			)
+		}
+	</div>
+	{
+		variants.map(({ loc, Content, data }) => (
+			<div
+				class:list={['case-locale', { 'is-active': loc === DEFAULT_LOCALE }]}
+				data-locale={loc}
+				data-title={data.title}
+				data-description={data.description}
+			>
+				<a class="case-studies-back" href={backHref}>
+					<span class="case-studies-back__wrapper">{labelForLocale(loc)}</span>
+				</a>
+				<p class="case-facts">
+					{factsFor(loc).map((fact) => (
+						<span>{fact}</span>
+					))}
+				</p>
+				<Content />
+			</div>
+		))
+	}
+</WorkLayout>
+
+<script>
+	// MDX bodies aren't in the i18n dict swap — whole pre-rendered variants
+	// are in the DOM; show the one matching the active locale.
+	function applyCaseLocale(lang: string) {
+		document.querySelectorAll<HTMLElement>('.case-locale').forEach((el) => {
+			const active = el.dataset.locale === lang;
+			el.classList.toggle('is-active', active);
+			if (active) {
+				document.title = el.dataset.title || document.title;
+				document
+					.querySelector('meta[name="description"]')
+					?.setAttribute('content', el.dataset.description || '');
+			}
+		});
+	}
+	const stored = localStorage.getItem('lang');
+	if (stored) applyCaseLocale(stored);
+	// i18n-client dispatches on window — document listeners never see it.
+	window.addEventListener('locale-change', (e) => applyCaseLocale((e as CustomEvent).detail));
+</script>
+
+<style>
+	.animated-image {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.animated-image--spaced {
+		padding-block-end: 2rem;
+	}
+
+	.animated-image > img,
+	.animated-image > video {
+		max-width: 100%;
+		max-height: 300px;
+		height: auto;
+		width: auto;
+	}
+	.case-studies-back {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: fit-content;
+		margin: 0 auto 0.5rem;
+		padding: 0.35rem 0.55rem;
+		border: 3px double var(--first-color);
+		border-radius: 0;
+		background: color-mix(in srgb, var(--first-color) 12%, var(--container-color));
+		color: var(--tag-fg, var(--first-color));
+		font-family: var(--title-font);
+		font-size: max(0.72em, 0.9vw);
+		font-weight: 600;
+		line-height: 1em;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		text-decoration: none;
+		text-align: center;
+		transition: color 160ms ease;
+	}
+	.case-studies-back:hover {
+		color: var(--title-color);
+	}
+
+	.case-facts {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.25rem 0.75rem;
+		margin: 0.75rem 0 0;
+		font-family: 'Share Tech Mono', monospace;
+		font-size: var(--small-font-size);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--text-color-light);
+	}
+	.case-facts span + span::before {
+		content: '·';
+		margin-inline-end: 0.75rem;
+		color: var(--first-color);
+	}
+	/* the facts sit between chip and title: pull the title up to them */
+	.case-facts + :global(h1) {
+		margin-block-start: 0.4em;
+	}
+
+	.case-locale {
+		display: none;
+	}
+	.case-locale.is-active {
+		display: block;
+	}
+	/* Ericsson bars are official black; white on the dark page. */
+	:global(.dark) .animated-image > img[src='/ericsson-entrance.svg'] {
+		filter: invert(1);
+	}
+	/* IEI is multicolor with a dark navy piece: solid white silhouette in
+	   dark mode, same treatment as its header co-brand logo. */
+	:global(.dark) .animated-image > img[src='/iei-entrance.svg'] {
+		filter: brightness(0) invert(1);
+	}
+</style>

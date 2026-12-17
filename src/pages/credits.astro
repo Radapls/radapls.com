@@ -1,0 +1,362 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import OflBadge from '@assets/img/license-ofl.svg';
+import MitBadge from '@assets/img/license-mit.svg';
+import ApacheBadge from '@assets/img/license-apache.svg';
+import AgplBadge from '@assets/img/license-agpl.svg';
+import CcBadge from '@assets/img/license-cc-by-sa.svg';
+import WcagBadge from '@assets/img/wcag21-aa-blue.svg';
+import ClaudeLogo from '@assets/img/logos/claude.svg';
+import OpenAiLogo from '@assets/img/logos/openai.svg';
+import { DEFAULT_LOCALE, useTranslations } from 'src/i18n';
+
+const locale = DEFAULT_LOCALE;
+const t = useTranslations(locale);
+
+type Item = {
+	id: string;
+	name: string;
+	href: string;
+	license?: string;
+	licenseHref?: string;
+	/** inline brand mark (Simple Icons, CC0), shown before the name */
+	Logo?: typeof ClaudeLogo;
+};
+
+const MIT = 'https://opensource.org/license/mit';
+const APACHE = 'https://www.apache.org/licenses/LICENSE-2.0';
+const OFL = 'https://openfontlicense.org/';
+const AGPL = 'https://github.com/Radapls/radapls.github.io/blob/main/LICENSE';
+const CC_BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
+const WCAG = 'https://www.w3.org/WAI/WCAG2AA-Conformance';
+
+// 88x31 badge per license link. OFL's is the official logo; MIT and
+// Apache have no license logo (only org trademarks), so those are plain text.
+const badges: Record<string, ImageMetadata> = {
+	[OFL]: OflBadge,
+	[MIT]: MitBadge,
+	[APACHE]: ApacheBadge,
+	[AGPL]: AgplBadge,
+	[CC_BY_SA]: CcBadge,
+	[WCAG]: WcagBadge,
+};
+
+// Grouped by what a visitor cares about: what touches their browser first,
+// build-time tooling last. Descriptions live in credits.items.<id>.
+const groups: { id: string; items: Item[] }[] = [
+	{
+		id: 'browser',
+		items: [
+			{
+				id: 'google-fonts',
+				name: 'Google Fonts',
+				href: 'https://fonts.google.com/',
+				license: 'OFL 1.1',
+				licenseHref: OFL,
+			},
+			{
+				id: 'devicon',
+				name: 'Devicon · jsDelivr',
+				href: 'https://devicon.dev/',
+				license: 'MIT',
+				licenseHref: MIT,
+			},
+			{
+				id: 'astro-router',
+				name: 'Astro',
+				href: 'https://astro.build/',
+				license: 'MIT',
+				licenseHref: MIT,
+			},
+		],
+	},
+	{
+		id: 'contact',
+		items: [{ id: 'formsubmit', name: 'FormSubmit', href: 'https://formsubmit.co/' }],
+	},
+	{
+		id: 'hosting',
+		items: [
+			{ id: 'cloudflare', name: 'Cloudflare Workers', href: 'https://workers.cloudflare.com/' },
+		],
+	},
+	{
+		id: 'type',
+		items: [
+			{
+				id: 'gatwick',
+				name: 'PP Gatwick',
+				href: 'https://pangrampangram.com/products/gatwick',
+				license: t('credits.personal-use'),
+			},
+		],
+	},
+	{
+		id: 'art',
+		items: [
+			{
+				id: 'mahui-duque',
+				name: 'Mahui Duque',
+				href: 'https://mahuiduque.com/',
+				license: t('credits.all-rights'),
+			},
+		],
+	},
+	{
+		id: 'coauthors',
+		items: [
+			{
+				id: 'claude',
+				name: 'Claude · Anthropic',
+				href: 'https://www.anthropic.com/claude',
+				Logo: ClaudeLogo,
+			},
+			{ id: 'codex', name: 'Codex · OpenAI', href: 'https://openai.com/codex/', Logo: OpenAiLogo },
+		],
+	},
+	{
+		id: 'build',
+		items: [
+			{
+				id: 'astro',
+				name: 'Astro + MDX, RSS, Sitemap',
+				href: 'https://astro.build/',
+				license: 'MIT',
+				licenseHref: MIT,
+			},
+			{
+				id: 'typescript',
+				name: 'TypeScript',
+				href: 'https://www.typescriptlang.org/',
+				license: 'Apache-2.0',
+				licenseHref: APACHE,
+			},
+			{
+				id: 'sharp',
+				name: 'Sharp',
+				href: 'https://sharp.pixelplumbing.com/',
+				license: 'Apache-2.0',
+				licenseHref: APACHE,
+			},
+			{
+				id: 'critters',
+				name: 'astro-critters',
+				href: 'https://www.npmjs.com/package/astro-critters',
+				license: 'CC0 1.0',
+				licenseHref: 'https://creativecommons.org/publicdomain/zero/1.0/',
+			},
+			{
+				id: 'dev-tools',
+				name: 'Prettier · SVGO · Rimraf · Playwright',
+				href: 'https://prettier.io/',
+				license: 'MIT / ISC / Apache-2.0',
+			},
+		],
+	},
+	{
+		id: 'own',
+		items: [
+			{
+				id: 'code',
+				name: t('credits.own.code'),
+				href: 'https://github.com/Radapls/radapls.github.io',
+				license: 'AGPL-3.0',
+				licenseHref: AGPL,
+			},
+			{
+				id: 'posts',
+				name: t('credits.own.posts'),
+				href: '/blog',
+				license: 'CC BY-SA 4.0',
+				licenseHref: CC_BY_SA,
+			},
+			{
+				id: 'wcag',
+				name: 'WCAG 2.1 AA',
+				href: WCAG,
+				license: 'WCAG 2.1 Level AA',
+				licenseHref: WCAG,
+			},
+		],
+	},
+];
+
+const external = (href: string) =>
+	href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<Layout title={t('credits.page-title')} variant="radapls" stamp="credits">
+	<main class="credits section">
+		<div class="container">
+			<h1 class="section__title">{t('credits.title')}</h1>
+			<p class="credits__intro">{t('credits.intro')}</p>
+
+			{
+				groups.map((g) => (
+					<section
+						class="credits__group"
+						id={`credits-${g.id}`}
+						aria-labelledby={`credits-${g.id}-title`}
+					>
+						<h2 id={`credits-${g.id}-title`}>{t(`credits.groups.${g.id}.title`)}</h2>
+						<p class="credits__lead">{t(`credits.groups.${g.id}.lead`)}</p>
+						<ul class="credits__list">
+							{g.items.map((item) => (
+								<li class="credits__item">
+									<a class="credits__name" href={item.href} {...external(item.href)}>
+										{item.Logo && (
+											<item.Logo
+												class="credits__logo"
+												width="1.1em"
+												height="1.1em"
+												fill={item.id === 'claude' ? '#d97757' : 'currentColor'}
+												aria-hidden="true"
+											/>
+										)}
+										{item.name}
+									</a>
+									<p class="credits__what">{t(`credits.items.${item.id}`)}</p>
+									{item.license &&
+										(item.licenseHref && badges[item.licenseHref] ? (
+											<a
+												class="credits__badge"
+												href={item.licenseHref}
+												{...external(item.licenseHref)}
+											>
+												<Image
+													src={badges[item.licenseHref]}
+													alt={item.license}
+													width={88}
+													height={31}
+													loading="lazy"
+												/>
+											</a>
+										) : item.licenseHref ? (
+											<a
+												class="credits__license"
+												href={item.licenseHref}
+												{...external(item.licenseHref)}
+											>
+												{item.license}
+											</a>
+										) : (
+											<span class="credits__license">{item.license}</span>
+										))}
+								</li>
+							))}
+						</ul>
+					</section>
+				))
+			}
+		</div>
+	</main>
+</Layout>
+
+<style>
+	.credits {
+		min-height: 70vh;
+		padding-block: 3rem 5rem;
+	}
+	.credits__intro {
+		max-width: 44rem;
+		margin: 0 auto 2.5rem;
+		color: var(--text-color);
+		line-height: 1.7;
+		text-align: center;
+	}
+	.credits__group {
+		max-width: 48rem;
+		margin: 0 auto 1.5rem;
+		padding: 1.5rem;
+		background: var(--container-color);
+		border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-sm);
+		scroll-margin-top: 6rem;
+	}
+	.credits__group h2 {
+		color: var(--title-color);
+		font-size: var(--h3-font-size);
+	}
+	.credits__lead {
+		margin: 0.35rem 0 1rem;
+		color: var(--text-color-light);
+		font-size: var(--small-font-size);
+		line-height: 1.6;
+	}
+
+	.credits__list {
+		padding: 0;
+		list-style: none;
+	}
+	/* text column (name, then what it does here) + a license column, centered beside both lines */
+	.credits__item {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 0.15rem 1rem;
+		padding-block: 0.75rem;
+		border-top: 1px solid color-mix(in srgb, var(--text-color) 10%, transparent);
+	}
+	.credits__name {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		justify-self: start;
+		color: var(--first-color);
+		font-weight: var(--font-semi-bold);
+	}
+	/* size and fill are set on the <svg> itself (Claude in its brand
+	   orange, OpenAI in the text color), so it never renders unstyled */
+	.credits__logo {
+		flex: none;
+	}
+	.credits__what {
+		grid-column: 1;
+		grid-row: 2;
+		color: var(--text-color);
+		font-size: var(--small-font-size);
+		line-height: 1.6;
+	}
+	.credits__license {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: center;
+		padding: 0.1rem 0.55rem;
+		border-radius: var(--radius-pill);
+		background: color-mix(in srgb, var(--first-color) 10%, transparent);
+		color: var(--title-color);
+		font-family: 'Share Tech Mono', monospace;
+		font-size: var(--smaller-font-size);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	.credits__badge {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: center;
+		line-height: 0;
+	}
+	/* every badge in the same 88x31 box, whatever its artwork's shape */
+	.credits__badge img {
+		display: block;
+		width: 88px;
+		height: 31px;
+		object-fit: contain;
+		object-position: right center;
+		border-radius: 2px;
+	}
+	/* AGPL badge is red/purple art: white silhouette on the dark page. */
+	:global(.dark) .credits__badge[href$='/LICENSE'] img {
+		filter: brightness(0) invert(1);
+	}
+	.credits__badge:hover img,
+	.credits__badge:focus-visible img {
+		outline: 2px solid var(--first-color);
+		outline-offset: 2px;
+	}
+	a.credits__license:hover,
+	a.credits__license:focus-visible {
+		color: var(--first-color);
+	}
+</style>

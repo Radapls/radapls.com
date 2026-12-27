@@ -9,6 +9,10 @@ interface GalleryEntry {
 	external?: boolean;
 	/** Half-width block (2-up row, like anatolyzenkov.com's halfWidth) */
 	half?: boolean;
+	/** Full-width block at half the height */
+	short?: boolean;
+	/** Public path; blocks without one show /placeholder.svg */
+	image?: string;
 }
 
 const projects: GalleryEntry[] = [
@@ -22,20 +26,33 @@ const projects: GalleryEntry[] = [
 		link: 'https://cunctae.github.io/cunctum-ui/',
 		external: true,
 	},
+	{
+		title: t('portfolio.political-networks.title'),
+		link: 'https://redes.radapls.com',
+		external: true,
+		short: true,
+		image: '/redes-map.webp',
+	},
 ];
 
 // Personal projects only, like anatolyzenkov.com: client/job work lives
-// on /case-studies. ponytail: every block shows /placeholder.svg until real assets land —
-// add `image` (a public path) to an entry to replace it.
-const entries: (GalleryEntry & { image?: string })[] = projects;
+// on /case-studies. ponytail: blocks show /placeholder.svg until real assets land —
+// add `image` to an entry to replace it.
 ---
 
 <section class="gallery section" aria-label={t('gallery.title')}>
 	<div class="gallery__grid">
 		{
-			entries.map((entry) => (
+			projects.map((entry) => (
 				<a
-					class:list={['gallery__item', { 'gallery__item--half': entry.half }]}
+					class:list={[
+						'gallery__item',
+						{
+							'gallery__item--half': entry.half,
+							'gallery__item--short': entry.short,
+							'gallery__item--image': entry.image,
+						},
+					]}
 					href={entry.link}
 					target={entry.external ? '_blank' : undefined}
 					rel={entry.external ? 'noopener noreferrer' : undefined}
@@ -101,6 +118,21 @@ const entries: (GalleryEntry & { image?: string })[] = projects;
 		grid-column: span 3;
 		min-height: calc(50svh - 1.5rem);
 	}
+	.gallery__item--short {
+		min-height: calc(50svh - 1.5rem);
+	}
+	/* over a real picture the name sits on a pill in the corner, readable in both themes */
+	.gallery__item--image {
+		align-items: flex-start;
+		justify-content: flex-start;
+		padding: 1.25rem;
+	}
+	.gallery__item--image .gallery__name {
+		padding: 0.35rem 1.25rem;
+		border-radius: var(--radius-pill);
+		background: var(--container-color);
+		font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+	}
 	.gallery__media {
 		position: absolute;
 		inset: 0;
@@ -128,6 +160,7 @@ const entries: (GalleryEntry & { image?: string })[] = projects;
 			opacity 180ms ease,
 			transform 180ms ease;
 	}
+	.gallery__item--image .gallery__arrow,
 	.gallery__item:hover .gallery__arrow,
 	.gallery__item:focus-visible .gallery__arrow {
 		opacity: 1;

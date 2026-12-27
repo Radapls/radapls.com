@@ -3,6 +3,7 @@ import { DEFAULT_LOCALE, useTranslations } from 'src/i18n';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Layout from '@layouts/Layout.astro';
+import FolderIcon from '@assets/img/icons/folder.svg';
 import { GITHUB, LINKEDIN } from 'src/consts';
 
 const locale = DEFAULT_LOCALE;
@@ -26,6 +27,7 @@ const title = t('case-studies.index.page-title');
 	<section class="case-studies section">
 		<div class="case-studies__inner container">
 			<header class="case-studies__header">
+				<Image class="section__icon" src={FolderIcon} alt="" width={96} />
 				<p class="case-studies__eyebrow">{t('case-studies.index.timeline')}</p>
 				<h1>{t('case-studies.index.my-experience')}</h1>
 				<p class="case-studies__intro">{t('case-studies.index.intro')}</p>

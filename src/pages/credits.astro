@@ -9,6 +9,14 @@ import CcBadge from '@assets/img/license-cc-by-sa.svg';
 import WcagBadge from '@assets/img/wcag21-aa-blue.svg';
 import ClaudeLogo from '@assets/img/logos/claude.svg';
 import OpenAiLogo from '@assets/img/logos/openai.svg';
+import BrowserIcon from '@assets/img/icons/browser.svg';
+import MailIcon from '@assets/img/icons/mail.svg';
+import CloudIcon from '@assets/img/icons/cloud.svg';
+import DocumentIcon from '@assets/img/icons/document.svg';
+import IdeaIcon from '@assets/img/icons/idea.svg';
+import TeamIcon from '@assets/img/icons/team.svg';
+import GearIcon from '@assets/img/icons/gear.svg';
+import ChecklistIcon from '@assets/img/icons/checklist.svg';
 import { DEFAULT_LOCALE, useTranslations } from 'src/i18n';
 
 const locale = DEFAULT_LOCALE;
@@ -44,9 +52,10 @@ const badges: Record<string, ImageMetadata> = {
 
 // Grouped by what a visitor cares about: what touches their browser first,
 // build-time tooling last. Descriptions live in credits.items.<id>.
-const groups: { id: string; items: Item[] }[] = [
+const groups: { id: string; icon: ImageMetadata; items: Item[] }[] = [
 	{
 		id: 'browser',
+		icon: BrowserIcon,
 		items: [
 			{
 				id: 'google-fonts',
@@ -73,16 +82,19 @@ const groups: { id: string; items: Item[] }[] = [
 	},
 	{
 		id: 'contact',
+		icon: MailIcon,
 		items: [{ id: 'formsubmit', name: 'FormSubmit', href: 'https://formsubmit.co/' }],
 	},
 	{
 		id: 'hosting',
+		icon: CloudIcon,
 		items: [
 			{ id: 'cloudflare', name: 'Cloudflare Workers', href: 'https://workers.cloudflare.com/' },
 		],
 	},
 	{
 		id: 'type',
+		icon: DocumentIcon,
 		items: [
 			{
 				id: 'gatwick',
@@ -94,6 +106,7 @@ const groups: { id: string; items: Item[] }[] = [
 	},
 	{
 		id: 'art',
+		icon: IdeaIcon,
 		items: [
 			{
 				id: 'mahui-duque',
@@ -105,6 +118,7 @@ const groups: { id: string; items: Item[] }[] = [
 	},
 	{
 		id: 'coauthors',
+		icon: TeamIcon,
 		items: [
 			{
 				id: 'claude',
@@ -117,6 +131,7 @@ const groups: { id: string; items: Item[] }[] = [
 	},
 	{
 		id: 'build',
+		icon: GearIcon,
 		items: [
 			{
 				id: 'astro',
@@ -156,6 +171,7 @@ const groups: { id: string; items: Item[] }[] = [
 	},
 	{
 		id: 'own',
+		icon: ChecklistIcon,
 		items: [
 			{
 				id: 'code',
@@ -199,7 +215,10 @@ const external = (href: string) =>
 						id={`credits-${g.id}`}
 						aria-labelledby={`credits-${g.id}-title`}
 					>
-						<h2 id={`credits-${g.id}-title`}>{t(`credits.groups.${g.id}.title`)}</h2>
+						<h2 id={`credits-${g.id}-title`}>
+							<Image class="credits__icon" src={g.icon} alt="" width={96} loading="lazy" />
+							{t(`credits.groups.${g.id}.title`)}
+						</h2>
 						<p class="credits__lead">{t(`credits.groups.${g.id}.lead`)}</p>
 						<ul class="credits__list">
 							{g.items.map((item) => (
@@ -275,7 +294,16 @@ const external = (href: string) =>
 		box-shadow: var(--shadow-sm);
 		scroll-margin-top: 6rem;
 	}
+	.credits__icon {
+		flex: none;
+		width: 2.75rem;
+		height: 2.75rem;
+		object-fit: contain;
+	}
 	.credits__group h2 {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
 		color: var(--title-color);
 		font-size: var(--h3-font-size);
 	}

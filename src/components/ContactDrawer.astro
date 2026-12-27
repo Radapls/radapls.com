@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import MailIcon from '@assets/img/icons/mail.svg';
 import { useTranslations, type Lang } from 'src/i18n';
 import { GLOBAL_EMAIL, LINKEDIN, SITE_URL, WHATSAPP } from 'src/consts';
 
@@ -15,6 +17,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 	>
 		<header class="contact-drawer__head">
 			<h2 class="contact-drawer__title">
+				<Image class="contact-drawer__icon" src={MailIcon} alt="" width={48} loading="lazy" />
 				{t('contact.title')}
 			</h2>
 			<button
@@ -237,7 +240,15 @@ const t = useTranslations(Astro.currentLocale as Lang);
 		justify-content: space-between;
 		gap: 1rem;
 	}
+	.contact-drawer__icon {
+		flex: none;
+		width: 2.5rem;
+		height: auto;
+	}
 	.contact-drawer__title {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
 		color: var(--title-color);
 		font-family: var(--title-font);
 		font-size: var(--h2-font-size);

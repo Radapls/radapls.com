@@ -4,6 +4,9 @@ variant: "moe"
 description: "Electoral observation research for transparency and citizen oversight of democracy."
 gif: "../../../../assets/img/brands/moe.svg"
 ---
+import { Image } from 'astro:assets';
+import redesMap from '../../../../assets/img/moe/redes-map.webp';
+
 # My experience at the Misión de Observación Electoral
 
 The Misión de Observación Electoral (MOE) is a Colombian civil-society organization that observes electoral processes and promotes transparency and citizen oversight of democracy. I joined as a research assistant during the 2018 electoral cycle.
@@ -11,7 +14,45 @@ The Misión de Observación Electoral (MOE) is a Colombian civil-society organiz
 ## What I did
 
 - Supported electoral observation research and data collection
+- Carried out part of the interviews from that period
 - Systematized information for reports on electoral processes
 - Helped prepare technical and public documents
 
-{/* TODO: add project links */}
+## The investigation: political networks in Valle del Cauca
+
+In the 2018 legislative elections, **30 political groups from eight parties** competed for votes in Valle del Cauca. A single party can shelter several groups with different leaders, territories and strategies, so party totals alone don't explain the results.
+
+The study followed each group instead: what it was betting on, where its votes came from and how that compared with earlier elections. Each group made a different bet, and its success can only be judged against it.
+
+### Three kinds of groups
+
+- **Local groups.** Their votes are concentrated in one city. They usually form around council members or mayors trying to make the jump to Congress.
+- **Valle del Cauca factions.** They have represented the department for years, with votes spread across its municipalities.
+- **National players.** They win many votes in Valle but grew through allies in other departments, even at the cost of losing weight in the region.
+
+### What the election left
+
+The group that held the governorship and the three Cambio Radical candidates who reached the Senate gained ground. The Conservative factions lost the most.
+
+- **Partido de la U** (4 groups). Its strongest group came close to tripling its votes for the House of Representatives.
+- **Conservador** (4 groups). Lost the Senate seat it had held since the late 1990s and kept one seat in the House.
+- **Cambio Radical** (3 groups). Elected three senators, who grew with allies from other departments.
+- **Centro Democrático** (4 groups). Grew by attracting politicians with very local votes, while its two main structures competed with each other.
+- **Liberal** (10 groups). The most fragmented party. It lost its Senate seat.
+- **Alianza Verde** (2 groups). Kept its House seat, with 78% of those votes coming from Cali.
+- **Polo Democrático** (2 groups). Its main group went from 446 votes in Buenaventura in 2014 to almost 16,000.
+- **Opción Ciudadana** (1 group). Gained a few votes, but not enough for a seat.
+
+### The interactive map
+
+I later turned the research into an [interactive map](https://redes.radapls.com), in Spanish. It shows how **346 people and organizations** connect around the eight parties. Each island is a party and each dot is an actor, grouped by type of tie: social, economic or bureaucratic. The purple bridges join parties that share actors.
+
+<a href="https://redes.radapls.com" target="_blank" rel="noopener noreferrer">
+	<Image src={redesMap} alt="Map of political networks in Valle del Cauca: eight islands, one per party, filled with dots for each actor and joined by purple lines where parties share actors" widths={[480, 768, 1536]} sizes="(max-width: 800px) 92vw, 768px" loading="lazy" />
+</a>
+
+The data is anonymized. The map shows totals only, leaves out people's names and doesn't detail counts under five.
+
+## The Elecciones Cafeteras in Yotoco
+
+In 2018 I also helped with the Elecciones Cafeteras in Yotoco, Valle del Cauca. In this vote, the members of Colombia's coffee growers' federation, the Federación Nacional de Cafeteros, choose their municipal and departmental representatives. MOE observed it nationwide and [announced more than 400 observers in 190 municipalities](https://www.moe.org.co/?p=3749).

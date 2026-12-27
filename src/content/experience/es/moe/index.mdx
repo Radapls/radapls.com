@@ -4,6 +4,9 @@ variant: "moe"
 description: "Investigación en observación electoral para la transparencia y el control ciudadano de la democracia."
 gif: "../../../../assets/img/brands/moe.svg"
 ---
+import { Image } from 'astro:assets';
+import redesMap from '../../../../assets/img/moe/redes-map.webp';
+
 # Mi experiencia en la Misión de Observación Electoral
 
 La Misión de Observación Electoral (MOE) es una organización de la sociedad civil colombiana que observa los procesos electorales y promueve la transparencia y el control ciudadano de la democracia. Me uní como asistente de investigación durante el ciclo electoral de 2018.
@@ -11,7 +14,45 @@ La Misión de Observación Electoral (MOE) es una organización de la sociedad c
 ## Lo que hice
 
 - Apoyé la investigación y la recolección de datos de observación electoral
+- Realicé parte de las entrevistas de aquella época
 - Sistematicé información para informes sobre procesos electorales
 - Colaboré en la preparación de documentos técnicos y públicos
 
-{/* TODO: add project links */}
+## La investigación: redes políticas del Valle del Cauca
+
+En las elecciones legislativas de 2018, **30 grupos políticos de ocho partidos** compitieron por votos en el Valle del Cauca. Un mismo partido puede cobijar a varios grupos con líderes, territorios y estrategias distintas, así que los totales por partido no bastan para entender los resultados.
+
+El estudio siguió la suerte de cada grupo: qué buscaba, de dónde salieron sus votos y cómo le fue frente a elecciones anteriores. Cada uno hizo una apuesta diferente y su éxito solo se puede valorar frente a ella.
+
+### Tres tipos de grupos
+
+- **Grupos locales.** Tienen votaciones muy concentradas en una ciudad. Suelen girar alrededor de concejales o alcaldes que buscan dar el salto al Congreso.
+- **Facciones vallecaucanas.** Llevan años representando al departamento, y su votación se reparte por sus municipios.
+- **Jugadores nacionales.** Tienen una votación importante en el Valle, pero crecieron con aliados de otros departamentos, aun a costa de perder peso en la región.
+
+### Qué dejó la elección
+
+Ganaron terreno el grupo que tenía la gobernación y los tres candidatos de Cambio Radical que llegaron al Senado. Las facciones conservadoras fueron las grandes derrotadas.
+
+- **Partido de la U** (4 grupos). Su grupo más fuerte estuvo cerca de triplicar su votación a la Cámara.
+- **Conservador** (4 grupos). Perdió la curul que tenía en el Senado desde finales de los noventa y conservó una en la Cámara.
+- **Cambio Radical** (3 grupos). Eligió tres senadores, que crecieron con aliados de otros departamentos.
+- **Centro Democrático** (4 grupos). Creció atrayendo a políticos con votación muy localizada, mientras sus dos estructuras principales competían entre sí.
+- **Liberal** (10 grupos). Fue el partido más fragmentado. Perdió su curul en el Senado.
+- **Alianza Verde** (2 grupos). Mantuvo su curul en la Cámara, con el 78 % de esos votos en Cali.
+- **Polo Democrático** (2 grupos). Su grupo principal pasó de 446 votos en Buenaventura en 2014 a casi 16.000.
+- **Opción Ciudadana** (1 grupo). Aumentó un poco sus votos, pero no alcanzó una curul.
+
+### El mapa interactivo
+
+Más adelante convertí la investigación en un [mapa interactivo](https://redes.radapls.com). Muestra cómo se conectan **346 personas y organizaciones** alrededor de los ocho partidos. Cada isla es un partido y cada punto, un actor, agrupado por tipo de vínculo: social, económico o burocrático. Los puentes morados unen partidos que comparten actores.
+
+<a href="https://redes.radapls.com" target="_blank" rel="noopener noreferrer">
+	<Image src={redesMap} alt="Mapa de redes políticas del Valle del Cauca: ocho islas, una por partido, con un punto por cada actor y líneas moradas entre los partidos que comparten actores" widths={[480, 768, 1536]} sizes="(max-width: 800px) 92vw, 768px" loading="lazy" />
+</a>
+
+Los datos están anonimizados. El mapa solo muestra totales, omite los nombres de las personas y no detalla los conteos menores de cinco.
+
+## Las Elecciones Cafeteras en Yotoco
+
+En 2018 también apoyé las Elecciones Cafeteras en Yotoco, Valle del Cauca. En esta votación, los miembros de la Federación Nacional de Cafeteros eligen a sus representantes municipales y departamentales. La MOE la observó en todo el país y [anunció más de 400 observadores en 190 municipios](https://www.moe.org.co/?p=3749).

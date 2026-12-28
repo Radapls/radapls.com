@@ -19,7 +19,7 @@ This is my personal portfolio website built with Astro, showcasing my work as a 
 - [Astro](https://astro.build)
 - [TypeScript](https://www.typescriptlang.org/)
 - [MDX](https://mdxjs.com/)
-- [Cypress](https://www.cypress.io/)
+- [Playwright](https://playwright.dev/)
 - [CSS3](https://developer.mozilla.org/es/docs/Web/CSS)
 
 ## 🏗️ Project Structure

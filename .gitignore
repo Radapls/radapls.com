@@ -30,3 +30,10 @@ pnpm-debug.log*
 .kiro
 .claude
 .amazonq
+.agents
+# cloudflare wrangler local state
+.wrangler/
+
+# playwright
+test-results/
+playwright-report/

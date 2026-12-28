@@ -273,12 +273,12 @@
 			"linkedin": "LinkedIn profile"
 		},
 		"titles": {
-			"play": "Start the rotating title board",
 			"1": "Curious Coder",
 			"2": "Political Scientist",
 			"3": "Digital Business Strategist",
 			"4": "Poet?",
-			"5": "Runner?"
+			"5": "Runner?",
+			"play": "Start the rotating title board"
 		},
 		"aka": "aka"
 	},
@@ -332,7 +332,14 @@
 			"campus": "The Ericsson campus in Brazil, 70 years of production",
 			"breakfast": "Breakfast with the team",
 			"team": "The team at the office",
-			"dinner": "Team dinner"
+			"dinner": "Team dinner",
+			"dashboard": "Constellation: release dashboard (recreated with invented data)",
+			"timeline": "Constellation: release timeline (recreated with invented data)",
+			"meeting": "Constellation: release meeting (recreated with invented data)",
+			"essvt-home": "ESSVT: home (recreated with invented data)",
+			"essvt-history": "ESSVT: execution history (recreated with invented data)",
+			"signin": "Constellation: sign-in screen",
+			"validation-hub": "ESSVT Validation Hub in the Ericsson Design System"
 		},
 		"iei": {
 			"mapping": "Social cartography workshop with community leaders in Santander de Quilichao",

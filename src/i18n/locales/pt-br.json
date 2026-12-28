@@ -273,12 +273,12 @@
 			"linkedin": "Perfil do LinkedIn"
 		},
 		"titles": {
-			"play": "Iniciar a rotação do título",
 			"1": "Programador curioso",
 			"2": "Cientista político",
 			"3": "Estrategista de negócios digitais",
 			"4": "Poeta?",
-			"5": "Corredor?"
+			"5": "Corredor?",
+			"play": "Iniciar a rotação do título"
 		},
 		"aka": "apelido"
 	},
@@ -332,7 +332,14 @@
 			"campus": "O campus da Ericsson no Brasil, 70 anos de produção",
 			"breakfast": "Café da manhã com o time",
 			"team": "O time no escritório",
-			"dinner": "Jantar do time"
+			"dinner": "Jantar do time",
+			"dashboard": "Constellation: painel de releases (recriação com dados fictícios)",
+			"timeline": "Constellation: linha do tempo do release (recriação com dados fictícios)",
+			"meeting": "Constellation: reunião de releases (recriação com dados fictícios)",
+			"essvt-home": "ESSVT: início (recriação com dados fictícios)",
+			"essvt-history": "ESSVT: histórico de execuções (recriação com dados fictícios)",
+			"signin": "Constellation: tela de login",
+			"validation-hub": "ESSVT Validation Hub no Ericsson Design System"
 		},
 		"iei": {
 			"mapping": "Oficina de cartografia social com lideranças comunitárias em Santander de Quilichao",

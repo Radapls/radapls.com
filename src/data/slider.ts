@@ -13,6 +13,13 @@ import Ericsson1 from '@assets/img/ericsson/ericsson_1.webp';
 import Ericsson2 from '@assets/img/ericsson/ericsson_2.webp';
 import Ericsson3 from '@assets/img/ericsson/ericsson_3.webp';
 import Ericsson4 from '@assets/img/ericsson/ericsson_4.webp';
+import SignIn from '@assets/img/ericsson/screens/sign-in.webp';
+import ValidationHub from '@assets/img/ericsson/screens/validation-hub.webp';
+import Dashboard from '@assets/img/ericsson/screens/dashboard.webp';
+import Timeline from '@assets/img/ericsson/screens/timeline.webp';
+import Meeting from '@assets/img/ericsson/screens/meeting.webp';
+import EssvtHome from '@assets/img/ericsson/screens/essvt-home.webp';
+import EssvtHistory from '@assets/img/ericsson/screens/essvt-history.webp';
 import Iei1 from '@assets/img/iei/iei_1.webp';
 import Iei2 from '@assets/img/iei/iei_2.webp';
 import Iei3 from '@assets/img/iei/iei_3.webp';
@@ -44,6 +51,19 @@ export const ericssonPhotos: Slide[] = [
 	{ src: Ericsson2.src, description: 'slider.ericsson.breakfast' },
 	{ src: Ericsson3.src, description: 'slider.ericsson.team' },
 	{ src: Ericsson4.src, description: 'slider.ericsson.dinner' },
+];
+
+export const constellationScreens: Slide[] = [
+	{ src: SignIn.src, description: 'slider.ericsson.signin' },
+	{ src: Dashboard.src, description: 'slider.ericsson.dashboard' },
+	{ src: Timeline.src, description: 'slider.ericsson.timeline' },
+	{ src: Meeting.src, description: 'slider.ericsson.meeting' },
+];
+
+export const essvtScreens: Slide[] = [
+	{ src: EssvtHome.src, description: 'slider.ericsson.essvt-home' },
+	{ src: EssvtHistory.src, description: 'slider.ericsson.essvt-history' },
+	{ src: ValidationHub.src, description: 'slider.ericsson.validation-hub' },
 ];
 
 export const ieiPhotos: Slide[] = [

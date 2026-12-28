@@ -13,23 +13,17 @@ export default {
 		// request.url to the custom domain, hiding the real host
 		const host = (request.headers.get('host') ?? url.hostname).replace(/:\d+$/, '');
 
-		// blog.radapls.com/* → serve the /blog/* slice of the same build
+		// the blog lives at radapls.com/blog; the old subdomain only forwards there
 		if (host === BLOG_HOST) {
-			url.pathname = `/blog${url.pathname}`.replace('//', '/');
-			return env.ASSETS.fetch(new Request(url, request));
+			if (!/^\/blog(\/|$)/.test(url.pathname)) url.pathname = `/blog${url.pathname}`;
+			url.host = APEX;
+			return Response.redirect(url.toString(), 301);
 		}
 
-		// radapls.com/blog/* → 301 to the canonical subdomain.
-		// https-only: production custom domains are always https, while wrangler
-		// dev serves plain http with the host faked as the apex — skipping the
-		// redirect locally keeps /blog browsable in the browser
-		if (
-			url.protocol === 'https:' &&
-			host === APEX &&
-			(url.pathname === '/blog' || url.pathname.startsWith('/blog/'))
-		) {
-			url.host = BLOG_HOST;
-			url.pathname = url.pathname.slice('/blog'.length) || '/';
+		// old locale-prefixed blog URLs: /es/blog/post → /blog/post
+		const legacy = url.pathname.match(/^\/(?:en|es|pt-br)(\/blog(?:\/.*)?)$/);
+		if (legacy) {
+			url.pathname = legacy[1];
 			return Response.redirect(url.toString(), 301);
 		}
 

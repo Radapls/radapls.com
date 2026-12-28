@@ -33,8 +33,7 @@ export default defineConfig({
 		prefetchAll: true,
 	},
 	integrations: [
-		// /blog pages are canonical on blog.radapls.com — keep them out of this sitemap
-		sitemap({ filter: (page) => !page.includes('/blog') }),
+		sitemap(),
 		mdx(),
 		critters(),
 	],

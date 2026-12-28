@@ -267,17 +267,6 @@ const headerKey = `header-${variant}-${hideLocaleSelect ? 'nolocale' : 'locale'}
 	function setupHeader() {
 		const header = document.getElementById('header');
 
-		/* Blog lives on blog.radapls.com in production, but the link is
-		   rendered relative (/blog/) so dev and the *.workers.dev preview
-		   stay on-origin. Promote to the absolute subdomain URL only when
-		   actually on the production apex — never on preview/dev, which have
-		   no blog.* host and would bounce the user off the preview. */
-		if (location.hostname.replace(/^www\./, '') === 'radapls.com') {
-			for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-blog-link]')) {
-				a.href = a.dataset.blogUrl ?? a.href;
-			}
-		}
-
 		/*==================== CHANGE BACKGROUND HEADER ====================*/
 		const navMenu = document.getElementById('nav-menu');
 		let directionStartY = window.scrollY;

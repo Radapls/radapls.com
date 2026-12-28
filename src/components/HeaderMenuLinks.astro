@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { BLOG_URL, GITHUB, LINKEDIN } from 'src/consts';
+import { GITHUB, LINKEDIN } from 'src/consts';
 import { useTranslations, type Lang } from 'src/i18n';
 import Ericsson from '@assets/img/brands/ericsson.svg';
 import WibxPreview from '@assets/gifs/wbx-token.gif';
@@ -47,7 +47,7 @@ const featured = [
 		<a href="/about" class="nav-menu-pill">{t('header.about')}</a>
 		<a href="/case-studies/" class="nav-menu-pill">{t('header.client-work')}</a>
 		<button type="button" class="nav-menu-pill" data-contact-open>{t('header.contact')}</button>
-		<a href="/blog/" data-blog-link data-blog-url={BLOG_URL} class="nav-menu-pill"
+		<a href="/blog/" class="nav-menu-pill"
 			>{t('header.blog')}</a
 		>
 	</nav>

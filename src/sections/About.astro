@@ -19,7 +19,6 @@ import ConstructivismPoster from '@assets/img/posters/SAMCRO Constructivismo-01.
 import JaponismPoster from '@assets/img/posters/SAMCRO Japonismo-01.png';
 import PsychedeliaPoster from '@assets/img/posters/SAMCRO Psicodelia-01.png';
 import { Image } from 'astro:assets';
-import { BLOG_URL } from 'src/consts';
 
 import filter1 from '@assets/videos/filter_1.mp4';
 import filter2 from '@assets/videos/filter_2.mp4';
@@ -256,8 +255,6 @@ const posters = [
 		<a
 			class="about-more-writing layout-full"
 			href="/blog/"
-			data-blog-link
-			data-blog-url={`${BLOG_URL}/`}
 		>
 			{t('about.publications.read-all')}
 			<svg

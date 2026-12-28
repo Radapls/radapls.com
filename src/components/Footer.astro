@@ -1,7 +1,7 @@
 ---
 import Logo from '@assets/img/JFRA.svg';
 import type { BrandType } from 'src/types/variants';
-import { BLOG_URL, GITHUB, GLOBAL_EMAIL, LINKEDIN } from 'src/consts';
+import { GITHUB, GLOBAL_EMAIL, LINKEDIN } from 'src/consts';
 import { useTranslations, type Lang } from 'src/i18n';
 
 interface Props {
@@ -38,7 +38,7 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
 			<h2 id="footer-explore">{t('header.navigation')}</h2>
 			<a href="/about">{t('header.about')}</a>
 			<a href="/case-studies/">{t('header.client-work')}</a>
-			<a href="/blog/" data-blog-link data-blog-url={BLOG_URL}>{t('header.blog')}</a>
+			<a href="/blog/">{t('header.blog')}</a>
 			<a href="/credits">{t('footer.credits')}</a>
 		</nav>
 

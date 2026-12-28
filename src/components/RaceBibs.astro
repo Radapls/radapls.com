@@ -24,17 +24,15 @@ const bibs = [
 ---
 
 <ul class:list={['bibs', className]} aria-label={t('about.moodboard.bibs.label')}>
-	{
-		bibs.map((bib, i) => (
-			<li class="bibs__item" style={`--bib-tilt: ${i % 2 === 0 ? 1.5 : -2}deg;`}>
-				<span class="bibs__pin" aria-hidden="true" />
-				<span class="bibs__card">
-					<span class="bibs__race">{bib.race}</span>
-					<span class="bibs__number">{bib.number}</span>
-				</span>
-			</li>
-		))
-	}
+	{bibs.map((bib, i) => (
+		<li class="bibs__item" style={`--bib-tilt: ${i % 2 === 0 ? 1.5 : -2}deg;`}>
+			<span class="bibs__pin" aria-hidden="true" />
+			<span class="bibs__card">
+				<span class="bibs__race">{bib.race}</span>
+				<span class="bibs__number">{bib.number}</span>
+			</span>
+		</li>
+	))}
 </ul>
 
 <style>

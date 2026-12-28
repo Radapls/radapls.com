@@ -32,11 +32,7 @@ export default defineConfig({
 	prefetch: {
 		prefetchAll: true,
 	},
-	integrations: [
-		sitemap(),
-		mdx(),
-		critters(),
-	],
+	integrations: [sitemap(), mdx(), critters()],
 	redirects: {
 		'/en': '/',
 		'/es': '/',

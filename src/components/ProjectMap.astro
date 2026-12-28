@@ -37,14 +37,12 @@ const cr = center.r ?? 56;
 
 <div class="pmap">
 	<svg class="pmap__svg" viewBox={viewBox} role="group" aria-label={center.title}>
-		{
-			areas.map((a) => (
-				<g class="pmap__link" aria-hidden="true">
-					<line x1={center.x} y1={center.y} x2={a.x} y2={a.y} />
-					<circle cx={(center.x + a.x) / 2} cy={(center.y + a.y) / 2} r="4" />
-				</g>
-			))
-		}
+		{areas.map((a) => (
+			<g class="pmap__link" aria-hidden="true">
+				<line x1={center.x} y1={center.y} x2={a.x} y2={a.y} />
+				<circle cx={(center.x + a.x) / 2} cy={(center.y + a.y) / 2} r="4" />
+			</g>
+		))}
 		<a
 			class="pmap__node pmap__node--link"
 			href={center.url}
@@ -56,136 +54,130 @@ const cr = center.r ?? 56;
 			<clipPath id="pmap-clip-center">
 				<circle cx={center.x} cy={center.y} r={cr}></circle>
 			</clipPath>
-			{
-				center.image && (
-					<image
-						href={center.image.src}
-						x={center.x - cr * 0.9}
-						y={center.y - cr * 0.9}
-						width={cr * 1.8}
-						height={cr * 1.8}
-						clip-path="url(#pmap-clip-center)"
-						preserveAspectRatio="xMidYMid meet"
-					/>
-				)
-			}
-			<text x={center.x} y={center.y + cr + 22} class="pmap__label">{center.title}</text>
+			{center.image && (
+				<image
+					href={center.image.src}
+					x={center.x - cr * 0.9}
+					y={center.y - cr * 0.9}
+					width={cr * 1.8}
+					height={cr * 1.8}
+					clip-path="url(#pmap-clip-center)"
+					preserveAspectRatio="xMidYMid meet"
+				/>
+			)}
+			<text x={center.x} y={center.y + cr + 22} class="pmap__label">
+				{center.title}
+			</text>
 		</a>
-		{
-			areas.map((a, i) => {
-				const r = a.r ?? 44;
-				return (
-					<g
-						class="pmap__area"
-						data-area={a.id}
-						role="button"
-						tabindex="0"
-						aria-pressed={i === 0 ? 'true' : 'false'}
-					>
-						<circle cx={a.x} cy={a.y} r={r + 4} class="pmap__halo" />
-						<clipPath id={`pmap-clip-${a.id}`}>
-							<circle cx={a.x} cy={a.y} r={r} />
-						</clipPath>
-						{a.image ? (
-							<image
-								href={a.image.src}
-								x={a.x - r * 0.9}
-								y={a.y - r * 0.9}
-								width={r * 1.8}
-								height={r * 1.8}
-								clip-path={`url(#pmap-clip-${a.id})`}
-								preserveAspectRatio="xMidYMid meet"
-							/>
-						) : (
-							<g clip-path={`url(#pmap-clip-${a.id})`}>
-								<circle cx={a.x} cy={a.y} r={r} class="pmap__placeholder" />
-								<text x={a.x} y={a.y + r * 0.35} class="pmap__initial">
-									{a.title.charAt(0)}
-								</text>
-							</g>
-						)}
-						<text x={a.x} y={a.y + r + (a.sub ? 16 : 22)} class="pmap__label">
-							{a.title}
-						</text>
-						{a.sub && (
-							<text x={a.x} y={a.y + r + 34} class="pmap__sub">
-								{a.sub}
+		{areas.map((a, i) => {
+			const r = a.r ?? 44;
+			return (
+				<g
+					class="pmap__area"
+					data-area={a.id}
+					role="button"
+					tabindex="0"
+					aria-pressed={i === 0 ? 'true' : 'false'}
+				>
+					<circle cx={a.x} cy={a.y} r={r + 4} class="pmap__halo" />
+					<clipPath id={`pmap-clip-${a.id}`}>
+						<circle cx={a.x} cy={a.y} r={r} />
+					</clipPath>
+					{a.image ? (
+						<image
+							href={a.image.src}
+							x={a.x - r * 0.9}
+							y={a.y - r * 0.9}
+							width={r * 1.8}
+							height={r * 1.8}
+							clip-path={`url(#pmap-clip-${a.id})`}
+							preserveAspectRatio="xMidYMid meet"
+						/>
+					) : (
+						<g clip-path={`url(#pmap-clip-${a.id})`}>
+							<circle cx={a.x} cy={a.y} r={r} class="pmap__placeholder" />
+							<text x={a.x} y={a.y + r * 0.35} class="pmap__initial">
+								{a.title.charAt(0)}
 							</text>
-						)}
-					</g>
-				);
-			})
-		}
+						</g>
+					)}
+					<text x={a.x} y={a.y + r + (a.sub ? 16 : 22)} class="pmap__label">
+						{a.title}
+					</text>
+					{a.sub && (
+						<text x={a.x} y={a.y + r + 34} class="pmap__sub">
+							{a.sub}
+						</text>
+					)}
+				</g>
+			);
+		})}
 	</svg>
 
 	<nav class="pmap__mobile-areas" aria-label="Project categories">
-		{
-			areas.map((a, i) => (
-				<button
-					class="pmap__area-button"
-					data-area={a.id}
-					aria-pressed={i === 0 ? 'true' : 'false'}
-					type="button"
-				>
-					<span>{a.title}</span>
-					{a.sub && <small>{a.sub}</small>}
-				</button>
-			))
-		}
+		{areas.map((a, i) => (
+			<button
+				class="pmap__area-button"
+				data-area={a.id}
+				aria-pressed={i === 0 ? 'true' : 'false'}
+				type="button"
+			>
+				<span>{a.title}</span>
+				{a.sub && <small>{a.sub}</small>}
+			</button>
+		))}
 	</nav>
 
-	{
-		areas.map((a, i) => (
-			<div class:list={['pmap__panel', { 'is-active': i === 0 }]} data-area={a.id}>
-				{a.panelTitle && <h3 class="pmap__panel-title">{a.panelTitle}</h3>}
-				{a.panelIntro && <p class="pmap__panel-intro">{a.panelIntro}</p>}
-				<ul class="pmap__projects" aria-label={a.title}>
-					{a.projects.map((p) => {
-						const item = (
-							<span class="pmap__project">
-								{p.image ? (
-									<img src={p.image.src} alt="" width="96" height="96" loading="lazy" />
-								) : (
-									<span class="pmap__project-initial" aria-hidden="true">
-										{p.title.charAt(0)}
-									</span>
-								)}
-								<span class="pmap__project-name">{p.title}</span>
-							</span>
-						);
-						return (
-							<li>
-								{p.description ? (
-									<button
-										class="pmap__feature-button"
-										type="button"
-										data-title={p.title}
-										data-description={p.description}
-										aria-pressed="false"
-									>
-										{item}
-									</button>
-								) : p.url ? (
-									<a href={p.url} target="_blank" rel="noopener noreferrer">
-										{item}
-									</a>
-								) : (
-									item
-								)}
-							</li>
-						);
-					})}
-				</ul>
-				{a.panelOutro && <p class="pmap__panel-outro">{a.panelOutro}</p>}
-				{a.projects.some((p) => p.description) && (
-					<div class="pmap__feature-description" aria-live="polite" hidden>
-						<strong />
-						<p />
-					</div>
-				)}
-			</div>
-		))
-	}
+	{areas.map((a, i) => (
+		<div class:list={['pmap__panel', { 'is-active': i === 0 }]} data-area={a.id}>
+			{a.panelTitle && <h3 class="pmap__panel-title">{a.panelTitle}</h3>}
+			{a.panelIntro && <p class="pmap__panel-intro">{a.panelIntro}</p>}
+			<ul class="pmap__projects" aria-label={a.title}>
+				{a.projects.map((p) => {
+					const item = (
+						<span class="pmap__project">
+							{p.image ? (
+								<img src={p.image.src} alt="" width="96" height="96" loading="lazy" />
+							) : (
+								<span class="pmap__project-initial" aria-hidden="true">
+									{p.title.charAt(0)}
+								</span>
+							)}
+							<span class="pmap__project-name">{p.title}</span>
+						</span>
+					);
+					return (
+						<li>
+							{p.description ? (
+								<button
+									class="pmap__feature-button"
+									type="button"
+									data-title={p.title}
+									data-description={p.description}
+									aria-pressed="false"
+								>
+									{item}
+								</button>
+							) : p.url ? (
+								<a href={p.url} target="_blank" rel="noopener noreferrer">
+									{item}
+								</a>
+							) : (
+								item
+							)}
+						</li>
+					);
+				})}
+			</ul>
+			{a.panelOutro && <p class="pmap__panel-outro">{a.panelOutro}</p>}
+			{a.projects.some((p) => p.description) && (
+				<div class="pmap__feature-description" aria-live="polite" hidden>
+					<strong />
+					<p />
+				</div>
+			)}
+		</div>
+	))}
 </div>
 
 <script>

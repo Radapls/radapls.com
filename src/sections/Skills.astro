@@ -6,19 +6,15 @@ const t = useTranslations(Astro.currentLocale as Lang);
 ---
 
 <section class="skills section" id="Skills">
-	<h2 class="section__title">
-		{t('skills.title')}
-	</h2>
+	<h2 class="section__title">{t('skills.title')}</h2>
 	<div class="container layout-auto-grid">
-		{
-			SkillIcons.map((item) => (
-				<div class="skl-card">
-					<a href={item.link} target="_blank" aria-label={`${item.name} official site`}>
-						<i class={item.icon} aria-hidden="true" />
-					</a>
-				</div>
-			))
-		}
+		{SkillIcons.map((item) => (
+			<div class="skl-card">
+				<a href={item.link} target="_blank" aria-label={`${item.name} official site`}>
+					<i class={item.icon} aria-hidden="true" />
+				</a>
+			</div>
+		))}
 	</div>
 </section>
 

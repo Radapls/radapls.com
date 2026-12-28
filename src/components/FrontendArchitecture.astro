@@ -425,52 +425,48 @@ const graph = JSON.stringify({
 			aria-hidden="true"
 			class="stack__lines"
 		>
-			{
-				edges.map(({ a, b, label }) => (
-					<g class="stack__edge" data-ends={`${a.id} ${b.id}`}>
-						<line
-							x1={at[a.id].x}
-							y1={at[a.id].y}
-							x2={at[b.id].x}
-							y2={at[b.id].y}
-							data-label={label}
-						/>
-					</g>
-				))
-			}
+			{edges.map(({ a, b, label }) => (
+				<g class="stack__edge" data-ends={`${a.id} ${b.id}`}>
+					<line
+						x1={at[a.id].x}
+						y1={at[a.id].y}
+						x2={at[b.id].x}
+						y2={at[b.id].y}
+						data-label={label}
+					/>
+				</g>
+			))}
 		</svg>
 		<ul class="stack__stars">
-			{
-				nodes.map((n) => (
-					<li
-						class="stack__star"
-						style={`left:${at[n.id].x / 10}%;top:${(at[n.id].y / H) * 100}%;transform:translate(-50%,-50%) scale(${at[n.id].s.toFixed(3)})`}
-						data-id={n.id}
-						role="button"
-						aria-pressed="false"
-						tabindex="0"
-					>
-						<span class="stack__pill">
-							<Icon icon={n.icon} size="30" />
-							<strong>{n.name}</strong>
-						</span>
-						<small class="stack__rel" />
-					</li>
-				))
-			}
+			{nodes.map((n) => (
+				<li
+					class="stack__star"
+					style={`left:${at[n.id].x / 10}%;top:${(at[n.id].y / H) * 100}%;transform:translate(-50%,-50%) scale(${at[n.id].s.toFixed(3)})`}
+					data-id={n.id}
+					role="button"
+					aria-pressed="false"
+					tabindex="0"
+				>
+					<span class="stack__pill">
+						<Icon icon={n.icon} size="30" />
+						<strong>{n.name}</strong>
+					</span>
+					<small class="stack__rel" />
+				</li>
+			))}
 		</ul>
 	</div>
 
-	<p class="stack__caption" aria-hidden="true">{labels.hint}</p>
+	<p class="stack__caption" aria-hidden="true">
+		{labels.hint}
+	</p>
 
 	<ul class="stack__links">
-		{
-			edges.map(({ a, b, label }) => (
-				<li>
-					{a.name} → {b.name}: {label}
-				</li>
-			))
-		}
+		{edges.map(({ a, b, label }) => (
+			<li>
+				{a.name} → {b.name}: {label}
+			</li>
+		))}
 	</ul>
 </section>
 

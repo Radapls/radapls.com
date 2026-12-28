@@ -6,11 +6,11 @@
 		"directory": "./dist",
 		"not_found_handling": "404-page",
 		"binding": "ASSETS",
-		"run_worker_first": true
+		"run_worker_first": true,
 	},
 	"routes": [
 		{ "pattern": "radapls.com", "custom_domain": true },
-		{ "pattern": "blog.radapls.com", "custom_domain": true }
+		{ "pattern": "blog.radapls.com", "custom_domain": true },
 	],
-	"previews": {}
+	"previews": {},
 }

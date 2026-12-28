@@ -144,10 +144,31 @@ const groups: { id: string; icon: ImageMetadata; items: Item[] }[] = [
 				licenseHref: 'https://creativecommons.org/publicdomain/zero/1.0/',
 			},
 			{
-				id: 'dev-tools',
-				name: 'Prettier · SVGO · Rimraf · Playwright',
-				href: 'https://prettier.io/',
-				license: 'MIT / ISC / Apache-2.0',
+				id: 'oxc',
+				name: 'Oxc',
+				href: 'https://oxc.rs/',
+				license: 'MIT',
+				licenseHref: MIT,
+			},
+			{
+				id: 'svgo',
+				name: 'SVGO',
+				href: 'https://svgo.dev/',
+				license: 'MIT',
+				licenseHref: MIT,
+			},
+			{
+				id: 'rimraf',
+				name: 'Rimraf',
+				href: 'https://github.com/isaacs/rimraf',
+				license: 'ISC',
+			},
+			{
+				id: 'playwright',
+				name: 'Playwright',
+				href: 'https://playwright.dev/',
+				license: 'Apache-2.0',
+				licenseHref: APACHE,
 			},
 		],
 	},
@@ -190,57 +211,55 @@ const external = (href: string) =>
 			<h1 class="section__title">{t('credits.title')}</h1>
 			<p class="credits__intro">{t('credits.intro')}</p>
 
-			{
-				groups.map((g) => (
-					<section
-						class="credits__group"
-						id={`credits-${g.id}`}
-						aria-labelledby={`credits-${g.id}-title`}
-					>
-						<h2 id={`credits-${g.id}-title`}>
-							<Image class="credits__icon" src={g.icon} alt="" width={96} loading="lazy" />
-							{t(`credits.groups.${g.id}.title`)}
-						</h2>
-						<p class="credits__lead">{t(`credits.groups.${g.id}.lead`)}</p>
-						<ul class="credits__list">
-							{g.items.map((item) => (
-								<li class="credits__item">
-									<a class="credits__name" href={item.href} {...external(item.href)}>
-										{item.name}
-									</a>
-									<p class="credits__what">{t(`credits.items.${item.id}`)}</p>
-									{item.license &&
-										(item.licenseHref && badges[item.licenseHref] ? (
-											<a
-												class="credits__badge"
-												href={item.licenseHref}
-												{...external(item.licenseHref)}
-											>
-												<Image
-													src={badges[item.licenseHref]}
-													alt={item.license}
-													width={88}
-													height={31}
-													loading="lazy"
-												/>
-											</a>
-										) : item.licenseHref ? (
-											<a
-												class="credits__license"
-												href={item.licenseHref}
-												{...external(item.licenseHref)}
-											>
-												{item.license}
-											</a>
-										) : (
-											<span class="credits__license">{item.license}</span>
-										))}
-								</li>
-							))}
-						</ul>
-					</section>
-				))
-			}
+			{groups.map((g) => (
+				<section
+					class="credits__group"
+					id={`credits-${g.id}`}
+					aria-labelledby={`credits-${g.id}-title`}
+				>
+					<h2 id={`credits-${g.id}-title`}>
+						<Image class="credits__icon" src={g.icon} alt="" width={96} loading="lazy" />
+						{t(`credits.groups.${g.id}.title`)}
+					</h2>
+					<p class="credits__lead">{t(`credits.groups.${g.id}.lead`)}</p>
+					<ul class="credits__list">
+						{g.items.map((item) => (
+							<li class="credits__item">
+								<a class="credits__name" href={item.href} {...external(item.href)}>
+									{item.name}
+								</a>
+								<p class="credits__what">{t(`credits.items.${item.id}`)}</p>
+								{item.license &&
+									(item.licenseHref && badges[item.licenseHref] ? (
+										<a
+											class="credits__badge"
+											href={item.licenseHref}
+											{...external(item.licenseHref)}
+										>
+											<Image
+												src={badges[item.licenseHref]}
+												alt={item.license}
+												width={88}
+												height={31}
+												loading="lazy"
+											/>
+										</a>
+									) : item.licenseHref ? (
+										<a
+											class="credits__license"
+											href={item.licenseHref}
+											{...external(item.licenseHref)}
+										>
+											{item.license}
+										</a>
+									) : (
+										<span class="credits__license">{item.license}</span>
+									))}
+							</li>
+						))}
+					</ul>
+				</section>
+			))}
 		</div>
 	</main>
 </Layout>

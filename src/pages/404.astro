@@ -8,11 +8,9 @@ const title = t('404.title');
 ---
 
 <Layout {title} stamp="lost" withFooter={false} withHeader={false}>
-	{
-		/* Same postal family as /thanks: there the letter arrived; here it
+	{/* Same postal family as /thanks: there the letter arrived; here it
 	    bounced. The stamp carries the code, the postmark says why, and the
-	    address that failed is shown struck through. */
-	}
+	    address that failed is shown struck through. */}
 	<section class="lost">
 		<div class="lost__stamp" aria-hidden="true">
 			<div class="lost__stamp-face">
@@ -23,13 +21,17 @@ const title = t('404.title');
 		</div>
 
 		<h1>{title}</h1>
-		<p class="lost__path" hidden><s data-lost-path></s></p>
+		<p class="lost__path" hidden>
+			<s data-lost-path></s>
+		</p>
 		<p class="lost__text">{t('404.description')}</p>
 
 		<div class="lost__actions">
 			<a href="/" class="button button--flex button--pill">
 				{t('404.home-link')}
-				<span class="button__arrow" aria-hidden="true">→&#xFE0E;</span>
+				<span class="button__arrow" aria-hidden="true">
+					→&#xFE0E;
+				</span>
 			</a>
 			<button
 				type="button"
@@ -37,7 +39,9 @@ const title = t('404.title');
 				data-lost-back
 				hidden
 			>
-				<span class="button__arrow" aria-hidden="true">←&#xFE0E;</span>
+				<span class="button__arrow" aria-hidden="true">
+					←&#xFE0E;
+				</span>
 				{t('404.back')}
 			</button>
 		</div>

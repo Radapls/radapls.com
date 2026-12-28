@@ -33,9 +33,7 @@ const t = useTranslations(Astro.currentLocale as Lang);
 		<form action={`https://formsubmit.co/${GLOBAL_EMAIL}`} method="POST" class="mail">
 			<div class="mail__head">
 				<div class="mail__row">
-					<span class="mail__label">
-						{t('contact.to')}
-					</span>
+					<span class="mail__label">{t('contact.to')}</span>
 					<span class="mail__value">{GLOBAL_EMAIL}</span>
 				</div>
 				<div class="mail__row">
@@ -84,7 +82,8 @@ const t = useTranslations(Astro.currentLocale as Lang);
 				rows="8"
 				required
 				wrap="soft"
-				placeholder={t('contact.message-placeholder')}></textarea>
+				placeholder={t('contact.message-placeholder')}
+			></textarea>
 
 			<div class="mail__toolbar">
 				<button type="submit" class="mail__send" id="submit-button">

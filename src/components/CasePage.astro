@@ -60,34 +60,30 @@ const bannerSrc =
 			{ 'animated-image--spaced': ['iei', 'moe', 'alcaldia', 'ericsson'].includes(variant) },
 		]}
 	>
-		{
-			video ? (
-				<video src={video} poster={bannerSrc} autoplay loop muted playsinline aria-hidden="true" />
-			) : (
-				<img alt="" src={bannerSrc} draggable="false" />
-			)
-		}
+		{video ? (
+			<video src={video} poster={bannerSrc} autoplay loop muted playsinline aria-hidden="true" />
+		) : (
+			<img alt="" src={bannerSrc} draggable="false" />
+		)}
 	</div>
-	{
-		variants.map(({ loc, Content, data }) => (
-			<div
-				class:list={['case-locale', { 'is-active': loc === DEFAULT_LOCALE }]}
-				data-locale={loc}
-				data-title={data.title}
-				data-description={data.description}
-			>
-				<a class="case-studies-back" href={backHref}>
-					<span class="case-studies-back__wrapper">{labelForLocale(loc)}</span>
-				</a>
-				<p class="case-facts">
-					{factsFor(loc).map((fact) => (
-						<span>{fact}</span>
-					))}
-				</p>
-				<Content />
-			</div>
-		))
-	}
+	{variants.map(({ loc, Content, data }) => (
+		<div
+			class:list={['case-locale', { 'is-active': loc === DEFAULT_LOCALE }]}
+			data-locale={loc}
+			data-title={data.title}
+			data-description={data.description}
+		>
+			<a class="case-studies-back" href={backHref}>
+				<span class="case-studies-back__wrapper">{labelForLocale(loc)}</span>
+			</a>
+			<p class="case-facts">
+				{factsFor(loc).map((fact) => (
+					<span>{fact}</span>
+				))}
+			</p>
+			<Content />
+		</div>
+	))}
 </WorkLayout>
 
 <script>

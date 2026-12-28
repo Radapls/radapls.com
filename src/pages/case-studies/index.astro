@@ -34,37 +34,34 @@ const title = t('case-studies.index.page-title');
 			</header>
 
 			<ul class="case-studies__grid" aria-label={t('case-studies.index.my-experience')}>
-				{
-					experiences.map((experience) => {
-						const slug = experience.id.split('/')[1];
-						const organization = experience.data.title.replace(/^JFRA\s*\|\s*/, '');
-						return (
-							<li class="case-card">
-								<a class="case-card__link" href={`/case-studies/${slug}/`}>
-									<div class="case-card__image">
-										{experience.data.gif && (
-											<Image
-												src={experience.data.gif}
-												alt=""
-												height={600}
-												quality={65}
-												loading="lazy"
-											/>
-										)}
-									</div>
-									<div class="case-card__body">
-										<h2>{organization}</h2>
-										<p>{t(`case-studies.${slug}.summary`)}</p>
-										<span class="case-card__more">
-											<span>{t('case-studies.index.explore')}</span>{' '}
-											<span aria-hidden="true">→</span>
-										</span>
-									</div>
-								</a>
-							</li>
-						);
-					})
-				}
+				{experiences.map((experience) => {
+					const slug = experience.id.split('/')[1];
+					const organization = experience.data.title.replace(/^JFRA\s*\|\s*/, '');
+					return (
+						<li class="case-card">
+							<a class="case-card__link" href={`/case-studies/${slug}/`}>
+								<div class="case-card__image">
+									{experience.data.gif && (
+										<Image
+											src={experience.data.gif}
+											alt=""
+											height={600}
+											quality={65}
+											loading="lazy"
+										/>
+									)}
+								</div>
+								<div class="case-card__body">
+									<h2>{organization}</h2>
+									<p>{t(`case-studies.${slug}.summary`)}</p>
+									<span class="case-card__more">
+										<span>{t('case-studies.index.explore')}</span> <span aria-hidden="true">→</span>
+									</span>
+								</div>
+							</a>
+						</li>
+					);
+				})}
 			</ul>
 
 			<footer class="case-studies__socials">
@@ -75,7 +72,8 @@ const title = t('case-studies.index.page-title');
 					rel="noopener noreferrer"
 					aria-label={t('home.social.linkedin')}
 				>
-					<i class="uil uil-linkedin" aria-hidden="true"></i><span>LinkedIn</span>
+					<i class="uil uil-linkedin" aria-hidden="true"></i>
+					<span>LinkedIn</span>
 				</a>
 				<a
 					href={GITHUB}
@@ -83,7 +81,8 @@ const title = t('case-studies.index.page-title');
 					rel="noopener noreferrer"
 					aria-label={t('home.social.github')}
 				>
-					<i class="uil uil-github" aria-hidden="true"></i><span>GitHub</span>
+					<i class="uil uil-github" aria-hidden="true"></i>
+					<span>GitHub</span>
 				</a>
 			</footer>
 		</div>

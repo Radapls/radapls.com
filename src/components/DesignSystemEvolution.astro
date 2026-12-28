@@ -59,40 +59,72 @@ const labels = copy[locale];
 		<h4>{labels.before}</h4>
 		<p>{labels.beforeNote}</p>
 		<div class="loose-files" aria-hidden="true">
-			{
-				labels.files.map((file, index) => (
-					<div class={`loose-file loose-file-${index + 1}`}>
-						<div class="file-preview">
-							<>
-								<span />
-								<span />
-								<i />
-							</>
-						</div>
-						<code>{file}</code>
+			{labels.files.map((file, index) => (
+				<div class={`loose-file loose-file-${index + 1}`}>
+					<div class="file-preview">
+						<>
+							<span />
+							<span />
+							<i />
+						</>
 					</div>
-				))
-			}
-			<div class="loose-swatches"><i></i><i></i><i></i><i></i></div>
+					<code>{file}</code>
+				</div>
+			))}
+			<div class="loose-swatches">
+				<i></i>
+				<i></i>
+				<i></i>
+				<i></i>
+			</div>
 		</div>
 	</section>
-	<div class="evolution-arrow" aria-hidden="true">→</div>
+	<div class="evolution-arrow" aria-hidden="true">
+		→
+	</div>
 	<section class="evolution-stage evolution-after">
 		<h4>{labels.after}</h4>
 		<p>{labels.afterNote}</p>
 		<div class="system-map" aria-hidden="true">
 			<div class="system-tokens">
 				<strong>{labels.tokens}</strong>
-				<div><i></i><span>{labels.colors}</span><i></i><i></i></div>
-				<div><b>24</b><span>{labels.spacing}</span></div>
-				<div><b>Aa</b><span>{labels.type}</span></div>
+				<div>
+					<i></i>
+					<span>{labels.colors}</span>
+					<i></i>
+					<i></i>
+				</div>
+				<div>
+					<b>24</b>
+					<span>{labels.spacing}</span>
+				</div>
+				<div>
+					<b>Aa</b>
+					<span>{labels.type}</span>
+				</div>
 			</div>
-			<div class="system-branch"><i></i><i></i><i></i></div>
+			<div class="system-branch">
+				<i></i>
+				<i></i>
+				<i></i>
+			</div>
 			<div class="system-patterns">
 				<strong>{labels.patterns}</strong>
-				<div class="pattern-chip"><span class="sample-button"></span>{labels.button}</div>
-				<div class="pattern-chip"><span class="sample-field"></span>{labels.field}</div>
-				<div class="pattern-chip"><span class="sample-card"><i></i><i></i></span>{labels.card}</div>
+				<div class="pattern-chip">
+					<span class="sample-button"></span>
+					{labels.button}
+				</div>
+				<div class="pattern-chip">
+					<span class="sample-field"></span>
+					{labels.field}
+				</div>
+				<div class="pattern-chip">
+					<span class="sample-card">
+						<i></i>
+						<i></i>
+					</span>
+					{labels.card}
+				</div>
 			</div>
 		</div>
 	</section>

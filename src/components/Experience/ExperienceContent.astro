@@ -35,36 +35,32 @@ const imgClass = `brand-icon${toneClass}`;
 		<span class="qualification__line"></span>
 	</div>
 	<div class="qualification__card">
-		{
-			LogoSvg ? (
-				<LogoSvg
-					class={svgClass}
-					role="img"
-					aria-label={image.alt}
-					height={image.height}
-					width={image.width}
-				/>
-			) : (
-				<Image
-					src={image.src!}
-					draggable="false"
-					alt={image.alt}
-					class={imgClass}
-					height={image.height}
-					width={image.width}
-				/>
-			)
-		}
+		{LogoSvg ? (
+			<LogoSvg
+				class={svgClass}
+				role="img"
+				aria-label={image.alt}
+				height={image.height}
+				width={image.width}
+			/>
+		) : (
+			<Image
+				src={image.src!}
+				draggable="false"
+				alt={image.alt}
+				class={imgClass}
+				height={image.height}
+				width={image.width}
+			/>
+		)}
 		<h3 class="qualification__title">{title}</h3>
-		{
-			link ? (
-				<a href={link}>
-					<span class="qualification__subtitle">{organization}</span>
-				</a>
-			) : (
+		{link ? (
+			<a href={link}>
 				<span class="qualification__subtitle">{organization}</span>
-			)
-		}
+			</a>
+		) : (
+			<span class="qualification__subtitle">{organization}</span>
+		)}
 		<div class="qualification__calendar">
 			<i class="uil uil-calendar-alt" aria-hidden="true"></i>
 			{relativeTime}

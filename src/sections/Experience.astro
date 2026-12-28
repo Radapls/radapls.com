@@ -19,16 +19,14 @@ const slugOf = (link: string) => link.split('/').pop();
 	</h2>
 	<div class="container layout-stack">
 		<div class="qualification__tabs" role="tablist" aria-label={t('experience.timeline')}>
-			{
-				experienceTabs.map((tab, i) => (
-					<ExperienceTabs
-						tabTarget={tab.tabTarget}
-						icon={tab.icon}
-						isActive={i === 0}
-						description={t(`experience.tabs.${tab.tabTarget.slice(1)}`)}
-					/>
-				))
-			}
+			{experienceTabs.map((tab, i) => (
+				<ExperienceTabs
+					tabTarget={tab.tabTarget}
+					icon={tab.icon}
+					isActive={i === 0}
+					description={t(`experience.tabs.${tab.tabTarget.slice(1)}`)}
+				/>
+			))}
 		</div>
 
 		<div class="qualification__viewport">
@@ -79,17 +77,15 @@ const slugOf = (link: string) => link.split('/').pop();
 					aria-labelledby="tab-education"
 					tabindex="0"
 				>
-					{
-						educationData.map((item) => (
-							<ExperienceContent
-								image={item.image}
-								title={t(`experience.items.${slugOf(item.link)}.role`)}
-								organization={item.organization}
-								relativeTime={t(`experience.items.${slugOf(item.link)}.period`)}
-								link={item.link}
-							/>
-						))
-					}
+					{educationData.map((item) => (
+						<ExperienceContent
+							image={item.image}
+							title={t(`experience.items.${slugOf(item.link)}.role`)}
+							organization={item.organization}
+							relativeTime={t(`experience.items.${slugOf(item.link)}.period`)}
+							link={item.link}
+						/>
+					))}
 				</div>
 				<div
 					class="qualification__content qualification__active"
@@ -99,27 +95,21 @@ const slugOf = (link: string) => link.split('/').pop();
 					aria-labelledby="tab-work"
 					tabindex="0"
 				>
-					{
-						/* Contact teaser: sits in the empty zone LEFT of the first
+					{/* Contact teaser: sits in the empty zone LEFT of the first
 				    card (most recent experience). Clickable, but never part
-				    of the highlightable timeline cards. */
-					}
+				    of the highlightable timeline cards. */}
 					<button type="button" class="qualification__cta" data-contact-open>
-						<span class="qualification__cta-title">
-							{t('experience.cta')}
-						</span>
+						<span class="qualification__cta-title">{t('experience.cta')}</span>
 					</button>
-					{
-						workData.map((item) => (
-							<ExperienceContent
-								image={item.image}
-								title={t(`experience.items.${slugOf(item.link)}.role`)}
-								organization={item.organization}
-								relativeTime={t(`experience.items.${slugOf(item.link)}.period`)}
-								link={item.link}
-							/>
-						))
-					}
+					{workData.map((item) => (
+						<ExperienceContent
+							image={item.image}
+							title={t(`experience.items.${slugOf(item.link)}.role`)}
+							organization={item.organization}
+							relativeTime={t(`experience.items.${slugOf(item.link)}.period`)}
+							link={item.link}
+						/>
+					))}
 				</div>
 			</div>
 		</div>

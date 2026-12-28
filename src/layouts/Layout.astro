@@ -56,11 +56,9 @@ const showHeaderBack = !['', '/', '/en', '/es', '/pt-br'].includes(currentPath);
 ---
 
 <!doctype html>
-{
-	/* Animate the whole page as one viewport-sized snapshot. A named <main>
+{/* Animate the whole page as one viewport-sized snapshot. A named <main>
      morphs between its old (scrolled) and new rects, which reads as the page
-     sliding back to the top mid-navigation. */
-}
+     sliding back to the top mid-navigation. */}
 <html
 	lang={LOCALES[locale].lang || locale}
 	dir={LOCALES[locale].dir || null}
@@ -74,30 +72,26 @@ const showHeaderBack = !['', '/', '/en', '/es', '/pt-br'].includes(currentPath);
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 
-		{
-			canonical && (
-				<>
-					<link rel="canonical" href={canonical} />
-					<meta property="og:type" content="article" />
-					<meta property="og:title" content={title} />
-					<meta property="og:description" content={description} />
-					<meta property="og:url" content={canonical} />
-					{image && <meta property="og:image" content={image} />}
-					<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
-				</>
-			)
-		}
+		{canonical && (
+			<>
+				<link rel="canonical" href={canonical} />
+				<meta property="og:type" content="article" />
+				<meta property="og:title" content={title} />
+				<meta property="og:description" content={description} />
+				<meta property="og:url" content={canonical} />
+				{image && <meta property="og:image" content={image} />}
+				<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+			</>
+		)}
 
-		{
-			!canonical &&
-				getLocalePaths(Astro.url).map((props) => (
-					<link
-						rel="alternate"
-						hreflang={LOCALES[props.lang].lang || props.lang}
-						href={Astro.site?.origin + props.path}
-					/>
-				))
-		}
+		{!canonical &&
+			getLocalePaths(Astro.url).map((props) => (
+				<link
+					rel="alternate"
+					hreflang={LOCALES[props.lang].lang || props.lang}
+					href={Astro.site?.origin + props.path}
+				/>
+			))}
 		<link rel="apple-touch-icon-precomposed" sizes="57x57" href="/apple-touch-icon-57x57.png" />
 		<link rel="apple-touch-icon-precomposed" sizes="114x114" href="/apple-touch-icon-114x114.png" />
 		<link rel="apple-touch-icon-precomposed" sizes="72x72" href="/apple-touch-icon-72x72.png" />
@@ -171,11 +165,9 @@ const showHeaderBack = !['', '/', '/en', '/es', '/pt-br'].includes(currentPath);
 		<ClientRouter />
 	</head>
 	<body>
-		{
-			withHeader && (
-				<Header {variant} hideLocaleSelect={Boolean(canonical)} showBack={showHeaderBack} />
-			)
-		}
+		{withHeader && (
+			<Header {variant} hideLocaleSelect={Boolean(canonical)} showBack={showHeaderBack} />
+		)}
 		<main class:list={['main', { 'full-page': fullHeight }]} id="main" tabindex="-1">
 			<slot />
 		</main>

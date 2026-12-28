@@ -23,46 +23,44 @@ if (stamp && !STAMPS.some((s) => s.id === stamp)) throw new Error(`Unknown stamp
 const t = useTranslations(lang);
 ---
 
-{
-	stamp && (
-		<section
-			id="stamps"
-			class="stamps"
-			popover="manual"
-			aria-labelledby="stamps-title"
-			data-stamps={stamp}
-			data-progress={t('stamps.progress')}
-		>
-			<h2 id="stamps-title" class="stamps__title" data-done={t('stamps.done-title')}>
-				{t('stamps.title')}
-			</h2>
-			<ul class="stamps__sheet">
-				{STAMPS.map((s) => (
-					<li class="stamps__slot" data-stamp={s.id}>
-						<span class="stamps__face">
-							<span class="stamps__glyph" aria-hidden="true">
-								{s.glyph}
-							</span>
-							<span class="stamps__label">{t(`stamps.items.${s.id}`)}</span>
+{stamp && (
+	<section
+		id="stamps"
+		class="stamps"
+		popover="manual"
+		aria-labelledby="stamps-title"
+		data-stamps={stamp}
+		data-progress={t('stamps.progress')}
+	>
+		<h2 id="stamps-title" class="stamps__title" data-done={t('stamps.done-title')}>
+			{t('stamps.title')}
+		</h2>
+		<ul class="stamps__sheet">
+			{STAMPS.map((s) => (
+				<li class="stamps__slot" data-stamp={s.id}>
+					<span class="stamps__face">
+						<span class="stamps__glyph" aria-hidden="true">
+							{s.glyph}
 						</span>
-					</li>
-				))}
-			</ul>
-			<p class="stamps__count" aria-live="polite" data-stamps-count />
-			<p class="stamps__done" hidden data-stamps-done>
-				{t('stamps.done-text')}
-			</p>
-			<button
-				type="button"
-				class="button button--link stamps__close"
-				popovertarget="stamps"
-				popovertargetaction="hide"
-			>
-				{t('stamps.close')}
-			</button>
-		</section>
-	)
-}
+						<span class="stamps__label">{t(`stamps.items.${s.id}`)}</span>
+					</span>
+				</li>
+			))}
+		</ul>
+		<p class="stamps__count" aria-live="polite" data-stamps-count />
+		<p class="stamps__done" hidden data-stamps-done>
+			{t('stamps.done-text')}
+		</p>
+		<button
+			type="button"
+			class="button button--link stamps__close"
+			popovertarget="stamps"
+			popovertargetaction="hide"
+		>
+			{t('stamps.close')}
+		</button>
+	</section>
+)}
 
 <script>
 	const KEY = 'stamps';
@@ -174,12 +172,8 @@ const t = useTranslations(lang);
 	}
 	.stamps__slot.is-collected {
 		border: 0;
-		background: radial-gradient(
-				circle,
-				transparent 0.16rem,
-				var(--paper) 0.18rem
-			) -0.25rem -0.25rem /
-			0.5rem 0.5rem;
+		background: radial-gradient(circle, transparent 0.16rem, var(--paper) 0.18rem) -0.25rem
+			-0.25rem / 0.5rem 0.5rem;
 		filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.18));
 	}
 	.stamps__slot.is-collected:nth-child(odd) {

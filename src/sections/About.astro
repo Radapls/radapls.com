@@ -93,9 +93,7 @@ const posters = [
 			<h1 class="section__title" id="about-title">
 				{t('about.hero.title')}
 			</h1>
-			<p class="about__summary">
-				{t('about.hero.summary')}
-			</p>
+			<p class="about__summary">{t('about.hero.summary')}</p>
 		</header>
 	</div>
 </section>
@@ -120,9 +118,7 @@ const posters = [
 				/>
 			</div>
 
-			{
-				/* no visible captions: the pieces speak for themselves; the old caption text stays as the accessible name */
-			}
+			{/* no visible captions: the pieces speak for themselves; the old caption text stays as the accessible name */}
 			<figure
 				class="about__wall-item about__wall-item--moai"
 				aria-label={t('about.moodboard.moai.caption')}
@@ -170,9 +166,7 @@ const posters = [
 					<span class="about__poster-text" aria-hidden="true"></span>
 					<span class="about__poster-text about__poster-text--short" aria-hidden="true"></span>
 					<span class="about__poster-text" aria-hidden="true"></span>
-					<span class="about__poster-hint">
-						{t('about.moodboard.cv')}
-					</span>
+					<span class="about__poster-hint">{t('about.moodboard.cv')}</span>
 				</span>
 			</a>
 		</div>
@@ -183,15 +177,11 @@ const posters = [
 	<div class="container layout-grid">
 		<header class="about-section-heading layout-full">
 			<p class="about-section-kicker">02</p>
-			<h2 id="publications-title">
-				{t('about.publications.title')}
-			</h2>
+			<h2 id="publications-title">{t('about.publications.title')}</h2>
 			<Image class="about-section-icon" src={DocumentIcon} alt="" width={96} loading="lazy" />
 		</header>
 		<article class="publication-feature layout-full">
-			{
-				/* the page is a mouse shortcut to the same PDF; keyboard and screen readers use the button */
-			}
+			{/* the page is a mouse shortcut to the same PDF; keyboard and screen readers use the button */}
 			<a
 				class="publication-feature__page"
 				href={featuredPublication.pdf}
@@ -234,28 +224,23 @@ const posters = [
 			</div>
 		</article>
 		<div class="publication-grid layout-full">
-			{
-				documentPublications.map((publication) => (
-					<article class="publication-document">
-						<a href={publication.pdf} target="_blank" rel="noopener noreferrer">
-							<div class="publication-document__details">
-								<p>{publication.type}</p>
-								<h3>{publication.title}</h3>
-								{publication.contributor && <p>{publication.contributor}</p>}
-								<span>
-									{t('about.publications.full-pdf')}
-									<Fragment set:html={ARROW} />
-								</span>
-							</div>
-						</a>
-					</article>
-				))
-			}
+			{documentPublications.map((publication) => (
+				<article class="publication-document">
+					<a href={publication.pdf} target="_blank" rel="noopener noreferrer">
+						<div class="publication-document__details">
+							<p>{publication.type}</p>
+							<h3>{publication.title}</h3>
+							{publication.contributor && <p>{publication.contributor}</p>}
+							<span>
+								{t('about.publications.full-pdf')}
+								<Fragment set:html={ARROW} />
+							</span>
+						</div>
+					</a>
+				</article>
+			))}
 		</div>
-		<a
-			class="about-more-writing layout-full"
-			href="/blog/"
-		>
+		<a class="about-more-writing layout-full" href="/blog/">
 			{t('about.publications.read-all')}
 			<svg
 				viewBox="0 0 24 24"
@@ -278,9 +263,7 @@ const posters = [
 	<div class="container layout-grid">
 		<header class="about-section-heading layout-full">
 			<p class="about-section-kicker">03</p>
-			<h2 id="facts-title">
-				{t('about.fun-facts.title')}
-			</h2>
+			<h2 id="facts-title">{t('about.fun-facts.title')}</h2>
 			<Image class="about-section-icon" src={CoffeeIcon} alt="" width={96} loading="lazy" />
 		</header>
 		<div class="poster-intro layout-full">
@@ -288,24 +271,22 @@ const posters = [
 			<p>{t('about.fun-facts.posters.description')}</p>
 		</div>
 		<div class="poster-strip layout-full">
-			{
-				posters.map((poster) => (
-					<article class="poster-strip__item">
-						<div class="poster-strip__info">
-							<h3 class="poster-strip__title">{poster.title}</h3>
-						</div>
-						<Image
-							class="poster-strip__image"
-							src={poster.src}
-							alt={poster.alt}
-							widths={[200, 400, 600]}
-							sizes="(max-width: 767px) 70vw, (max-width: 1023px) 45vw, 22vw"
-							loading="lazy"
-							decoding="async"
-						/>
-					</article>
-				))
-			}
+			{posters.map((poster) => (
+				<article class="poster-strip__item">
+					<div class="poster-strip__info">
+						<h3 class="poster-strip__title">{poster.title}</h3>
+					</div>
+					<Image
+						class="poster-strip__image"
+						src={poster.src}
+						alt={poster.alt}
+						widths={[200, 400, 600]}
+						sizes="(max-width: 767px) 70vw, (max-width: 1023px) 45vw, 22vw"
+						loading="lazy"
+						decoding="async"
+					/>
+				</article>
+			))}
 		</div>
 		<div class="spark-sub layout-full">
 			<h3>{t('about.fun-facts.spark.title')}</h3>
@@ -321,18 +302,16 @@ const posters = [
 				{t('about.fun-facts.spark.description-end')}
 			</p>
 			<div class="spark-sub__videos">
-				{
-					[
-						{ src: filter1, label: 'about.fun-facts.spark.filters.1' },
-						{ src: filter2, label: 'about.fun-facts.spark.filters.2' },
-						{ src: filter3, label: 'about.fun-facts.spark.filters.3' },
-						{ src: filter4, label: 'about.fun-facts.spark.filters.4' },
-					].map(({ src, label }) => (
-						<span class="spark-sub__tile" role="img" aria-label={t(label)}>
-							<video src={src} autoplay loop muted playsinline aria-hidden="true" />
-						</span>
-					))
-				}
+				{[
+					{ src: filter1, label: 'about.fun-facts.spark.filters.1' },
+					{ src: filter2, label: 'about.fun-facts.spark.filters.2' },
+					{ src: filter3, label: 'about.fun-facts.spark.filters.3' },
+					{ src: filter4, label: 'about.fun-facts.spark.filters.4' },
+				].map(({ src, label }) => (
+					<span class="spark-sub__tile" role="img" aria-label={t(label)}>
+						<video src={src} autoplay loop muted playsinline aria-hidden="true" />
+					</span>
+				))}
 			</div>
 		</div>
 		<div class="pottery layout-full">

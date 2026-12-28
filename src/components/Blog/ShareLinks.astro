@@ -42,22 +42,22 @@ const links = [
 ---
 
 <aside class="share" aria-labelledby="share-title">
-	<h2 id="share-title" class="share__title">Share this post</h2>
+	<h2 id="share-title" class="share__title">
+		Share this post
+	</h2>
 	<div class="share__buttons">
-		{
-			links.map((l) => (
-				<a
-					class="share__btn"
-					href={l.href}
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label={`Share on ${l.label} (opens in a new tab)`}
-				>
-					<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" set:html={l.icon} />
-					<span>{l.label}</span>
-				</a>
-			))
-		}
+		{links.map((l) => (
+			<a
+				class="share__btn"
+				href={l.href}
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label={`Share on ${l.label} (opens in a new tab)`}
+			>
+				<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" set:html={l.icon} />
+				<span>{l.label}</span>
+			</a>
+		))}
 		<button type="button" class="share__btn" data-share-native data-url={url} data-title={title}>
 			<svg
 				viewBox="0 0 24 24"

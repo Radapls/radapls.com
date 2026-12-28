@@ -65,40 +65,38 @@ const projects: GalleryEntry[] = [
 
 <section class="gallery section" aria-label={t('gallery.title')}>
 	<div class="gallery__grid">
-		{
-			projects.map((entry) => (
-				<a
-					class:list={[
-						'gallery__item',
-						{
-							'gallery__item--half': entry.half,
-							'gallery__item--short': entry.short,
-							'gallery__item--image': entry.image,
-						},
-					]}
-					href={entry.link}
-					target={entry.external ? '_blank' : undefined}
-					rel={entry.external ? 'noopener noreferrer' : undefined}
-				>
-					<picture>
-						{entry.mobileImage && <source media="(max-width: 700px)" srcset={entry.mobileImage} />}
-						<img
-							class="gallery__media"
-							src={entry.image ?? '/placeholder.svg'}
-							alt=""
-							loading="lazy"
-							decoding="async"
-						/>
-					</picture>
-					<span class="gallery__name">
-						{entry.title}
-						<span class="gallery__arrow" aria-hidden="true">
-							→
-						</span>
+		{projects.map((entry) => (
+			<a
+				class:list={[
+					'gallery__item',
+					{
+						'gallery__item--half': entry.half,
+						'gallery__item--short': entry.short,
+						'gallery__item--image': entry.image,
+					},
+				]}
+				href={entry.link}
+				target={entry.external ? '_blank' : undefined}
+				rel={entry.external ? 'noopener noreferrer' : undefined}
+			>
+				<picture>
+					{entry.mobileImage && <source media="(max-width: 700px)" srcset={entry.mobileImage} />}
+					<img
+						class="gallery__media"
+						src={entry.image ?? '/placeholder.svg'}
+						alt=""
+						loading="lazy"
+						decoding="async"
+					/>
+				</picture>
+				<span class="gallery__name">
+					{entry.title}
+					<span class="gallery__arrow" aria-hidden="true">
+						→
 					</span>
-				</a>
-			))
-		}
+				</span>
+			</a>
+		))}
 	</div>
 </section>
 

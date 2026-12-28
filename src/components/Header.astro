@@ -114,154 +114,162 @@ const coBrandClass = ['co-brand-logo', coBrand?.tone].filter(Boolean).join(' ');
 const headerKey = `header-${variant}-${hideLocaleSelect ? 'nolocale' : 'locale'}-${showBack ? 'back' : 'home'}`;
 ---
 
-{
-	variant === 'radapls' ? (
-		<header class="header" id="header" transition:persist={headerKey}>
-			<nav class:list={['nav', 'nav--portfolio', 'container', { 'nav--with-back': showBack }]}>
-				{showBack && (
-					<a
-						href="/"
-						class="nav__back"
-						aria-label={t('header.back-to-portfolio')}
-						onclick="if (history.length > 1) { history.back(); return false; }"
-					>
-						<span aria-hidden="true">←</span>
-					</a>
-				)}
-				<button
-					class="nav__toggle"
-					id="nav-toggle"
-					type="button"
-					aria-label={t('header.open-menu')}
-					aria-expanded="false"
-					aria-controls="nav-menu"
-					data-open-label={t('header.open-menu')}
-					data-close-label={t('header.close-menu')}
+{variant === 'radapls' ? (
+	<header class="header" id="header" transition:persist={headerKey}>
+		<nav class:list={['nav', 'nav--portfolio', 'container', { 'nav--with-back': showBack }]}>
+			{showBack && (
+				<a
+					href="/"
+					class="nav__back"
+					aria-label={t('header.back-to-portfolio')}
+					onclick="
+						if (history.length > 1) {
+							history.back();
+							return false;
+						}
+					"
 				>
-					<svg
-						class="nav__toggle-icon nav__toggle-icon--open"
-						width="20"
-						height="20"
-						viewBox="0 0 15 15"
-						fill="none"
-						xmlns="http://www.w3.org/2000/svg"
-						aria-hidden="true"
-					>
-						<path d="M1 3.5h13M1 7.5h13M1 11.5h13" stroke="currentColor" stroke-width="1.5" />
-					</svg>
-					<span class="nav__toggle-icon nav__toggle-icon--close" aria-hidden="true">
-						×
-					</span>
-				</button>
-				<a href="/" class="nav__logo">
+					<span aria-hidden="true">←</span>
+				</a>
+			)}
+			<button
+				class="nav__toggle"
+				id="nav-toggle"
+				type="button"
+				aria-label={t('header.open-menu')}
+				aria-expanded="false"
+				aria-controls="nav-menu"
+				data-open-label={t('header.open-menu')}
+				data-close-label={t('header.close-menu')}
+			>
+				<svg
+					class="nav__toggle-icon nav__toggle-icon--open"
+					width="20"
+					height="20"
+					viewBox="0 0 15 15"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+					aria-hidden="true"
+				>
+					<path d="M1 3.5h13M1 7.5h13M1 11.5h13" stroke="currentColor" stroke-width="1.5" />
+				</svg>
+				<span class="nav__toggle-icon nav__toggle-icon--close" aria-hidden="true">
+					×
+				</span>
+			</button>
+			<a href="/" class="nav__logo">
+				<RadaplsLogo
+					class="nav__brand"
+					role="img"
+					aria-label="Juan Felipe Rada"
+					width={40}
+					height={40}
+				/>
+			</a>
+
+			<div class="nav__menu" id="nav-menu">
+				<HeaderMenuLinks>
+					<div class="nav__settings" id="nav-settings">
+						<ThemeIcon />
+						{!hideLocaleSelect && <LocaleSelect />}
+					</div>
+				</HeaderMenuLinks>
+			</div>
+		</nav>
+	</header>
+) : (
+	<header class="header" id="header" transition:persist={headerKey}>
+		<nav class="nav nav--cobrand container">
+			{showBack && (
+				<a
+					href="/"
+					class="nav__back"
+					aria-label={t('header.back-to-portfolio')}
+					onclick="
+						if (history.length > 1) {
+							history.back();
+							return false;
+						}
+					"
+				>
+					<span aria-hidden="true">←</span>
+				</a>
+			)}
+			<div class="co-brand">
+				<a href="/">
 					<RadaplsLogo
-						class="nav__brand"
+						class="nav__brand co-brand__logo"
 						role="img"
 						aria-label="Juan Felipe Rada"
-						width={40}
-						height={40}
+						width={35}
+						height={35}
 					/>
 				</a>
-
-				<div class="nav__menu" id="nav-menu">
-					<HeaderMenuLinks>
-						<div class="nav__settings" id="nav-settings">
-							<ThemeIcon />
-							{!hideLocaleSelect && <LocaleSelect />}
-						</div>
-					</HeaderMenuLinks>
-				</div>
-			</nav>
-		</header>
-	) : (
-		<header class="header" id="header" transition:persist={headerKey}>
-			<nav class="nav nav--cobrand container">
-				{showBack && (
-					<a
-						href="/"
-						class="nav__back"
-						aria-label={t('header.back-to-portfolio')}
-						onclick="if (history.length > 1) { history.back(); return false; }"
-					>
-						<span aria-hidden="true">←</span>
-					</a>
-				)}
-				<div class="co-brand">
-					<a href="/">
-						<RadaplsLogo
-							class="nav__brand co-brand__logo"
-							role="img"
-							aria-label="Juan Felipe Rada"
-							width={35}
-							height={35}
-						/>
-					</a>
-					<span class="co-brand__separator" aria-hidden="true">
-						×
-					</span>
-					{coBrand && (
-						<a href={coBrand.url} class="nav__logo" target="_blank" rel="noopener noreferrer">
-							{coBrandSrc ? (
-								<Image
+				<span class="co-brand__separator" aria-hidden="true">
+					×
+				</span>
+				{coBrand && (
+					<a href={coBrand.url} class="nav__logo" target="_blank" rel="noopener noreferrer">
+						{coBrandSrc ? (
+							<Image
+								class={coBrandClass}
+								src={coBrandSrc}
+								alt={coBrand.label}
+								width={35}
+								height={35}
+								draggable="false"
+							/>
+						) : (
+							CoBrandLogo && (
+								<CoBrandLogo
 									class={coBrandClass}
-									src={coBrandSrc}
-									alt={coBrand.label}
+									role="img"
+									aria-label={coBrand.label}
 									width={35}
 									height={35}
-									draggable="false"
 								/>
-							) : (
-								CoBrandLogo && (
-									<CoBrandLogo
-										class={coBrandClass}
-										role="img"
-										aria-label={coBrand.label}
-										width={35}
-										height={35}
-									/>
-								)
-							)}
-						</a>
-					)}
-				</div>
-				<button
-					class="nav__toggle"
-					id="nav-toggle"
-					type="button"
-					aria-label={t('header.open-menu')}
-					aria-expanded="false"
-					aria-controls="nav-menu"
-					data-open-label={t('header.open-menu')}
-					data-close-label={t('header.close-menu')}
+							)
+						)}
+					</a>
+				)}
+			</div>
+			<button
+				class="nav__toggle"
+				id="nav-toggle"
+				type="button"
+				aria-label={t('header.open-menu')}
+				aria-expanded="false"
+				aria-controls="nav-menu"
+				data-open-label={t('header.open-menu')}
+				data-close-label={t('header.close-menu')}
+			>
+				<svg
+					class="nav__toggle-icon nav__toggle-icon--open"
+					width="20"
+					height="20"
+					viewBox="0 0 15 15"
+					fill="none"
+					aria-hidden="true"
 				>
-					<svg
-						class="nav__toggle-icon nav__toggle-icon--open"
-						width="20"
-						height="20"
-						viewBox="0 0 15 15"
-						fill="none"
-						aria-hidden="true"
-					>
-						<path d="M1 3.5h13M1 7.5h13M1 11.5h13" stroke="currentColor" stroke-width="1.5" />
-					</svg>
-					<span class="nav__toggle-icon nav__toggle-icon--close" aria-hidden="true">
-						×
-					</span>
-				</button>
-				<div class="nav__menu" id="nav-menu">
-					<HeaderMenuLinks>
-						<div class="nav__settings">
-							<div class="nav__btns">
-								<ThemeIcon />
-							</div>
-							{!hideLocaleSelect && <LocaleSelect />}
+					<path d="M1 3.5h13M1 7.5h13M1 11.5h13" stroke="currentColor" stroke-width="1.5" />
+				</svg>
+				<span class="nav__toggle-icon nav__toggle-icon--close" aria-hidden="true">
+					×
+				</span>
+			</button>
+			<div class="nav__menu" id="nav-menu">
+				<HeaderMenuLinks>
+					<div class="nav__settings">
+						<div class="nav__btns">
+							<ThemeIcon />
 						</div>
-					</HeaderMenuLinks>
-				</div>
-			</nav>
-		</header>
-	)
-}
+						{!hideLocaleSelect && <LocaleSelect />}
+					</div>
+				</HeaderMenuLinks>
+			</div>
+		</nav>
+	</header>
+)}
 
 <script>
 	function setupHeader() {

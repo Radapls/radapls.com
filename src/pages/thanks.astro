@@ -15,11 +15,9 @@ const locale = DEFAULT_LOCALE;
 	withHeader={false}
 	withContact={false}
 >
-	{
-		/* Guard: only shown right after a contact-form submit (flag set by
+	{/* Guard: only shown right after a contact-form submit (flag set by
 	     ContactDrawer). Runs before <main> parses, so no flash on redirect.
-	     ponytail: client-side only, a static host can't check the POST. */
-	}
+	     ponytail: client-side only, a static host can't check the POST. */}
 	<script is:inline data-astro-rerun>
 		if (sessionStorage.getItem('contact-sent')) sessionStorage.removeItem('contact-sent');
 		else location.replace('/');
@@ -44,12 +42,8 @@ const locale = DEFAULT_LOCALE;
 						<path d="m22 7-10 6L2 7"></path>
 					</svg>
 				</span>
-				<h1>
-					{t('thanks.title')}
-				</h1>
-				<p>
-					{t('thanks.description')}
-				</p>
+				<h1>{t('thanks.title')}</h1>
+				<p>{t('thanks.description')}</p>
 				<a href={'/'} class="thanks__btn">
 					<svg
 						viewBox="0 0 24 24"

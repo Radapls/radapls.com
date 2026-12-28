@@ -159,7 +159,10 @@
 			"typescript": "Type checking for the site's code.",
 			"sharp": "Resizes and compresses images and animations during the build.",
 			"critters": "Inlines the CSS each page needs first, so it renders faster.",
-			"dev-tools": "Code formatting, SVG optimization, build cleanup and end-to-end tests.",
+			"oxc": "Formats and lints the code.",
+			"svgo": "Optimizes the SVG artwork.",
+			"rimraf": "Cleans the build output.",
+			"playwright": "Runs the end-to-end tests.",
 			"code": "You may reuse and modify it, as long as anything you publish with it is also open source under the same license.",
 			"posts": "You may share and adapt them with credit, under the same license.",
 			"wcag": "This site aims to meet WCAG 2.1 Level AA accessibility guidelines. The badge links to the W3C's explanation of that claim."

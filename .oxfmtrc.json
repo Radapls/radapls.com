@@ -1,0 +1,9 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"printWidth": 100,
+	"singleQuote": true,
+	"useTabs": true,
+	"tabWidth": 2,
+	"sortPackageJson": false,
+	"ignorePatterns": ["**/*.{md,mdx,css,scss,html,yml,yaml,toml,svg}"]
+}

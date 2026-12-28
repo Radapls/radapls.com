@@ -5,13 +5,11 @@ const t = useTranslations(Astro.currentLocale as Lang);
 ---
 
 <select id="localeSelect" aria-label={t('i18n.language')}>
-	{
-		Object.entries(LOCALES).map(([lang, cfg]) => (
-			<option value={lang} selected={lang === DEFAULT_LOCALE}>
-				{cfg.label}
-			</option>
-		))
-	}
+	{Object.entries(LOCALES).map(([lang, cfg]) => (
+		<option value={lang} selected={lang === DEFAULT_LOCALE}>
+			{cfg.label}
+		</option>
+	))}
 </select>
 <script is:inline>
 	try {

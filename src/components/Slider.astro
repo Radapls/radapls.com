@@ -31,46 +31,44 @@ const SETS = 3;
 const loopData = format === 'image' ? Array.from({ length: SETS }, () => data).flat() : data;
 ---
 
-{
-	format === 'image' ? (
-		<section class={`marquee ${type}`} aria-label={t('slider.label')}>
-			<div class="marquee__track" style={`--set-count:${data.length}`}>
-				{(loopData as Slide[]).map((slide) => (
-					<div class="marquee__card" tabindex="0" role="button" aria-haspopup="dialog">
-						<img draggable="false" src={slide.src} alt={t(slide.description)} />
-					</div>
-				))}
-			</div>
-			<dialog class="marquee__dialog" aria-label={t('slider.enlarged')}>
-				<img alt="" />
-				<button class="marquee__nav marquee__nav--prev" aria-label={t('slider.previous')}>
-					‹
-				</button>
-				<button class="marquee__nav marquee__nav--next" aria-label={t('slider.next')}>
-					›
-				</button>
-			</dialog>
-		</section>
-	) : (
-		<section class={`slider-container ${type}`}>
-			<div class="slider">
-				{(data as VideoProps['data']).map((slide, i) => (
-					<a name={`slide_${i + 1}`}>
-						<video
-							width="180"
-							height="280"
-							src={slide.video}
-							autoplay
-							loop
-							muted
-							style={{ objectFit: 'cover' }}
-						/>
-					</a>
-				))}
-			</div>
-		</section>
-	)
-}
+{format === 'image' ? (
+	<section class={`marquee ${type}`} aria-label={t('slider.label')}>
+		<div class="marquee__track" style={`--set-count:${data.length}`}>
+			{(loopData as Slide[]).map((slide) => (
+				<div class="marquee__card" tabindex="0" role="button" aria-haspopup="dialog">
+					<img draggable="false" src={slide.src} alt={t(slide.description)} />
+				</div>
+			))}
+		</div>
+		<dialog class="marquee__dialog" aria-label={t('slider.enlarged')}>
+			<img alt="" />
+			<button class="marquee__nav marquee__nav--prev" aria-label={t('slider.previous')}>
+				‹
+			</button>
+			<button class="marquee__nav marquee__nav--next" aria-label={t('slider.next')}>
+				›
+			</button>
+		</dialog>
+	</section>
+) : (
+	<section class={`slider-container ${type}`}>
+		<div class="slider">
+			{(data as VideoProps['data']).map((slide, i) => (
+				<a name={`slide_${i + 1}`}>
+					<video
+						width="180"
+						height="280"
+						src={slide.video}
+						autoplay
+						loop
+						muted
+						style={{ objectFit: 'cover' }}
+					/>
+				</a>
+			))}
+		</div>
+	</section>
+)}
 
 <style>
 	/* ===== Right-to-left marquee that pauses on hover ===== */

@@ -18,8 +18,8 @@ const flightPhrases = Object.fromEntries(
 	<div class="container layout-grid">
 		<h1 class="home__title layout-full">
 			<span>Juan Felipe</span>
-			<span class="home__title-last"
-				>Rada<span class="home__title-mark">.</span>
+			<span class="home__title-last">
+				Rada<span class="home__title-mark">.</span>
 				{/* decorative: the heading already names him */}
 				<Image
 					class="home__figure"
@@ -32,9 +32,7 @@ const flightPhrases = Object.fromEntries(
 			</span>
 		</h1>
 		<p class="home__alias layout-full">
-			<span>
-				{t('home.aka')}
-			</span>
+			<span>{t('home.aka')}</span>
 			<strong>radapls</strong>
 		</p>
 		<h2 class="home__eyebrow layout-center">
@@ -45,15 +43,15 @@ const flightPhrases = Object.fromEntries(
 				data-phrases={JSON.stringify(flightPhrases)}
 				aria-label={t('home.titles.play')}
 			>
-				<span data-flightboard-text>
-					{t('home.titles.1')}
-				</span>
+				<span data-flightboard-text>{t('home.titles.1')}</span>
 			</button>
 		</h2>
 		<div class="home__actions layout-center">
 			<a href="/about" class="button button--flex button--pill">
 				{t('home.about-link')}
-				<span class="button__arrow" aria-hidden="true">→&#xFE0E;</span>
+				<span class="button__arrow" aria-hidden="true">
+					→&#xFE0E;
+				</span>
 			</a>
 		</div>
 	</div>

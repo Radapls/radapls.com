@@ -159,7 +159,10 @@
 			"typescript": "Verificación de tipos para el código del sitio.",
 			"sharp": "Redimensiona y comprime imágenes y animaciones durante la construcción.",
 			"critters": "Incrusta el CSS que cada página necesita primero, para que se muestre más rápido.",
-			"dev-tools": "Formato de código, optimización de SVG, limpieza de la construcción y pruebas de extremo a extremo.",
+			"oxc": "Formatea y analiza el código.",
+			"svgo": "Optimiza las ilustraciones SVG.",
+			"rimraf": "Limpia los archivos generados.",
+			"playwright": "Ejecuta las pruebas de extremo a extremo.",
 			"code": "Puedes reutilizarlo y modificarlo, siempre que lo que publiques con él también sea código abierto bajo la misma licencia.",
 			"posts": "Puedes compartirlas y adaptarlas dando crédito, bajo la misma licencia.",
 			"wcag": "Este sitio busca cumplir las pautas de accesibilidad WCAG 2.1 nivel AA. La insignia enlaza a la explicación del W3C sobre esa declaración."

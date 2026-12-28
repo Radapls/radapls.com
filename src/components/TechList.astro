@@ -22,14 +22,12 @@ const filteredTechStack = filterTechStack(company);
 ---
 
 <ul class="tech-list">
-	{
-		filteredTechStack.map((tech) => (
-			<li>
-				<Icon icon={tech.id as keyof typeof iconPaths} size="30" />
-				{tech.title}
-			</li>
-		))
-	}
+	{filteredTechStack.map((tech) => (
+		<li>
+			<Icon icon={tech.id as keyof typeof iconPaths} size="30" />
+			{tech.title}
+		</li>
+	))}
 </ul>
 
 <style>

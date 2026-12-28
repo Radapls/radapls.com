@@ -22,6 +22,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm format:check
+      - run: pnpm lint
       - run: pnpm check:i18n
       - run: pnpm test:e2e # builds the site and serves it with astro preview
       - uses: actions/upload-artifact@v4

@@ -44,21 +44,25 @@ const external = { target: '_blank', rel: 'noopener noreferrer' };
 
 		<nav class="footer__col" aria-labelledby="footer-projects">
 			<h2 id="footer-projects">{t('footer.projects')}</h2>
-			{
-				projects.map((p) => (
-					<a href={p.href} {...external}>
-						{p.title}
-					</a>
-				))
-			}
+			{projects.map((p) => (
+				<a href={p.href} {...external}>
+					{p.title}
+				</a>
+			))}
 		</nav>
 
 		<nav class="footer__col" aria-labelledby="footer-contact">
 			<h2 id="footer-contact">{t('header.contact')}</h2>
 			{/* opens the contact drawer; plain mailto where the drawer isn't rendered (/thanks) */}
-			<a href={`mailto:${GLOBAL_EMAIL}`} data-contact-open>{t('footer.contact-me')}</a>
-			<a href={LINKEDIN} {...external}>LinkedIn</a>
-			<a href={GITHUB} {...external}>GitHub</a>
+			<a href={`mailto:${GLOBAL_EMAIL}`} data-contact-open>
+				{t('footer.contact-me')}
+			</a>
+			<a href={LINKEDIN} {...external}>
+				LinkedIn
+			</a>
+			<a href={GITHUB} {...external}>
+				GitHub
+			</a>
 		</nav>
 	</div>
 </footer>

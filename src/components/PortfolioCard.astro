@@ -27,11 +27,12 @@ const { link, bgImage, title, description, external = true, variant = 'side' } =
 		<h3 class="card__title" id={`title-${title}`}>
 			{title}
 		</h3>
-		<p class="card__description">
-			{description}
-		</p>
+		<p class="card__description">{description}</p>
 	</div>
-	<span class="card__arrow" aria-hidden="true"> ↗&#xFE0E; </span>
+	<span class="card__arrow" aria-hidden="true">
+		{' '}
+		↗&#xFE0E;{' '}
+	</span>
 </a>
 
 <style>

@@ -22,88 +22,86 @@ const types = [...new Set(posts.map((p) => p.data.type ?? 'post'))];
 		<h1>Blog</h1>
 		<p>Essays and poems. My opinions are personal, shaped by an intimate point of view.</p>
 	</header>
-	{
-		posts.length === 0 ? (
-			<EmptyState />
-		) : (
-			<>
-				<form id="blog-filters" class="chips" aria-label="Filter posts">
-					<fieldset>
-						<legend>Type</legend>
+	{posts.length === 0 ? (
+		<EmptyState />
+	) : (
+		<>
+			<form id="blog-filters" class="chips" aria-label="Filter posts">
+				<fieldset>
+					<legend>Type</legend>
+					<label>
+						<input type="radio" name="type" value="all" checked />
+						All
+					</label>
+					{types.map((type) => (
 						<label>
-							<input type="radio" name="type" value="all" checked />
-							All
+							<input type="radio" name="type" value={type} />
+							{TYPE_LABELS[type] ?? type}s
 						</label>
-						{types.map((type) => (
-							<label>
-								<input type="radio" name="type" value={type} />
-								{TYPE_LABELS[type] ?? type}s
-							</label>
-						))}
-					</fieldset>
-					<fieldset>
-						<legend>Language</legend>
+					))}
+				</fieldset>
+				<fieldset>
+					<legend>Language</legend>
+					<label>
+						<input type="radio" name="lang" value="all" checked />
+						All
+					</label>
+					{langs.map((lang) => (
 						<label>
-							<input type="radio" name="lang" value="all" checked />
-							All
+							<input type="radio" name="lang" value={lang} />
+							{lang.toUpperCase()}
 						</label>
-						{langs.map((lang) => (
-							<label>
-								<input type="radio" name="lang" value={lang} />
-								{lang.toUpperCase()}
-							</label>
-						))}
-					</fieldset>
-					<p class="chips__count" aria-live="polite">
-						<span id="filter-count">{posts.length}</span> posts
-					</p>
-				</form>
-
-				{[...byYear].map(([year, list]) => (
-					<section class="year" aria-label={String(year)}>
-						<h2 class="year__label">{year}</h2>
-						<ul class="posts">
-							{list.map((post) => (
-								<li data-lang={post.data.lang ?? 'en'} data-type={post.data.type ?? 'post'}>
-									<a href={`/blog/${post.id}/`} class="post">
-										<div class="post__text">
-											<p class="post__meta">
-												<time datetime={post.data.pubDate.toISOString()}>
-													{post.data.pubDate.toLocaleDateString(post.data.lang ?? 'en', {
-														timeZone: 'UTC',
-														month: 'short',
-														day: 'numeric',
-													})}
-												</time>
-												<span>{TYPE_LABELS[post.data.type ?? 'post']}</span>
-												<span>{(post.data.lang ?? 'en').toUpperCase()}</span>
-											</p>
-											<h3>{post.data.title}</h3>
-											<p class="post__excerpt">{excerpt(post.body)}</p>
-										</div>
-										{post.data.cover && (
-											<Image
-												class="post__cover"
-												src={post.data.cover}
-												alt=""
-												widths={[160, 320]}
-												sizes="10rem"
-												loading="lazy"
-												decoding="async"
-											/>
-										)}
-									</a>
-								</li>
-							))}
-						</ul>
-					</section>
-				))}
-				<p id="no-results" class="no-results" hidden>
-					No posts match these filters.
+					))}
+				</fieldset>
+				<p class="chips__count" aria-live="polite">
+					<span id="filter-count">{posts.length}</span> posts
 				</p>
-			</>
-		)
-	}
+			</form>
+
+			{[...byYear].map(([year, list]) => (
+				<section class="year" aria-label={String(year)}>
+					<h2 class="year__label">{year}</h2>
+					<ul class="posts">
+						{list.map((post) => (
+							<li data-lang={post.data.lang ?? 'en'} data-type={post.data.type ?? 'post'}>
+								<a href={`/blog/${post.id}/`} class="post">
+									<div class="post__text">
+										<p class="post__meta">
+											<time datetime={post.data.pubDate.toISOString()}>
+												{post.data.pubDate.toLocaleDateString(post.data.lang ?? 'en', {
+													timeZone: 'UTC',
+													month: 'short',
+													day: 'numeric',
+												})}
+											</time>
+											<span>{TYPE_LABELS[post.data.type ?? 'post']}</span>
+											<span>{(post.data.lang ?? 'en').toUpperCase()}</span>
+										</p>
+										<h3>{post.data.title}</h3>
+										<p class="post__excerpt">{excerpt(post.body)}</p>
+									</div>
+									{post.data.cover && (
+										<Image
+											class="post__cover"
+											src={post.data.cover}
+											alt=""
+											widths={[160, 320]}
+											sizes="10rem"
+											loading="lazy"
+											decoding="async"
+										/>
+									)}
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			))}
+			<p id="no-results" class="no-results" hidden>
+				No posts match these filters.
+			</p>
+		</>
+	)}
 </Article>
 
 <script>

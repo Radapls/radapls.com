@@ -134,10 +134,6 @@
 				"title": "Ilustração",
 				"lead": "Arte original desenhada para este site."
 			},
-			"coauthors": {
-				"title": "Coautores",
-				"lead": "Assistentes de programação com IA que trabalharam comigo neste site. Revisei e publiquei cada mudança."
-			},
 			"build": {
 				"title": "Construído com",
 				"lead": "Só rodam quando o site é gerado. O código deles não é enviado ao seu navegador."
@@ -159,8 +155,6 @@
 			"cloudflare": "Serve radapls.com.",
 			"gatwick": "A fonte dos títulos, da Pangram Pangram. Usada sob a licença de uso pessoal neste portfólio sem fins comerciais.",
 			"mahui-duque": "O retrato e os ícones desenhados à mão, de Mahui Duque, feitos para este site. Todos os direitos pertencem a Mahui Duque.",
-			"claude": "Coescreveu código deste site: layouts, componentes, traduções e esta própria página de créditos.",
-			"codex": "Coescreveu código deste site comigo.",
 			"astro": "O framework que transforma as páginas, posts e estudos de caso em um site estático.",
 			"typescript": "Verificação de tipos para o código do site.",
 			"sharp": "Redimensiona e comprime imagens e animações durante a geração.",

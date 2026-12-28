@@ -7,14 +7,11 @@ import ApacheBadge from '@assets/img/license-apache.svg';
 import AgplBadge from '@assets/img/license-agpl.svg';
 import CcBadge from '@assets/img/license-cc-by-sa.svg';
 import WcagBadge from '@assets/img/wcag21-aa-blue.svg';
-import ClaudeLogo from '@assets/img/logos/claude.svg';
-import OpenAiLogo from '@assets/img/logos/openai.svg';
 import BrowserIcon from '@assets/img/icons/browser.svg';
 import MailIcon from '@assets/img/icons/mail.svg';
 import CloudIcon from '@assets/img/icons/cloud.svg';
 import DocumentIcon from '@assets/img/icons/document.svg';
 import IdeaIcon from '@assets/img/icons/idea.svg';
-import TeamIcon from '@assets/img/icons/team.svg';
 import GearIcon from '@assets/img/icons/gear.svg';
 import ChecklistIcon from '@assets/img/icons/checklist.svg';
 import { DEFAULT_LOCALE, useTranslations } from 'src/i18n';
@@ -28,8 +25,6 @@ type Item = {
 	href: string;
 	license?: string;
 	licenseHref?: string;
-	/** inline brand mark (Simple Icons, CC0), shown before the name */
-	Logo?: typeof ClaudeLogo;
 };
 
 const MIT = 'https://opensource.org/license/mit';
@@ -114,19 +109,6 @@ const groups: { id: string; icon: ImageMetadata; items: Item[] }[] = [
 				href: 'https://mahuiduque.com/',
 				license: t('credits.all-rights'),
 			},
-		],
-	},
-	{
-		id: 'coauthors',
-		icon: TeamIcon,
-		items: [
-			{
-				id: 'claude',
-				name: 'Claude · Anthropic',
-				href: 'https://www.anthropic.com/claude',
-				Logo: ClaudeLogo,
-			},
-			{ id: 'codex', name: 'Codex · OpenAI', href: 'https://openai.com/codex/', Logo: OpenAiLogo },
 		],
 	},
 	{
@@ -224,15 +206,6 @@ const external = (href: string) =>
 							{g.items.map((item) => (
 								<li class="credits__item">
 									<a class="credits__name" href={item.href} {...external(item.href)}>
-										{item.Logo && (
-											<item.Logo
-												class="credits__logo"
-												width="1.1em"
-												height="1.1em"
-												fill={item.id === 'claude' ? '#d97757' : 'currentColor'}
-												aria-hidden="true"
-											/>
-										)}
 										{item.name}
 									</a>
 									<p class="credits__what">{t(`credits.items.${item.id}`)}</p>
@@ -328,16 +301,9 @@ const external = (href: string) =>
 	}
 	.credits__name {
 		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
 		justify-self: start;
 		color: var(--first-color);
 		font-weight: var(--font-semi-bold);
-	}
-	/* size and fill are set on the <svg> itself (Claude in its brand
-	   orange, OpenAI in the text color), so it never renders unstyled */
-	.credits__logo {
-		flex: none;
 	}
 	.credits__what {
 		grid-column: 1;

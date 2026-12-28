@@ -134,10 +134,6 @@
 				"title": "Illustration",
 				"lead": "Original artwork drawn for this site."
 			},
-			"coauthors": {
-				"title": "Co-authors",
-				"lead": "AI coding assistants that worked on this site with me. I reviewed and shipped every change."
-			},
 			"build": {
 				"title": "Built with",
 				"lead": "These run only when the site is built. Their code is not sent to your browser."
@@ -159,8 +155,6 @@
 			"cloudflare": "Serves radapls.com.",
 			"gatwick": "The headings typeface, by Pangram Pangram. Used under its personal-use license on this non-commercial portfolio.",
 			"mahui-duque": "The portrait and the hand-drawn icons, drawn by Mahui Duque for this site. All rights belong to Mahui Duque.",
-			"claude": "Co-wrote code for this site: layouts, components, translations and the credits page itself.",
-			"codex": "Co-wrote code for this site alongside me.",
 			"astro": "The framework that turns the pages, posts and case studies into a static site.",
 			"typescript": "Type checking for the site's code.",
 			"sharp": "Resizes and compresses images and animations during the build.",

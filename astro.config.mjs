@@ -1,6 +1,5 @@
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
-import critters from 'astro-critters';
 import { defineConfig } from 'astro/config';
 
 const isProd = import.meta.env.PROD;
@@ -32,7 +31,7 @@ export default defineConfig({
 	prefetch: {
 		prefetchAll: true,
 	},
-	integrations: [sitemap(), mdx(), critters()],
+	integrations: [sitemap(), mdx()],
 	redirects: {
 		'/en': '/',
 		'/es': '/',

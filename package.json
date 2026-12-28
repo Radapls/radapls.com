@@ -27,7 +27,6 @@
 		"@astrojs/sitemap": "3.7.3",
 		"@astrojs/ts-plugin": "1.10.11",
 		"astro": "7.2.9",
-		"astro-critters": "2.2.1",
 		"gsap": "3.15.0",
 		"sharp": "0.33.5",
 		"typescript": "6.0.3"

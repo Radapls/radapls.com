@@ -13,18 +13,33 @@ interface GalleryEntry {
 	short?: boolean;
 	/** Public path; blocks without one show /placeholder.svg */
 	image?: string;
+	/** Square crop used on phones, where the wide image would cut its subject */
+	mobileImage?: string;
 }
 
 const projects: GalleryEntry[] = [
 	{
 		title: t('portfolio.roulette-runner.title'),
-		link: 'https://github.com/Radapls/roulette',
+		link: 'https://roulette-runner.radapls.com',
 		external: true,
+		short: true,
+		image: '/roulette-watch.webp',
 	},
 	{
 		title: t('portfolio.cunctum-ui.title'),
-		link: 'https://cunctae.github.io/cunctum-ui/',
+		link: 'https://ui.cunctae.com',
 		external: true,
+		short: true,
+		image: '/cunctum-ui.webp',
+		mobileImage: '/cunctum-ui-square.webp',
+	},
+	{
+		title: t('portfolio.cunctae.title'),
+		link: 'https://cunctae.com',
+		external: true,
+		short: true,
+		image: '/cunctae.webp',
+		mobileImage: '/cunctae-square.webp',
 	},
 	{
 		title: t('portfolio.political-networks.title'),
@@ -57,13 +72,16 @@ const projects: GalleryEntry[] = [
 					target={entry.external ? '_blank' : undefined}
 					rel={entry.external ? 'noopener noreferrer' : undefined}
 				>
-					<img
-						class="gallery__media"
-						src={entry.image ?? '/placeholder.svg'}
-						alt=""
-						loading="lazy"
-						decoding="async"
-					/>
+					<picture>
+						{entry.mobileImage && <source media="(max-width: 700px)" srcset={entry.mobileImage} />}
+						<img
+							class="gallery__media"
+							src={entry.image ?? '/placeholder.svg'}
+							alt=""
+							loading="lazy"
+							decoding="async"
+						/>
+					</picture>
 					<span class="gallery__name">
 						{entry.title}
 						<span class="gallery__arrow" aria-hidden="true">

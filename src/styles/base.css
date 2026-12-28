@@ -204,6 +204,13 @@ button {
 	justify-content: safe center; /* falls back to top-aligned */
 	box-sizing: border-box;
 }
+/* Phones: below the hero, content is far shorter than the screen, so
+   full-height sections are mostly blank. */
+@media (max-width: 767px) {
+	.full-page .section:not(#Home) {
+		min-height: 0;
+	}
+}
 /*==================== LAYOUT ====================*/
 :root {
 	--layout-columns: 4;
@@ -896,6 +903,28 @@ html::-webkit-scrollbar {
 @media screen and (max-width: 768px) {
 	.qualification__cta {
 		display: none;
+	}
+}
+/* Phones show one card at a time, so alternating leaves half the box
+   empty: line on top, every card below it. */
+@media screen and (max-width: 767px) {
+	.qualification__sections {
+		background-position: 0 calc(1.5rem - 1px);
+	}
+	.qualification__active[data-content] {
+		height: 15rem;
+	}
+	.qualification__arrow,
+	.qualification__rounder {
+		top: 1.5rem;
+	}
+	.qualification__data:nth-child(n) .qualification__line {
+		top: 1.5rem;
+		bottom: auto;
+	}
+	.qualification__data:nth-child(n) .qualification__card {
+		top: 3.5rem;
+		bottom: auto;
 	}
 }
 .qualification__button.qualification__active {

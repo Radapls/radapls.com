@@ -25,8 +25,8 @@ const flightPhrases = Object.fromEntries(
 					class="home__figure"
 					src={FullBody}
 					alt=""
-					widths={[240, 480]}
-					sizes="(min-width: 1600px) 225px, 14vw"
+					widths={[240, 480, 720]}
+					sizes="(min-width: 1600px) 225px, (max-width: 767px) 55vw, 14vw"
 					loading="eager"
 				/>
 			</span>
@@ -183,6 +183,31 @@ const flightPhrases = Object.fromEntries(
 		max-width: none;
 		height: var(--fig-h);
 		pointer-events: none;
+	}
+	/* Phones: no side margin for the figure, so it stands centered above
+	   the name and fills the tall screen. */
+	@media (max-width: 767px) {
+		.home {
+			--home-title-size: 9.5vw;
+			--fig-h: 32svh;
+			padding-top: var(--header-height);
+		}
+		.home__title {
+			position: relative;
+			padding-top: calc(var(--fig-h) + 1rem);
+		}
+		.home__title-last {
+			position: static;
+		}
+		.home__figure {
+			top: 0;
+			left: 50%;
+			translate: -50% 0;
+			/* head, chest and arms: the box is wider than the drawing, so the rest is cut */
+			aspect-ratio: 7 / 10;
+			object-fit: cover;
+			object-position: top;
+		}
 	}
 	/* Entrance: text block gently rises in on first load */
 	#Home .layout-grid {
